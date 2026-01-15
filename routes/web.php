@@ -1,0 +1,257 @@
+<?php
+
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\HeroController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NavbarFooterController;
+use App\Http\Controllers\NewsController;
+use App\Http\Controllers\NuaController;
+use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\VideoController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Authentication Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Admin Routes - Protected by Authentication
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth'])->group(function () {
+
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/dashboard/stats', [DashboardController::class, 'getStats'])->name('admin.dashboard.stats');
+    /*
+    |--------------------------------------------------------------------------
+    | Home Page Management
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('admin/home')->name('admin.home.')->group(function () {
+        Route::get('/edit', [HomeController::class, 'edit'])->name('edit');
+        Route::put('/update', [HomeController::class, 'update'])->name('update');
+        Route::post('/update-order', [HomeController::class, 'updateOrder'])->name('update-order');
+        Route::post('/{id}/toggle-status', [HomeController::class, 'toggleStatus'])->name('toggle-status');
+        Route::delete('/{id}', [HomeController::class, 'destroy'])->name('destroy');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | About Page Management
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('admin/about')->name('admin.about.')->group(function () {
+        Route::get('/edit', [AboutController::class, 'edit'])->name('edit');
+        Route::post('/update', [AboutController::class, 'update'])->name('update');
+        Route::delete('/activity/{id}', [AboutController::class, 'destroyActivity'])->name('activity.destroy');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Publications Management
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('admin/publications')->name('admin.publications.')->group(function () {
+        Route::get('/', [PublicationController::class, 'adminIndex'])->name('index');
+        Route::get('/create', [PublicationController::class, 'create'])->name('create');
+        Route::post('/', [PublicationController::class, 'store'])->name('store');
+        Route::get('/{publication}/edit', [PublicationController::class, 'edit'])->name('edit');
+        Route::put('/{publication}', [PublicationController::class, 'update'])->name('update');
+        Route::delete('/{publication}', [PublicationController::class, 'destroy'])->name('destroy');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | News & Events Management
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('admin/news')->name('admin.news.')->group(function () {
+        Route::get('/', [NewsController::class, 'index'])->name('index');
+        Route::get('/create', [NewsController::class, 'create'])->name('create');
+        Route::post('/', [NewsController::class, 'store'])->name('store');
+        Route::get('/{news}/edit', [NewsController::class, 'edit'])->name('edit');
+        Route::put('/{news}', [NewsController::class, 'update'])->name('update');
+        Route::delete('/{news}', [NewsController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('admin/events')->name('admin.events.')->group(function () {
+        Route::get('/', [EventController::class, 'index'])->name('index');
+        Route::get('/create', [EventController::class, 'create'])->name('create');
+        Route::post('/', [EventController::class, 'store'])->name('store');
+        Route::get('/{event}/edit', [EventController::class, 'edit'])->name('edit');
+        Route::put('/{event}', [EventController::class, 'update'])->name('update');
+        Route::delete('/{event}', [EventController::class, 'destroy'])->name('destroy');
+    });
+
+    // Videos Routes
+    Route::resource('videos', VideoController::class);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Gallery Management
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('admin/gallery')->name('admin.gallery.')->group(function () {
+        Route::get('/', [GalleryController::class, 'index'])->name('index');
+        Route::get('/create', [GalleryController::class, 'create'])->name('create');
+        Route::post('/', [GalleryController::class, 'store'])->name('store');
+
+        // Hero section
+        Route::get('/hero/edit', [GalleryController::class, 'editHero'])->name('hero.edit');
+        Route::put('/hero/update', [GalleryController::class, 'updateHero'])->name('hero.update');
+
+        // Single item operations
+        Route::get('/{galleryItem}/edit', [GalleryController::class, 'edit'])->name('edit');
+        Route::put('/{galleryItem}', [GalleryController::class, 'update'])->name('update');
+        Route::delete('/{galleryItem}', [GalleryController::class, 'destroy'])->name('destroy');
+        Route::post('/{galleryItem}/toggle-status', [GalleryController::class, 'toggleStatus'])->name('toggle-status');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Contact Page Management
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('admin/contact')->name('admin.contact.')->group(function () {
+        Route::get('/edit', [ContactController::class, 'edit'])->name('edit');
+        Route::put('/update', [ContactController::class, 'update'])->name('update');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Navigation & Footer Management
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('admin/navbar-footer')->name('admin.navbar-footer.')->group(function () {
+        Route::get('/edit', [NavbarFooterController::class, 'edit'])->name('edit');
+        Route::put('/update', [NavbarFooterController::class, 'update'])->name('update');
+        Route::post('/navigation/update-order', [NavbarFooterController::class, 'updateOrder'])->name('update-order');
+        Route::delete('/navigation/{id}/delete', [NavbarFooterController::class, 'deleteItem'])->name('delete');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | NUA URL Management
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('admin/nua')->name('admin.nua.')->group(function () {
+        Route::get('/edit', [NuaController::class, 'edit'])->name('edit');
+        Route::put('/update', [NuaController::class, 'update'])->name('update');
+    });
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+
+        // Hero management routes
+        Route::prefix('hero')->name('hero.')->group(function () {
+            // List all heroes
+            Route::get('/', [HeroController::class, 'index'])->name('index');
+
+            // Edit hero for specific page (dynamic parameter)
+            Route::get('/{page}/edit', [HeroController::class, 'edit'])->name('edit');
+
+            // Update hero for specific page
+            Route::put('/{page}/update', [HeroController::class, 'update'])->name('update');
+        });
+    });
+});
+
+/*
+|--------------------------------------------------------------------------
+| Public Routes - Website Pages
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [HomeController::class, 'show'])->name('home');
+Route::get('/about', [AboutController::class, 'show'])->name('about');
+Route::get('/gallery', [GalleryController::class, 'show'])->name('gallery');
+Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
+
+// News & Events
+Route::get('/news', [NewsController::class, 'indexPublic'])->name('news');
+Route::get('/news/{id}', [NewsController::class, 'showPublic'])->name('news.show');
+Route::get('/events', [EventController::class, 'indexPublic'])->name('events.index');
+Route::get('/events/{event_id}', [EventController::class, 'showPublic'])->name('events.detail');
+Route::get('/videos', [VideoController::class, 'index'])->name('videos.index');
+
+// Publications
+Route::get('/publications', [PublicationController::class, 'index'])->name('publications.index');
+Route::get('/publications/{id}/preview', [PublicationController::class, 'preview'])->name('publications.preview');
+Route::get('/publications/{id}/download', [PublicationController::class, 'download'])->name('publications.download');
+Route::get('/publications/{id}/{slug?}', [PublicationController::class, 'show'])->name('publications.show');
+
+// API Routes
+Route::get('/api/nua/url', [NuaController::class, 'getUrl']);
+
+// routes/web.php (temporary route)
+Route::get('/fix-publication-urls', function () {
+    $publications = \App\Models\Publication::all();
+
+    foreach ($publications as $publication) {
+        $updated = false;
+
+        // Perbaiki image_url
+        if ($publication->image_url) {
+            $imageUrl = $publication->image_url;
+
+            // Hapus URL ganda
+            if (strpos($imageUrl, 'http://127.0.0.1:8000/storage/http') === 0) {
+                $imageUrl = str_replace('http://127.0.0.1:8000/storage/', '', $imageUrl);
+                $publication->image_url = $imageUrl;
+                $updated = true;
+            }
+
+            // Hapul 'storage/' dari awal jika ada URL lengkap setelahnya
+            if (strpos($imageUrl, 'storage/http') === 0) {
+                $imageUrl = str_replace('storage/', '', $imageUrl);
+                $publication->image_url = $imageUrl;
+                $updated = true;
+            }
+
+            // Jika sudah URL lengkap, biarkan saja
+            if (filter_var($imageUrl, FILTER_VALIDATE_URL)) {
+                // Sudah benar
+            }
+            // Jika local path, pastikan tidak ada 'storage/' di awal
+            elseif (strpos($imageUrl, 'storage/') === 0) {
+                // Sudah benar formatnya
+            }
+            // Jika path tanpa 'storage/', tambahkan
+            elseif (!empty($imageUrl) && strpos($imageUrl, 'storage/') !== 0) {
+                $publication->image_url = 'storage/' . $imageUrl;
+                $updated = true;
+            }
+        }
+
+        // Perbaiki pdf_file
+        if ($publication->pdf_file) {
+            $pdfFile = $publication->pdf_file;
+
+            if (strpos($pdfFile, 'storage/') !== 0 && !filter_var($pdfFile, FILTER_VALIDATE_URL)) {
+                $publication->pdf_file = 'storage/' . $pdfFile;
+                $updated = true;
+            }
+        }
+
+        if ($updated) {
+            $publication->save();
+            echo "Updated publication: {$publication->title}<br>";
+        }
+    }
+
+    return "Database cleanup completed!";
+})->middleware('auth');

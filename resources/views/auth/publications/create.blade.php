@@ -1,0 +1,896 @@
+@extends('auth.layouts.app')
+
+@section('title', 'Create Publication - CITIESLAB')
+
+@section('content')
+    <style>
+        :root {
+            --primary-color: #1D546C;
+            --secondary-color: #1A3D64;
+            --success-color: #22543D;
+            --success-bg: #C6F6D5;
+            --danger-color: #742A2A;
+            --danger-bg: #FED7D7;
+            --info-color: #2A4365;
+            --info-bg: #BEE3F8;
+            --edit-color: #3182CE;
+            --edit-hover: #2C6CB0;
+            --delete-color: #F56565;
+            --delete-hover: #E53E3E;
+            --text-dark: #2D3748;
+            --text-muted: #718096;
+            --border-color: #E2E8F0;
+            --hover-bg: #F7FAFC;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            border-radius: 5px 0 0 5px;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-light);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title svg {
+            width: 28px;
+            height: 28px;
+            color: var(--color-primary);
+        }
+
+        .section-subtitle {
+            color: var(--color-medium);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--color-dark);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-label svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-primary);
+        }
+
+        .required::after {
+            content: '*';
+            color: var(--color-danger);
+            margin-left: 0.25rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.1);
+            background: white;
+        }
+
+        .form-control::placeholder {
+            color: #A0AEC0;
+        }
+
+        .form-text {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-text svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.75rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-container:hover {
+            background: var(--color-light);
+        }
+
+        .checkbox-input {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--color-border);
+            border-radius: 6px;
+            background: white;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .checkbox-input.checked {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .checkbox-input.checked svg {
+            color: white;
+        }
+
+        .checkbox-label {
+            font-size: 1rem;
+            color: var(--color-dark);
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .checkbox-toggle {
+            display: none;
+        }
+
+        .file-input-container {
+            position: relative;
+        }
+
+        .file-input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .file-label {
+            display: block;
+            padding: 2rem;
+            border: 2px dashed #CBD5E0;
+            border-radius: 12px;
+            text-align: center;
+            background: var(--color-light);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .file-label:hover {
+            border-color: var(--color-primary);
+            background: rgba(29, 84, 108, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .file-label.dragover {
+            border-color: var(--color-accent);
+            background: rgba(42, 157, 143, 0.1);
+            transform: scale(1.02);
+        }
+
+        .file-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.25rem;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-icon svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+
+        .file-text {
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .file-subtext {
+            font-size: 0.875rem;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        .preview-container {
+            margin-top: 1rem;
+        }
+
+        .preview-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-medium);
+            margin-bottom: 0.5rem;
+        }
+
+        .image-preview {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 8px;
+            border: 2px solid var(--color-border);
+            object-fit: contain;
+            background: var(--color-light);
+            padding: 0.5rem;
+        }
+
+        .error-message {
+            color: var(--color-danger);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(229, 62, 62, 0.1);
+            border-radius: 6px;
+            border-left: 3px solid var(--color-danger);
+        }
+
+        .error-message svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--color-light);
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            min-width: 160px;
+        }
+
+        .btn-cancel {
+            background: white;
+            color: var(--color-dark);
+            border: 2px solid var(--color-border);
+        }
+
+        .btn-cancel:hover {
+            background: var(--color-light);
+            border-color: var(--color-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(29, 84, 108, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem auto;
+                padding: 0 0.75rem;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .file-label {
+                padding: 1.5rem;
+            }
+
+            .file-icon {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-card {
+                padding: 1.25rem;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
+
+            .form-control {
+                padding: 0.875rem 1rem;
+            }
+
+            .btn {
+                padding: 0.875rem 1.5rem;
+            }
+        }
+    </style>
+
+    <div class="container">
+        <!-- Form Card -->
+        <div class="section-card">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    Create New Publication
+                </h1>
+                <p class="section-subtitle">Add a new publication to your portfolio</p>
+            </div>
+
+            <form action="{{ route('admin.publications.store') }}" method="POST" enctype="multipart/form-data"
+                id="create-publication-form">
+                @csrf
+
+                <!-- Publication Details -->
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label required" for="title">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            Title
+                        </label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ old('title') }}"
+                            required placeholder="e.g., Sustainable Urban Development Report">
+                        @error('title')
+                            <div class="error-message">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.5 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                                </svg>
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="badge_text">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                            Badge Text
+                        </label>
+                        <input type="text" class="form-control" id="badge_text" name="badge_text"
+                            value="{{ old('badge_text') }}" placeholder="e.g., Featured, New, Research">
+                        <p class="form-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Optional. Will appear as a colored badge on the publication
+                        </p>
+                        @error('badge_text')
+                            <div class="error-message">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.5 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                                </svg>
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label class="form-label required" for="description">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h7" />
+                        </svg>
+                        Description
+                    </label>
+                    <textarea class="form-control textarea" id="description" name="description" required
+                        placeholder="Brief description of the publication...">{{ old('description') }}</textarea>
+                    <p class="form-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Provide a concise overview of the publication content
+                    </p>
+                    @error('description')
+                        <div class="error-message">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.5 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
+                <!-- Publication Type -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Publication Type
+                    </label>
+
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="is_external" name="is_external" value="1"
+                            {{ old('is_external') ? 'checked' : '' }} class="checkbox-toggle">
+                        <div class="checkbox-input {{ old('is_external') ? 'checked' : '' }}" id="checkbox-visual">
+                            @if (old('is_external'))
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                            @endif
+                        </div>
+                        <span class="checkbox-label">External Publication (Link Only)</span>
+                    </div>
+                    <p class="form-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Check if this publication is hosted externally (e.g., journal website, research gate)
+                    </p>
+                </div>
+
+                <!-- External URL (Conditional) -->
+                <div class="form-group" id="external_url_group"
+                    style="display: {{ old('is_external') ? 'block' : 'none' }};">
+                    <label class="form-label required" for="external_url">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                        External URL
+                    </label>
+                    <input type="url" class="form-control" id="external_url" name="external_url"
+                        value="{{ old('external_url') }}" placeholder="https://example.com/publication"
+                        {{ old('is_external') ? 'required' : '' }}>
+                    <p class="form-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Full URL to the external publication
+                    </p>
+                    @error('external_url')
+                        <div class="error-message">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.5 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
+                <!-- PDF Upload (Conditional) -->
+                <div class="form-group" id="pdf_file_group"
+                    style="display: {{ !old('is_external') ? 'block' : 'none' }};">
+                    <label class="form-label {{ !old('is_external') ? 'required' : '' }}" for="pdf_file">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                        PDF File
+                    </label>
+                    <div class="file-input-container">
+                        <input type="file" class="file-input" id="pdf_file" name="pdf_file" accept=".pdf"
+                            {{ !old('is_external') ? 'required' : '' }}>
+                        <label for="pdf_file" class="file-label">
+                            <div class="file-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                </svg>
+                            </div>
+                            <div class="file-text">Click to upload PDF or drag and drop</div>
+                            <div class="file-subtext">PDF files only (Maximum size: 20MB)</div>
+                        </label>
+                    </div>
+                    @error('pdf_file')
+                        <div class="error-message">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.5 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label class="form-label" for="image">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Cover Image
+                    </label>
+                    <div class="file-input-container">
+                        <input type="file" class="file-input" id="image" name="image" accept="image/*">
+                        <label for="image" class="file-label">
+                            <div class="file-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                </svg>
+                            </div>
+                            <div class="file-text">Click to upload image or drag and drop</div>
+                            <div class="file-subtext">JPG, PNG, GIF, SVG (Maximum size: 5MB)</div>
+                        </label>
+                    </div>
+                    <p class="form-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Optional. Recommended size: 800x600px
+                    </p>
+                    @error('image')
+                        <div class="error-message">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.5 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="btn-group">
+                    <a href="{{ route('admin.publications.index') }}" class="btn btn-cancel">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-submit" id="submit-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Create Publication
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle between external URL and PDF upload
+            const isExternalCheckbox = document.getElementById('is_external');
+            const checkboxVisual = document.getElementById('checkbox-visual');
+            const externalUrlGroup = document.getElementById('external_url_group');
+            const pdfFileGroup = document.getElementById('pdf_file_group');
+            const externalUrlInput = document.getElementById('external_url');
+            const pdfFileInput = document.getElementById('pdf_file');
+            const externalUrlLabel = externalUrlGroup?.querySelector('.form-label');
+            const pdfFileLabel = pdfFileGroup?.querySelector('.form-label');
+
+            // Handle checkbox visual state
+            if (checkboxVisual && isExternalCheckbox) {
+                checkboxVisual.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    isExternalCheckbox.checked = !isExternalCheckbox.checked;
+                    updateCheckboxVisual();
+                    toggleFields();
+                });
+
+                isExternalCheckbox.addEventListener('change', function() {
+                    updateCheckboxVisual();
+                    toggleFields();
+                });
+
+                function updateCheckboxVisual() {
+                    if (isExternalCheckbox.checked) {
+                        checkboxVisual.classList.add('checked');
+                        checkboxVisual.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    `;
+                    } else {
+                        checkboxVisual.classList.remove('checked');
+                        checkboxVisual.innerHTML = '';
+                    }
+                }
+            }
+
+            // Toggle fields function
+            function toggleFields() {
+                if (isExternalCheckbox.checked) {
+                    externalUrlGroup.style.display = 'block';
+                    pdfFileGroup.style.display = 'none';
+
+                    if (externalUrlInput) externalUrlInput.required = true;
+                    if (externalUrlLabel) externalUrlLabel.classList.add('required');
+
+                    if (pdfFileInput) {
+                        pdfFileInput.required = false;
+                        pdfFileInput.value = '';
+                    }
+                    if (pdfFileLabel) pdfFileLabel.classList.remove('required');
+                } else {
+                    externalUrlGroup.style.display = 'none';
+                    pdfFileGroup.style.display = 'block';
+
+                    if (externalUrlInput) {
+                        externalUrlInput.required = false;
+                        externalUrlInput.value = '';
+                    }
+                    if (externalUrlLabel) externalUrlLabel.classList.remove('required');
+
+                    if (pdfFileInput) pdfFileInput.required = true;
+                    if (pdfFileLabel) pdfFileLabel.classList.add('required');
+                }
+            }
+
+            // Initialize
+            if (isExternalCheckbox) {
+                toggleFields();
+                updateCheckboxVisual();
+            }
+
+            // File upload drag and drop
+            const fileLabels = document.querySelectorAll('.file-label');
+            fileLabels.forEach(label => {
+                const fileInput = label.parentElement.querySelector('.file-input');
+
+                ['dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    label.addEventListener(eventName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        if (eventName === 'dragover') {
+                            this.classList.add('dragover');
+                        } else if (eventName === 'dragleave' || eventName === 'drop') {
+                            this.classList.remove('dragover');
+                        }
+                    });
+                });
+
+                // Handle file selection
+                if (fileInput) {
+                    fileInput.addEventListener('change', function() {
+                        if (this.files.length > 0) {
+                            const fileName = this.files[0].name;
+                            const fileText = label.querySelector('.file-text');
+                            if (fileText) {
+                                fileText.textContent = `Selected: ${fileName}`;
+                            }
+                        }
+                    });
+                }
+            });
+
+            // Form submission loading state
+            const form = document.getElementById('create-publication-form');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (form && submitBtn) {
+                form.addEventListener('submit', function(e) {
+                    // Validate form
+                    let isValid = true;
+                    const requiredFields = form.querySelectorAll('[required]');
+
+                    requiredFields.forEach(field => {
+                        if (!field.value.trim()) {
+                            isValid = false;
+                            field.style.borderColor = 'var(--color-danger)';
+
+                            // Scroll to first error
+                            if (!isValid) {
+                                field.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'center'
+                                });
+                                field.focus();
+                            }
+                        } else {
+                            field.style.borderColor = '';
+                        }
+                    });
+
+                    if (!isValid) {
+                        e.preventDefault();
+                        showNotification('Please fill in all required fields.', 'error');
+                        return;
+                    }
+
+                    // Show loading state
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `
+                    <svg class="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Creating...
+                `;
+                });
+            }
+
+            // Notification function
+            function showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 z-50 px-6 py-4 rounded-lg shadow-lg transform transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+                notification.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${
+                            type === 'success' ? 'M5 13l4 4L19 7' : 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+                        }" />
+                    </svg>
+                    <span>${message}</span>
+                </div>
+            `;
+
+                document.body.appendChild(notification);
+
+                // Remove existing notifications
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+        });
+    </script>
+
+    <style>
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+@endsection
