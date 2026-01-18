@@ -15,8 +15,6 @@
             --info-bg: #BEE3F8;
             --edit-color: #3182CE;
             --edit-hover: #2C6CB0;
-            --delete-color: #F56565;
-            --delete-hover: #E53E3E;
             --text-dark: #2D3748;
             --text-muted: #718096;
             --border-color: #E2E8F0;
@@ -98,641 +96,155 @@
             color: var(--color-primary);
         }
 
-        .section-badge {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-            color: white;
-            padding: 0.25rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        /* Navigation Items */
-        .nav-item-card {
-            background: var(--color-light);
-            border-radius: 14px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-item-card:hover {
-            border-color: var(--color-primary);
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
             background: white;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-            transform: translateY(-2px);
         }
 
-        .nav-item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        .navigation-table {
+            width: 100%;
+            border-collapse: collapse;
         }
 
-        .nav-item-title {
-            font-size: 1.25rem;
+        .navigation-table thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+
+        .navigation-table th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
             font-weight: 600;
-            color: var(--color-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .nav-item-number {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
             color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navigation-table th:last-child {
+            border-right: none;
+        }
+
+        .navigation-table tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .navigation-table tbody tr:hover {
+            background: var(--hover-bg);
+        }
+
+        .navigation-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .navigation-table td {
+            padding: 1.25rem 1.5rem;
+            color: var(--text-dark);
+            vertical-align: middle;
+        }
+
+        /* Table Cell Styles */
+        .order-cell {
+            width: 80px;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .title-cell {
+            font-weight: 500;
+            min-width: 200px;
+        }
+
+        .url-cell {
+            color: var(--text-muted);
+            font-family: 'Monaco', 'Consolas', monospace;
             font-size: 0.9rem;
+            word-break: break-all;
         }
 
-        .nav-item-actions {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+        .url-cell a {
+            color: var(--primary-color);
+            text-decoration: none;
         }
 
+        .url-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .status-cell {
+            width: 120px;
+        }
+
+        .actions-cell {
+            width: 150px;
+            text-align: right;
+        }
+
+        /* Status Badge */
         .status-badge {
-            padding: 0.5rem 1rem;
+            padding: 0.4rem 0.8rem;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 600;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .status-active {
             background: rgba(56, 161, 105, 0.15);
-            color: var(--color-success);
+            color: var(--success-color);
+            border: 1px solid rgba(56, 161, 105, 0.3);
         }
 
         .status-inactive {
             background: rgba(229, 62, 62, 0.15);
-            color: var(--color-danger);
+            color: var(--danger-color);
+            border: 1px solid rgba(229, 62, 62, 0.3);
         }
 
+        /* Action Buttons */
         .action-btn {
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
             font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
             border: none;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.4rem;
         }
 
-        .toggle-btn {
-            background: rgba(29, 84, 108, 0.1);
-            color: var(--color-primary);
-            border: 1px solid rgba(29, 84, 108, 0.2);
-        }
 
-        .toggle-btn:hover {
-            background: var(--color-primary);
-            color: white;
-        }
-
-        .delete-btn {
-            background: rgba(229, 62, 62, 0.1);
-            color: var(--color-danger);
-            border: 1px solid rgba(229, 62, 62, 0.2);
-        }
-
-        .delete-btn:hover {
-            background: var(--color-danger);
-            color: white;
-        }
-
-        /* Form Elements */
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.75rem;
-            font-weight: 600;
-            color: var(--color-dark);
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .form-label svg {
-            width: 18px;
-            height: 18px;
-            color: var(--color-primary);
-        }
-
-        .required::after {
-            content: '*';
-            color: var(--color-danger);
-            margin-left: 0.25rem;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 1rem 1.25rem;
-            border: 2px solid #E2E8F0;
-            border-radius: 12px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: white;
-            font-family: inherit;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.1);
-            background: white;
-        }
-
-        .form-control::placeholder {
-            color: #A0AEC0;
-        }
-
-        .form-text {
-            font-size: 0.875rem;
-            color: #718096;
-            margin-top: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .form-text svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-        }
-
-        .textarea {
-            min-height: 120px;
-            resize: vertical;
-            line-height: 1.6;
-        }
-
-        .textarea-sm {
-            min-height: 80px;
-        }
-
-        /* Checkbox Styling */
-        .checkbox-container {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            cursor: pointer;
-        }
-
-        .checkbox-input {
-            width: 20px;
-            height: 20px;
-            border: 2px solid #E2E8F0;
-            border-radius: 6px;
-            background: white;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .checkbox-input.checked {
-            background: var(--color-primary);
-            border-color: var(--color-primary);
-        }
-
-        .checkbox-input.checked svg {
-            color: white;
-        }
-
-        .checkbox-label {
-            font-size: 0.95rem;
-            color: var(--color-dark);
-            font-weight: 500;
-            user-select: none;
-        }
-
-        /* File Input Styling */
-        .file-input-container {
-            position: relative;
-        }
-
-        .file-input {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            cursor: pointer;
-            z-index: 10;
-        }
-
-        .file-label {
-            display: block;
-            padding: 1.5rem;
-            border: 2px dashed #CBD5E0;
-            border-radius: 12px;
-            text-align: center;
-            background: var(--color-light);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .file-label:hover {
-            border-color: var(--color-primary);
-            background: rgba(29, 84, 108, 0.05);
-        }
-
-        .file-label.dragover {
-            border-color: var(--color-accent);
-            background: rgba(42, 157, 143, 0.1);
-        }
-
-        .file-icon {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 1rem;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .file-icon svg {
-            width: 24px;
-            height: 24px;
-            color: white;
-        }
-
-        .file-text {
-            font-weight: 600;
-            color: var(--color-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .file-subtext {
-            font-size: 0.875rem;
-            color: #718096;
-        }
-
-        /* Image Preview */
-        .image-preview-container {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .image-preview {
-            width: 100%;
-            height: 150px;
-            object-fit: contain;
-            background: var(--color-light);
-            transition: transform 0.3s ease;
-        }
-
-        .image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .image-preview-container:hover .image-overlay {
-            opacity: 1;
-        }
-
-        .image-text {
-            color: white;
-            font-weight: 600;
-            padding: 0.5rem 1rem;
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 20px;
-        }
-
-        .no-image {
-            height: 150px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #718096;
-            border: 2px dashed #CBD5E0;
-        }
-
-        .no-image svg {
-            width: 48px;
-            height: 48px;
-            margin-bottom: 1rem;
-            color: #A0AEC0;
-        }
-
-        /* Add New Item */
-        .add-new-section {
-            background: linear-gradient(135deg, rgba(29, 84, 108, 0.05) 0%, rgba(42, 157, 143, 0.05) 100%);
-            border: 2px dashed rgba(29, 84, 108, 0.3);
-            border-radius: 14px;
-            padding: 2.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .add-new-section:hover {
-            border-color: var(--color-primary);
-            background: linear-gradient(135deg, rgba(29, 84, 108, 0.1) 0%, rgba(42, 157, 143, 0.1) 100%);
-            transform: translateY(-2px);
-        }
-
-        .add-btn {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+        /* Add New Button */
+        .add-new-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
             border: none;
-            padding: 0.875rem 1.75rem;
+            padding: 0.875rem 1.5rem;
             border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 1rem;
-            box-shadow: 0 6px 20px rgba(29, 84, 108, 0.3);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(29, 84, 108, 0.3);
         }
 
-        .add-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(29, 84, 108, 0.4);
-        }
-
-        /* Grid Layouts */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        /* Buttons */
-        .btn-group {
-            display: flex;
-            gap: 1rem;
-            justify-content: flex-end;
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 2px solid var(--color-light);
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            min-width: 160px;
-        }
-
-        .btn-cancel {
-            background: white;
-            color: var(--color-dark);
-            border: 2px solid #E2E8F0;
-        }
-
-        .btn-cancel:hover {
-            background: #F7FAFC;
-            border-color: var(--color-dark);
+        .add-new-btn:hover {
             transform: translateY(-2px);
-        }
-
-        .btn-submit {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-            color: white;
-            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(29, 84, 108, 0.4);
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none !important;
-            box-shadow: none !important;
-        }
-
-        /* Alert Messages */
-        .alert {
-            padding: 1.25rem 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            animation: slideIn 0.3s ease;
-        }
-
-        .alert-success {
-            background: rgba(56, 161, 105, 0.15);
-            border: 2px solid var(--color-success);
-            color: var(--color-success);
-        }
-
-        .alert-error {
-            background: rgba(229, 62, 62, 0.1);
-            border: 2px solid var(--color-danger);
-            color: var(--color-danger);
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Sortable Styles */
-        .sortable-list {
-            position: relative;
-        }
-
-        .drag-handle {
-            cursor: move;
-            padding: 0.5rem;
-            color: #718096;
-            transition: all 0.2s ease;
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            z-index: 10;
-        }
-
-        .drag-handle:hover {
-            color: var(--color-primary);
-            transform: scale(1.1);
-        }
-
-        .sortable-ghost {
-            opacity: 0.4;
-            background: rgba(29, 84, 108, 0.1);
-        }
-
-        .sortable-drag {
-            opacity: 0.8;
-            transform: rotate(2deg);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            z-index: 9999 !important;
-        }
-
-        /* Loading State */
-        .loading {
-            position: relative;
-            opacity: 0.7;
-            pointer-events: none;
-        }
-
-        .loading::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 20px;
-            height: 20px;
-            border: 2px solid #f3f3f3;
-            border-top: 2px solid var(--color-primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: translate(-50%, -50%) rotate(0deg);
-            }
-
-            100% {
-                transform: translate(-50%, -50%) rotate(360deg);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .grid-3 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .section-card {
-                padding: 1.75rem;
-            }
-
-            .page-title {
-                font-size: 2rem;
-            }
-
-            .section-header {
-                flex-direction: column;
-                gap: 1rem;
-                align-items: flex-start;
-            }
-
-            .grid-2,
-            .grid-3 {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-item-header {
-                flex-direction: column;
-                gap: 1rem;
-                align-items: flex-start;
-            }
-
-            .nav-item-actions {
-                width: 100%;
-                justify-content: space-between;
-            }
-
-            .btn-group {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .drag-handle {
-                position: relative;
-                top: auto;
-                left: auto;
-                margin-bottom: 1rem;
-            }
-
-            .pl-8 {
-                padding-left: 0 !important;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .section-card {
-                padding: 1.5rem;
-            }
-
-            .page-title {
-                font-size: 1.75rem;
-            }
-
-            .form-control {
-                padding: 0.875rem 1rem;
-            }
-
-            .action-btn {
-                padding: 0.4rem 0.75rem;
-                font-size: 0.8rem;
-            }
+            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.4);
         }
 
         /* Modal Styles */
@@ -749,13 +261,21 @@
             z-index: 1000;
             padding: 1rem;
             backdrop-filter: blur(4px);
+            opacity: 0;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
         }
 
         .modal-container {
             background: white;
             border-radius: 16px;
             padding: 2rem;
-            max-width: 500px;
+            max-width: 600px;
             width: 100%;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
             animation: modalSlideIn 0.3s ease;
@@ -779,69 +299,325 @@
             align-items: center;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid #E2E8F0;
+            border-bottom: 1px solid var(--border-color);
         }
 
         .modal-title {
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--color-danger);
+            color: var(--primary-color);
             display: flex;
             align-items: center;
             gap: 0.75rem;
         }
 
-        .modal-content {
-            margin-bottom: 2rem;
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
         }
 
-        .modal-message {
-            color: var(--color-dark);
-            line-height: 1.6;
-            font-size: 1.1rem;
+        .modal-close:hover {
+            background: var(--hover-bg);
+            color: var(--text-dark);
         }
 
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-label svg {
+            width: 16px;
+            height: 16px;
+            color: var(--primary-color);
+        }
+
+        .required::after {
+            content: '*';
+            color: var(--danger-color);
+            margin-left: 0.25rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(29, 84, 108, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #A0AEC0;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .checkbox-input {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            background: white;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkbox-input.checked {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-input.checked svg {
+            color: white;
+        }
+
+        .checkbox-label {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            user-select: none;
+        }
+
+        /* Modal Actions */
         .modal-actions {
             display: flex;
             justify-content: flex-end;
             gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
         }
 
         .modal-btn {
             padding: 0.75rem 1.5rem;
-            border-radius: 10px;
+            border-radius: 8px;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             transition: all 0.3s ease;
             border: none;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            min-width: 120px;
+            min-width: 100px;
             justify-content: center;
         }
 
         .modal-btn-cancel {
             background: white;
-            color: var(--color-dark);
-            border: 2px solid #E2E8F0;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
         }
 
         .modal-btn-cancel:hover {
-            background: #F7FAFC;
-            border-color: var(--color-dark);
+            background: var(--hover-bg);
+            border-color: var(--text-dark);
         }
 
-        .modal-btn-delete {
-            background: linear-gradient(135deg, var(--color-danger) 0%, #C53030 100%);
+        .modal-btn-save {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
-            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+            box-shadow: 0 4px 15px rgba(29, 84, 108, 0.3);
         }
 
-        .modal-btn-delete:hover {
+        .modal-btn-save:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(229, 62, 62, 0.4);
+            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.4);
+        }
+
+        .modal-btn-save:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            color: var(--border-color);
+        }
+
+        /* Drag Handle */
+        .drag-handle {
+            cursor: move;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+        }
+
+        .drag-handle:hover {
+            color: var(--primary-color);
+            background: var(--hover-bg);
+        }
+
+        /* Success Alert */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-success {
+            background: rgba(56, 161, 105, 0.15);
+            border: 2px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .alert-error {
+            background: rgba(229, 62, 62, 0.1);
+            border: 2px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            position: relative;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .navigation-table th,
+            .navigation-table td {
+                padding: 1rem 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .actions-cell {
+                width: 100px;
+            }
+
+            .action-btn {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .modal-container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 1rem auto;
+                padding: 0 0.75rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .modal-title {
+                font-size: 1.25rem;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .modal-btn {
+                width: 100%;
+            }
         }
     </style>
 
@@ -853,134 +629,119 @@
 
         @if (session('success'))
             <div class="alert alert-success">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {{ session('success') }}
             </div>
         @endif
 
-        <form action="{{ route('admin.navbar-footer.update') }}" method="POST" enctype="multipart/form-data"
-            id="nav-footer-form">
-            @csrf
-            @method('PUT')
-
-            <!-- Navigation Section -->
-            <div class="section-card">
-                <div class="section-header">
-                    <div class="section-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                        Navigation Menu
-                    </div>
-                    <span class="section-badge">{{ count($navbarItems ?? []) }} Items</span>
+        <!-- Navigation Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    Navigation Menu
                 </div>
+            </div>
 
-                <div id="navbar-items-container" class="sortable-list space-y-4">
-                    @foreach ($navbarItems as $item)
-                        <div class="nav-item-card sortable-item" data-id="{{ $item->id }}">
-                            <div class="drag-handle">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 8h16M4 16h16" />
-                                </svg>
-                            </div>
-                            <div class="pl-8">
-                                <div class="nav-item-header">
-                                    <div class="nav-item-title">
-                                        <span class="nav-item-number">{{ $loop->iteration }}</span>
-                                        <span>{{ $item->title ?: 'Menu Item ' . $loop->iteration }}</span>
-                                    </div>
-                                    <div class="nav-item-actions">
+            <div class="table-container">
+                @if (count($navbarItems) > 0)
+                    <table class="navigation-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Title</th>
+                                <th>URL</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="navbar-items-body">
+                            @foreach ($navbarItems as $item)
+                                <tr class="sortable-item" data-id="{{ $item->id }}">
+                                    <td class="order-cell">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <span class="drag-handle">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M4 8h16M4 16h16" />
+                                                </svg>
+                                            </span>
+                                            {{ $item->order }}
+                                        </div>
+                                        <input type="hidden" name="navbar_items[{{ $item->id }}][order]"
+                                            value="{{ $item->order }}" class="order-input">
+                                    </td>
+                                    <td class="title-cell">{{ $item->title }}</td>
+                                    <td class="url-cell">
+                                        <a href="{{ $item->url }}" target="_blank" class="truncate max-w-xs block">
+                                            {{ $item->url }}
+                                        </a>
+                                    </td>
+                                    <td class="status-cell">
                                         <span
                                             class="status-badge {{ $item->is_active ? 'status-active' : 'status-inactive' }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
                                                 viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="{{ $item->is_active ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12' }}" />
                                             </svg>
                                             {{ $item->is_active ? 'Active' : 'Inactive' }}
                                         </span>
-                                    </div>
-                                </div>
-
-                                <div class="grid-2 gap-6">
-                                    <div class="space-y-4">
-                                        <div class="form-group">
-                                            <label class="form-label required">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor">
+                                    </td>
+                                    <td class="actions-cell">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <button type="button" onclick="openEditModal({{ json_encode($item) }})"
+                                                class="action-btn edit-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                 </svg>
-                                                Title
-                                            </label>
-                                            <input type="text" name="navbar_items[{{ $item->id }}][title]"
-                                                value="{{ old("navbar_items.{$item->id}.title", $item->title) }}"
-                                                class="form-control" placeholder="e.g., About Us" required>
-
+                                                Edit
+                                            </button>
                                         </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @else
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <p>No navigation items found</p>
+                    </div>
+                @endif
+            </div>
+        </div>
 
-                                        <div class="form-group">
-                                            <input type="text" name="navbar_items[{{ $item->id }}][url]"
-                                                value="{{ old("navbar_items.{$item->id}.url", $item->url) }}"
-                                                class="form-control" placeholder="e.g., /about or https://example.com"
-                                                required>
-                                        </div>
-                                    </div>
-
-                                    <div class="space-y-4">
-                                        <div class="form-group">
-                                            <input type="hidden" name="navbar_items[{{ $item->id }}][order]"
-                                                value="{{ old("navbar_items.{$item->id}.order", $item->order) }}"
-                                                class="form-control order-input">
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label class="checkbox-container">
-                                                <input type="checkbox" name="navbar_items[{{ $item->id }}][is_active]"
-                                                    value="1" {{ $item->is_active ? 'checked' : '' }}
-                                                    class="hidden checkbox-toggle">
-                                                <div class="checkbox-input {{ $item->is_active ? 'checked' : '' }}">
-                                                    @if ($item->is_active)
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
-                                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                stroke-width="2" d="M5 13l4 4L19 7" />
-                                                        </svg>
-                                                    @endif
-                                                </div>
-                                                <span class="checkbox-label">Active Menu Item</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
+        <!-- Footer Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    Footer Content
                 </div>
             </div>
 
-            <!-- Footer Section -->
-            <div class="section-card">
-                <div class="section-header">
-                    <div class="section-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                        </svg>
-                        Footer Content
-                    </div>
-                    <span class="section-badge">Website Footer</span>
-                </div>
+            <form action="{{ route('admin.footer.update') }}" method="POST" enctype="multipart/form-data"
+                id="footer-form">
+                @csrf
+                @method('PUT')
 
                 <div class="space-y-8">
                     <!-- Logo and Basic Info -->
-                    <div class="grid-2 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="space-y-6">
                             <div class="form-group">
                                 <label class="form-label">
@@ -1024,14 +785,6 @@
                                         <div class="file-subtext">PNG, JPG, SVG up to 2MB</div>
                                     </label>
                                 </div>
-                                <p class="form-text">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                        stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    Recommended: Transparent PNG or SVG, max height 60px
-                                </p>
                             </div>
                         </div>
 
@@ -1045,9 +798,8 @@
                                     </svg>
                                     Description
                                 </label>
-                                <textarea name="footer[description]" rows="4" class="form-control textarea-sm"
+                                <textarea name="footer[description]" rows="4" class="form-control"
                                     placeholder="Brief description about your organization">{{ old('footer.description', $footerData->description ?? '') }}</textarea>
-
                             </div>
 
                             <div class="form-group">
@@ -1061,8 +813,7 @@
                                     </svg>
                                     Address
                                 </label>
-                                <textarea name="footer[address]" rows="3" class="form-control textarea-sm"
-                                    placeholder="Your organization's address">{{ old('footer.address', $footerData->address ?? '') }}</textarea>
+                                <textarea name="footer[address]" rows="3" class="form-control" placeholder="Your organization's address">{{ old('footer.address', $footerData->address ?? '') }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -1077,7 +828,7 @@
                             </svg>
                             Contact Information
                         </h3>
-                        <div class="grid-2 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="space-y-4">
                                 <div class="form-group">
                                     <label class="form-label">
@@ -1150,7 +901,7 @@
                             </svg>
                             Social Media Links
                         </h3>
-                        <div class="grid-2 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="space-y-4">
                                 <div class="form-group">
                                     <label class="form-label">
@@ -1213,353 +964,432 @@
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Action Buttons -->
-            <div class="btn-group">
-                <a href="{{ route('admin.dashboard') }}" class="btn btn-cancel">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                <!-- Footer Form Actions -->
+                <div class="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+                    <a href="{{ route('admin.dashboard') }}"
+                        class="px-6 py-3 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition">
+                        Cancel
+                    </a>
+                    <button type="submit"
+                        class="px-6 py-3 bg-primary-color text-white rounded-lg font-medium hover:bg-secondary-color transition">
+                        Save Footer Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Add/Edit Navigation Item -->
+    <div id="navModal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    <span id="modalTitleText">Edit Navigation Item</span>
+                </h3>
+                <button type="button" onclick="closeModal()" class="modal-close">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
-                    Cancel
-                </a>
-                <button type="submit" class="btn btn-submit" id="submit-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    Save All Changes
                 </button>
             </div>
-        </form>
+
+            <div class="space-y-4">
+                <div class="form-group">
+                    <label for="modal-title" class="form-label required">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        Title
+                    </label>
+                    <input type="text" id="modal-title" class="form-control" placeholder="e.g., About Us" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-url" class="form-label required">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                        URL
+                    </label>
+                    <input type="text" id="modal-url" class="form-control"
+                        placeholder="e.g., /about or https://example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="modal-is_active" class="hidden checkbox-toggle">
+                        <div id="modal-checkboxInput" class="checkbox-input">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <span class="checkbox-label">Active Menu Item</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" onclick="closeModal()" class="modal-btn modal-btn-cancel">
+                    Cancel
+                </button>
+                <button type="button" id="modalSaveBtn" onclick="saveNavigationItem()"
+                    class="modal-btn modal-btn-save">
+                    <span id="saveBtnText">Save Changes</span>
+                </button>
+            </div>
+        </div>
     </div>
-
-
 
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            let deleteItemId = null;
-            let deleteItemTitle = null;
+            console.log('Navigation page loaded');
 
-            // Initialize file uploads
-            initializeFileUploads();
+            // Initialize Sortable for navigation items
+            const navBody = document.getElementById('navbar-items-body');
+            if (navBody) {
+                try {
+                    new Sortable(navBody, {
+                        animation: 150,
+                        ghostClass: 'sortable-ghost',
+                        handle: '.drag-handle',
+                        onEnd: function(evt) {
+                            console.log('Drag ended, updating order...');
+                            updateOrder();
+                        }
+                    });
+                    console.log('Sortable initialized');
+                } catch (error) {
+                    console.error('Failed to initialize Sortable:', error);
+                }
+            } else {
+                console.warn('navBody element not found for Sortable');
+            }
 
-            // Initialize checkbox toggles
-            initializeCheckboxToggles();
+            // Initialize checkbox toggle for modal
+            const checkboxInput = document.getElementById('modal-checkboxInput');
+            const checkboxToggle = document.getElementById('modal-is_active');
 
-            // Initialize Sortable for navbar items
-            const navbarContainer = document.getElementById('navbar-items-container');
-            if (navbarContainer) {
-                new Sortable(navbarContainer, {
-                    animation: 150,
-                    ghostClass: 'sortable-ghost',
-                    handle: '.drag-handle',
-                    onStart: function(evt) {
-                        evt.item.classList.add('sortable-drag');
-                    },
-                    onEnd: function(evt) {
-                        evt.item.classList.remove('sortable-drag');
-
-                        // Update order numbers
-                        const items = navbarContainer.querySelectorAll('.sortable-item');
-                        items.forEach((item, index) => {
-                            const orderInput = item.querySelector('.order-input');
-                            if (orderInput) {
-                                orderInput.value = index + 1;
-                            }
-                        });
-
-                        // Save order via AJAX
-                        saveOrder('navbar_items');
-                    }
+            if (checkboxInput && checkboxToggle) {
+                checkboxInput.addEventListener('click', function() {
+                    checkboxToggle.checked = !checkboxToggle.checked;
+                    this.classList.toggle('checked', checkboxToggle.checked);
                 });
             }
 
-            // Delete navbar item - SINGLE EVENT LISTENER
-            document.addEventListener('click', function(e) {
-                if (e.target.closest('.delete-item-btn')) {
-                    e.preventDefault(); // Mencegah event default
-                    e.stopPropagation(); // Mencegah event bubbling
-
-                    const button = e.target.closest('.delete-item-btn');
-                    deleteItemId = button.getAttribute('data-id');
-                    deleteItemTitle = button.getAttribute('data-title');
-
-                    if (deleteItemId && deleteItemTitle) {
-                        document.getElementById('deleteMessage').textContent =
-                            `Are you sure you want to delete "${deleteItemTitle}"? This action cannot be undone.`;
-                        document.getElementById('deleteModal').classList.remove('hidden');
-                    }
-                }
+            // Debug: Check if all elements exist
+            console.log('Elements check:', {
+                modal: document.getElementById('navModal'),
+                modalTitle: document.getElementById('modal-title'),
+                modalUrl: document.getElementById('modal-url'),
+                modalCheckbox: document.getElementById('modal-is_active'),
+                modalCheckboxInput: document.getElementById('modal-checkboxInput'),
+                modalSaveBtn: document.getElementById('modalSaveBtn'),
+                navBody: document.getElementById('navbar-items-body')
             });
+        });
 
-            // Form submission
-            const form = document.getElementById('nav-footer-form');
-            const submitBtn = document.getElementById('submit-btn');
+function openEditModal(item) {
+    console.log('Opening edit modal for item:', item);
+    console.log('Item ID:', item.id);
+    console.log('Item data:', JSON.stringify(item));
+    
+    // Set modal title
+    document.getElementById('modalTitleText').textContent = 'Edit Navigation Item';
+    document.getElementById('saveBtnText').textContent = 'Save Changes';
+    
+    // Set form values
+    document.getElementById('modal-title').value = item.title || '';
+    document.getElementById('modal-url').value = item.url || '';
+    
+    const isActive = item.is_active === true || item.is_active === 1;
+    document.getElementById('modal-is_active').checked = isActive;
+    
+    // Update checkbox UI
+    const checkboxInput = document.getElementById('modal-checkboxInput');
+    if (checkboxInput) {
+        if (isActive) {
+            checkboxInput.classList.add('checked');
+        } else {
+            checkboxInput.classList.remove('checked');
+        }
+    }
+    
+    // Store item id for later use - IMPORTANT!
+    window.currentItemId = item.id;
+    console.log('Set currentItemId to:', window.currentItemId);
+    
+    // Show modal
+    const modal = document.getElementById('navModal');
+    if (modal) {
+        modal.classList.remove('hidden');
+        console.log('Modal shown');
+    } else {
+        console.error('Modal element not found!');
+    }
+}
 
-            if (form && submitBtn) {
-                form.addEventListener('submit', function(e) {
-                    // Validate form
-                    if (!validateForm()) {
-                        e.preventDefault();
-                        return;
-                    }
+        function closeModal() {
+            document.getElementById('navModal').classList.add('hidden');
+        }
 
-                    // Show loading state
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = `
-                <svg class="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+// Save Navigation Item (AJAX)
+function saveNavigationItem() {
+    const saveBtn = document.getElementById('modalSaveBtn');
+    const saveBtnText = document.getElementById('saveBtnText');
+    const originalText = saveBtnText.textContent;
+
+    // Show loading state
+    saveBtn.disabled = true;
+    saveBtnText.textContent = 'Saving...';
+
+    // Get values from modal inputs
+    const itemId = window.currentItemId;
+    const title = document.getElementById('modal-title').value;
+    const url = document.getElementById('modal-url').value;
+    const isActive = document.getElementById('modal-is_active').checked ? 1 : 0;
+
+    // Validate inputs
+    if (!title.trim() || !url.trim()) {
+        showNotification('Title and URL are required!', 'error');
+        saveBtn.disabled = false;
+        saveBtnText.textContent = originalText;
+        return;
+    }
+
+    // Get CSRF token
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    console.log('CSRF Token found:', !!csrfToken);
+    console.log('Item ID:', itemId);
+
+    // Gunakan route sesuai dengan yang ada di web.php
+    // Route: POST /navigation/update/{navigation}
+    const urlEndpoint = `/navigation/update/${itemId}`;
+    console.log('Endpoint URL:', urlEndpoint);
+    console.log('Data to send:', { title, url, is_active: isActive });
+
+    // Gunakan FormData
+    const formData = new FormData();
+    formData.append('_token', csrfToken);
+    formData.append('title', title);
+    formData.append('url', url);
+    formData.append('is_active', isActive);
+
+    // Debug: Show FormData contents
+    console.log('FormData contents:');
+    for (let [key, value] of formData.entries()) {
+        console.log(`${key}: ${value}`);
+    }
+
+    // Send request
+    fetch(urlEndpoint, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+                // JANGAN set Content-Type untuk FormData
+            },
+            body: formData
+        })
+        .then(response => {
+            console.log('Response received - Status:', response.status, response.statusText);
+            console.log('Response OK?:', response.ok);
+            
+            // Handle specific errors
+            if (response.status === 404) {
+                throw new Error(`Route not found. Please check if the item with ID ${itemId} exists.`);
+            }
+            
+            if (response.status === 419) {
+                throw new Error('CSRF token mismatch. Please refresh the page and try again.');
+            }
+            
+            if (response.status === 422) {
+                return response.json().then(data => {
+                    const errors = Object.values(data.errors || {}).flat().join(', ');
+                    throw new Error(`Validation failed: ${errors}`);
+                });
+            }
+            
+            if (!response.ok) {
+                return response.text().then(text => {
+                    console.error('Raw error response:', text);
+                    throw new Error(`Server error (${response.status}): ${text.substring(0, 100)}...`);
+                });
+            }
+            
+            return response.json();
+        })
+        .then(data => {
+            console.log('Success response:', data);
+            
+            if (data && data.success) {
+                // Show success message
+                saveBtnText.innerHTML = '✓ Saved!';
+                saveBtn.classList.remove('modal-btn-save');
+                saveBtn.classList.add('bg-green-600');
+
+                // Update the table row with new data
+                updateTableRow(itemId, title, url, isActive);
+
+                // Close modal after success
+                setTimeout(() => {
+                    closeModal();
+                    saveBtn.disabled = false;
+                    saveBtnText.textContent = 'Save Changes';
+                    saveBtn.classList.remove('bg-green-600');
+                    saveBtn.classList.add('modal-btn-save');
+
+                    showNotification(data.message || 'Navigation item updated successfully!', 'success');
+                }, 1500);
+            } else {
+                throw new Error(data?.message || 'Invalid response format from server');
+            }
+        })
+        .catch(error => {
+            console.error('Fetch error:', error);
+            console.error('Error stack:', error.stack);
+            
+            saveBtnText.innerHTML = '✗ Error!';
+            saveBtn.classList.add('bg-red-600');
+
+            setTimeout(() => {
+                saveBtn.disabled = false;
+                saveBtnText.textContent = originalText;
+                saveBtn.classList.remove('bg-red-600');
+                saveBtn.classList.add('modal-btn-save');
+
+                showNotification(error.message || 'Failed to save. Please check console for details.', 'error');
+            }, 2000);
+        });
+}
+
+        // Update table row after successful edit
+        function updateTableRow(itemId, title, url, isActive) {
+            const row = document.querySelector(`tr[data-id="${itemId}"]`);
+            if (row) {
+                // Update title
+                const titleCell = row.querySelector('.title-cell');
+                if (titleCell) titleCell.textContent = title;
+
+                // Update URL
+                const urlCell = row.querySelector('.url-cell');
+                const urlLink = urlCell ? urlCell.querySelector('a') : null;
+                if (urlLink) {
+                    urlLink.textContent = url;
+                    urlLink.href = url;
+                    urlLink.title = url;
+                } else if (urlCell) {
+                    // If no link element, update the cell directly
+                    urlCell.innerHTML = `<a href="${url}" target="_blank" class="truncate max-w-xs block">${url}</a>`;
+                }
+
+                // Update status
+                const statusBadge = row.querySelector('.status-badge');
+                if (statusBadge) {
+                    statusBadge.className = `status-badge ${isActive ? 'status-active' : 'status-inactive'}`;
+                    statusBadge.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="${isActive ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'}" />
                 </svg>
-                Saving...
+                ${isActive ? 'Active' : 'Inactive'}
             `;
-                });
-            }
-
-            // Modal functions - PERBAIKAN
-            window.closeDeleteModal = function() {
-                deleteItemId = null;
-                deleteItemTitle = null;
-                document.getElementById('deleteModal').classList.add('hidden');
-            };
-
-            window.confirmDelete = function() {
-                if (!deleteItemId) {
-                    closeDeleteModal();
-                    return;
                 }
-
-                const btn = document.getElementById('deleteConfirmBtn');
-                const originalText = btn.innerHTML;
-
-                btn.innerHTML = `
-            <svg class="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            Deleting...
-        `;
-                btn.disabled = true;
-
-                fetch(`/admin/navigation/${deleteItemId}/delete`, {
-                        method: 'DELETE',
-                        headers: {
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                            'Content-Type': 'application/json',
-                        }
-                    })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error('Network response was not ok');
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
-                        if (data.success) {
-                            // Success animation
-                            btn.innerHTML =
-                                '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Deleted!';
-                            btn.classList.remove('modal-btn-delete');
-                            btn.classList.add('bg-green-600', 'hover:bg-green-700');
-
-                            // Remove item from DOM
-                            const itemElement = document.querySelector(
-                                `.nav-item-card[data-id="${deleteItemId}"]`);
-                            if (itemElement) {
-                                itemElement.style.opacity = '0.5';
-                                itemElement.style.transform = 'scale(0.95)';
-                                setTimeout(() => {
-                                    itemElement.remove();
-
-                                    // Update order numbers after deletion
-                                    const items = navbarContainer.querySelectorAll(
-                                        '.sortable-item');
-                                    items.forEach((item, index) => {
-                                        const orderInput = item.querySelector(
-                                            '.order-input');
-                                        if (orderInput) {
-                                            orderInput.value = index + 1;
-                                        }
-                                    });
-                                }, 500);
-                            }
-
-                            setTimeout(() => {
-                                closeDeleteModal();
-                                btn.innerHTML = originalText;
-                                btn.disabled = false;
-                                btn.classList.remove('bg-green-600', 'hover:bg-green-700');
-                                btn.classList.add('modal-btn-delete');
-
-                                // Show success notification
-                                showNotification('Navigation item deleted successfully!',
-                                    'success');
-                            }, 1500);
-                        } else {
-                            throw new Error(data.message || 'Failed to delete');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        btn.innerHTML =
-                            '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg> Error!';
-                        btn.classList.add('bg-red-600', 'hover:bg-red-700');
-
-                        setTimeout(() => {
-                            closeDeleteModal();
-                            btn.innerHTML = originalText;
-                            btn.disabled = false;
-                            btn.classList.remove('bg-red-600', 'hover:bg-red-700');
-                            btn.classList.add('modal-btn-delete');
-
-                            // Show error notification
-                            showNotification('Failed to delete item. Please try again.', 'error');
-                        }, 2000);
-                    });
-            };
-
-            // Helper functions
-            function initializeFileUploads() {
-                document.querySelectorAll('.file-input-container').forEach(container => {
-                    const fileInput = container.querySelector('.file-input');
-                    const fileLabel = container.querySelector('.file-label');
-
-                    if (!fileInput || !fileLabel) return;
-
-                    fileLabel.addEventListener('dragover', function(e) {
-                        e.preventDefault();
-                        this.classList.add('dragover');
-                    });
-
-                    fileLabel.addEventListener('dragleave', function(e) {
-                        e.preventDefault();
-                        this.classList.remove('dragover');
-                    });
-
-                    fileLabel.addEventListener('drop', function(e) {
-                        e.preventDefault();
-                        this.classList.remove('dragover');
-                        fileInput.files = e.dataTransfer.files;
-
-                        // Show file name
-                        if (fileInput.files.length > 0) {
-                            const fileName = fileInput.files[0].name;
-                            this.querySelector('.file-text').textContent = fileName;
-                            this.querySelector('.file-subtext').textContent = 'File selected';
-                        }
-                    });
-
-                    fileInput.addEventListener('change', function() {
-                        if (this.files.length > 0) {
-                            const fileName = this.files[0].name;
-                            fileLabel.querySelector('.file-text').textContent = fileName;
-                            fileLabel.querySelector('.file-subtext').textContent = 'File selected';
-                        }
-                    });
-                });
+            } else {
+                console.warn(`Row with data-id="${itemId}" not found`);
             }
+        }
 
-            function initializeCheckboxToggles() {
-                document.querySelectorAll('.checkbox-toggle').forEach(checkbox => {
-                    const container = checkbox.closest('.checkbox-container');
-                    const checkboxInput = container.querySelector('.checkbox-input');
+// Update order after drag & drop
+function updateOrder() {
+    const items = document.querySelectorAll('tr.sortable-item');
+    const orderData = [];
 
-                    container.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        checkbox.checked = !checkbox.checked;
-                        if (checkbox.checked) {
-                            checkboxInput.classList.add('checked');
-                            checkboxInput.innerHTML = `
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                        </svg>
-                    `;
-                        } else {
-                            checkboxInput.classList.remove('checked');
-                            checkboxInput.innerHTML = '';
-                        }
-                    });
-                });
-            }
+    items.forEach((item, index) => {
+        const id = item.getAttribute('data-id');
+        const orderInput = item.querySelector('.order-input');
+        const orderCell = item.querySelector('.order-cell span:not(.drag-handle)');
 
-            function saveOrder(section) {
-                const items = [];
-                const container = document.querySelector(`#${section.replace('_', '-')}-container`);
+        if (orderInput) {
+            orderInput.value = index + 1;
+        }
+        if (orderCell) {
+            orderCell.textContent = index + 1;
+        }
 
-                if (container) {
-                    container.querySelectorAll('.sortable-item').forEach((item, index) => {
-                        const id = item.getAttribute('data-id');
-                        if (id) {
-                            items.push({
-                                id: id,
-                                order: index + 1
-                            });
-                        }
-                    });
+        if (id) {
+            orderData.push({
+                id: parseInt(id),
+                order: index + 1
+            });
+        }
+    });
 
-                    if (items.length > 0) {
-                        fetch('{{ route('admin.navbar-footer.update-order') }}', {
-                                method: 'POST',
-                                headers: {
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                                    'Content-Type': 'application/json',
-                                },
-                                body: JSON.stringify({
-                                    items: items
-                                })
-                            }).then(response => response.json())
-                            .then(data => {
-                                if (!data.success) {
-                                    console.error('Failed to update order:', data.message);
-                                }
-                            });
-                    }
+    console.log('Order data to send:', orderData);
+
+    // Save order via AJAX
+    if (orderData.length > 0) {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const url = '/navigation/update-order';
+        
+        console.log('Sending order update to:', url);
+        
+        fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    items: orderData,
+                    _token: csrfToken
+                })
+            })
+            .then(response => {
+                console.log('Update order response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Update order response data:', data);
+                if (data.success) {
+                    showNotification('Order updated successfully!', 'success');
+                } else {
+                    showNotification('Failed to update order: ' + (data.message || 'Unknown error'), 'error');
                 }
-            }
+            })
+            .catch(error => {
+                console.error('Error updating order:', error);
+                showNotification('Error updating order. Please try again.', 'error');
+            });
+    }
+}
+        function showNotification(message, type = 'success') {
+            // Remove existing notifications
+            const existing = document.querySelectorAll('.custom-notification');
+            existing.forEach(n => n.remove());
 
-            function validateForm() {
-                let isValid = true;
-                const requiredFields = form.querySelectorAll('[required]');
-
-                requiredFields.forEach(field => {
-                    if (!field.value.trim()) {
-                        field.style.borderColor = 'var(--color-danger)';
-                        isValid = false;
-
-                        // Scroll to first error
-                        if (isValid === false) {
-                            field.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'center'
-                            });
-                            field.focus();
-                        }
-                    } else {
-                        field.style.borderColor = '';
-                    }
-                });
-
-                if (!isValid) {
-                    showNotification('Please fill in all required fields.', 'error');
-                }
-
-                return isValid;
-            }
-
-            function showNotification(message, type = 'success') {
-                // Remove existing notifications
-                const existingNotifications = document.querySelectorAll('.custom-notification');
-                existingNotifications.forEach(n => n.remove());
-
-                // Create notification
-                const notification = document.createElement('div');
-                notification.className = `custom-notification fixed top-4 right-4 z-50 px-6 py-4 rounded-lg shadow-lg transform transition-all duration-300 ${
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `custom-notification fixed top-4 right-4 z-50 px-6 py-4 rounded-lg shadow-lg transform transition-all duration-300 ${
             type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
         }`;
-                notification.innerHTML = `
+            notification.innerHTML = `
             <div class="flex items-center gap-3">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${
@@ -1570,36 +1400,295 @@
             </div>
         `;
 
-                document.body.appendChild(notification);
+            document.body.appendChild(notification);
 
-                // Animate in
-                setTimeout(() => {
-                    notification.style.transform = 'translateX(0)';
-                }, 10);
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
 
-                // Remove after 3 seconds
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
                 setTimeout(() => {
-                    notification.style.transform = 'translateX(100%)';
-                    setTimeout(() => {
-                        notification.remove();
-                    }, 300);
-                }, 3000);
-            }
-        });
-    </script>
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+// Test function untuk route baru
+window.testRouteNew = function() {
+    console.log('=== Testing Navigation Update with New Route ===');
+    
+    // Get CSRF token
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    console.log('CSRF Token:', csrfToken);
+    
+    const testData = {
+        title: 'HOME Updated',
+        url: '/home-updated',
+        is_active: 1,
+        _token: csrfToken
+    };
+    
+    console.log('Test data:', testData);
+    
+    // Route baru: POST /navigation/update/{navigation}
+    const url = `/navigation/update/1`;
+    console.log('Testing URL:', url);
+    
+    // Dengan FormData
+    const formData = new FormData();
+    for (const key in testData) {
+        formData.append(key, testData[key]);
+    }
+    
+    fetch(url, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': csrfToken,
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
+        },
+        body: formData
+    })
+    .then(response => {
+        console.log('Response Status:', response.status, response.statusText);
+        console.log('Response Headers:', Object.fromEntries([...response.headers]));
+        return response.json().catch(() => response.text());
+    })
+    .then(data => {
+        console.log('Response Data:', data);
+    })
+    .catch(error => {
+        console.error('Fetch Error:', error);
+    });
+};
+
+// Jalankan di console: testRouteNew()    </script>
+
     <style>
         .custom-notification {
             transform: translateX(100%);
         }
 
-        .pl-8 {
-            padding-left: 2rem;
+        .grid {
+            display: grid;
         }
 
-        @media (max-width: 768px) {
-            .pl-8 {
-                padding-left: 0 !important;
+        .grid-cols-1 {
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Action Buttons Styles - Ditambahkan */
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .edit-btn {
+            background: rgba(49, 130, 206, 0.1);
+            color: var(--edit-color);
+            border: 1px solid rgba(49, 130, 206, 0.2);
+        }
+
+        .edit-btn:hover {
+            background: var(--edit-color);
+            color: white;
+        }
+
+        .delete-btn {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger-color);
+            border: 1px solid rgba(229, 62, 62, 0.2);
+        }
+
+        .delete-btn:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Section Badge Styles - Ditambahkan */
+        .section-badge {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* File Upload Styles - Ditambahkan */
+        .file-input-container {
+            position: relative;
+        }
+
+        .file-input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .file-label {
+            display: block;
+            padding: 1.5rem;
+            border: 2px dashed #CBD5E0;
+            border-radius: 12px;
+            text-align: center;
+            background: #F7FAFC;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .file-label:hover {
+            border-color: var(--primary-color);
+            background: rgba(29, 84, 108, 0.05);
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .file-text {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-subtext {
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        /* Image Preview Styles - Ditambahkan */
+        .image-preview-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            background: #F7FAFC;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-text {
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+        }
+
+        .no-image {
+            height: 150px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            border: 2px dashed #CBD5E0;
+            margin-bottom: 1rem;
+        }
+
+        .no-image svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            color: #A0AEC0;
+        }
+
+        /* Transition Utility */
+        .transition {
+            transition: all 0.3s ease;
+        }
+
+        /* Hover Background Utility */
+        .hover\:bg-gray-50:hover {
+            background-color: #F9FAFB;
+        }
+
+        /* Primary and Secondary Colors */
+        .bg-primary-color {
+            background-color: var(--primary-color);
+        }
+
+        .bg-secondary-color {
+            background-color: var(--secondary-color);
+        }
+
+        .hover\:bg-secondary-color:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Modal Button Colors */
+        .bg-green-600 {
+            background-color: #059669;
+        }
+
+        .hover\:bg-green-700:hover {
+            background-color: #047857;
+        }
+
+        .bg-red-600 {
+            background-color: #DC2626;
+        }
+
+        .hover\:bg-red-700:hover {
+            background-color: #B91C1C;
         }
     </style>
 @endsection

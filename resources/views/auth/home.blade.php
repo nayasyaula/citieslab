@@ -45,7 +45,7 @@
             color: var(--primary-color);
         }
 
-        /* Section Cards */
+        /* Cards */
         .section-card {
             background: white;
             border-radius: 16px;
@@ -54,7 +54,7 @@
             box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
             border: 1px solid rgba(226, 232, 240, 0.8);
             transition: all 0.3s ease;
-            position: relative;
+             position: relative;
             overflow: hidden;
         }
 
@@ -74,127 +74,112 @@
             border-radius: 5px 0 0 5px;
         }
 
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        /* Hero Slider List */
+        .hero-slider-list {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
         }
 
-        .section-title {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--color-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .section-title svg {
-            width: 24px;
-            height: 24px;
-            color: var(--color-primary);
-        }
-
-        .section-badge {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-            color: white;
-            padding: 0.25rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        /* Add Button */
-        .add-btn {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-            color: white;
-            border: none;
-            padding: 0.875rem 1.75rem;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 1rem;
-            box-shadow: 0 6px 20px rgba(29, 84, 108, 0.3);
-        }
-
-        .add-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(29, 84, 108, 0.4);
-        }
-
-        /* Item Cards */
-        .item-card {
-            background: var(--color-light);
-            border-radius: 14px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .item-card:hover {
-            border-color: var(--color-primary);
+        .hero-slider-item {
             background: white;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .hero-slider-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.1);
             transform: translateY(-2px);
         }
 
-        .item-card.new-item {
-            border-color: var(--color-accent);
-            background: rgba(42, 157, 143, 0.05);
+        .hero-slider-item.active {
+            border-color: var(--success-color);
+            background: rgba(56, 161, 105, 0.05);
         }
 
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        .hero-slider-item.inactive {
+            border-color: var(--danger-color);
+            background: rgba(229, 62, 62, 0.05);
         }
 
-        .item-title {
+        .slide-image-preview {
+            width: 200px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .slide-image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-info {
+            flex: 1;
+        }
+
+        .slide-title {
             font-size: 1.25rem;
             font-weight: 600;
-            color: var(--color-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
         }
 
-        .item-actions {
+        .slide-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .slide-meta {
             display: flex;
             align-items: center;
             gap: 1rem;
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
         }
 
-        .status-badge {
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .slide-order {
+            color: var(--primary-color);
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(29, 84, 108, 0.1);
+            border-radius: 20px;
+        }
+
+        .slide-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
         }
 
         .status-active {
             background: rgba(56, 161, 105, 0.15);
-            color: var(--color-success);
+            color: var(--success-color);
         }
 
         .status-inactive {
             background: rgba(229, 62, 62, 0.15);
-            color: var(--color-danger);
+            color: var(--danger-color);
+        }
+
+        .slide-actions {
+            display: flex;
+            gap: 0.75rem;
         }
 
         .action-btn {
@@ -205,48 +190,147 @@
             cursor: pointer;
             transition: all 0.2s ease;
             border: none;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            min-width: 80px;
+            justify-content: center;
         }
 
-        .toggle-btn {
-            background: rgba(29, 84, 108, 0.1);
-            color: var(--color-primary);
-            border: 1px solid rgba(29, 84, 108, 0.2);
+        .action-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
-        .toggle-btn:hover {
-            background: var(--color-primary);
+        .edit-btn {
+            background: rgba(49, 130, 206, 0.1);
+            color: var(--edit-color);
+            border: 1px solid rgba(49, 130, 206, 0.2);
+        }
+
+        .edit-btn:hover:not(:disabled) {
+            background: var(--edit-color);
             color: white;
         }
 
         .delete-btn {
             background: rgba(229, 62, 62, 0.1);
-            color: var(--color-danger);
+            color: var(--delete-color);
             border: 1px solid rgba(229, 62, 62, 0.2);
         }
 
-        .delete-btn:hover {
-            background: var(--color-danger);
+        .delete-btn:hover:not(:disabled) {
+            background: var(--delete-color);
             color: white;
         }
 
-        /* Drag Handle */
-        .drag-handle {
-            cursor: move;
-            padding: 0.5rem;
-            color: #718096;
-            transition: all 0.2s ease;
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            z-index: 10;
+        .toggle-btn {
+            background: rgba(29, 84, 108, 0.1);
+            color: var(--primary-color);
+            border: 1px solid rgba(29, 84, 108, 0.2);
         }
 
-        .drag-handle:hover {
-            color: var(--color-primary);
-            transform: scale(1.1);
+        .toggle-btn:hover:not(:disabled) {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--danger-color);
+            background: rgba(229, 62, 62, 0.1);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
         }
 
         /* Form Elements */
@@ -256,73 +340,69 @@
 
         .form-label {
             display: block;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             font-weight: 600;
-            color: var(--color-dark);
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .form-label svg {
-            width: 18px;
-            height: 18px;
-            color: var(--color-primary);
+            color: var(--text-dark);
+            font-size: 0.95rem;
         }
 
         .required::after {
             content: '*';
-            color: var(--color-danger);
+            color: var(--danger-color);
             margin-left: 0.25rem;
         }
 
         .form-control {
             width: 100%;
-            padding: 1rem 1.25rem;
-            border: 2px solid #E2E8F0;
-            border-radius: 12px;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
             font-size: 1rem;
             transition: all 0.3s ease;
             background: white;
-            font-family: inherit;
         }
 
         .form-control:focus {
             outline: none;
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.1);
-            background: white;
-        }
-
-        .form-control::placeholder {
-            color: #A0AEC0;
-        }
-
-        .form-text {
-            font-size: 0.875rem;
-            color: #718096;
-            margin-top: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .form-text svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(29, 84, 108, 0.1);
         }
 
         .textarea {
-            min-height: 150px;
+            min-height: 120px;
             resize: vertical;
             line-height: 1.6;
         }
 
-        /* File Input Styling */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .image-preview-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 1rem;
+            background: #f7fafc;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--border-color);
+        }
+
+        .image-preview {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+        }
+
         .file-input-container {
             position: relative;
+            margin-top: 1rem;
         }
 
         .file-input {
@@ -336,345 +416,185 @@
 
         .file-label {
             display: block;
-            padding: 1.5rem;
+            padding: 2rem;
             border: 2px dashed #CBD5E0;
             border-radius: 12px;
             text-align: center;
-            background: var(--color-light);
-            transition: all 0.3s ease;
+            background: var(--hover-bg);
             cursor: pointer;
-            position: relative;
+            transition: all 0.3s ease;
         }
 
         .file-label:hover {
-            border-color: var(--color-primary);
+            border-color: var(--primary-color);
             background: rgba(29, 84, 108, 0.05);
         }
 
-        .file-label.dragover {
-            border-color: var(--color-accent);
-            background: rgba(42, 157, 143, 0.1);
-        }
-
-        .file-icon {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 1rem;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .file-icon svg {
-            width: 24px;
-            height: 24px;
+        /* Buttons */
+        .add-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
-        }
-
-        .file-text {
+            border: none;
+            padding: 0.875rem 1.75rem;
+            border-radius: 10px;
             font-weight: 600;
-            color: var(--color-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .file-subtext {
-            font-size: 0.875rem;
-            color: #718096;
-        }
-
-        /* Image Preview */
-        .image-preview-container {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .image-preview {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .image-preview:hover {
-            transform: scale(1.05);
-        }
-
-        .image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .image-preview-container:hover .image-overlay {
-            opacity: 1;
-        }
-
-        .image-text {
-            color: white;
-            font-weight: 600;
-            padding: 0.5rem 1rem;
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 20px;
-        }
-
-        .no-image {
-            height: 250px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #718096;
-            border: 2px dashed #CBD5E0;
-        }
-
-        .no-image svg {
-            width: 48px;
-            height: 48px;
-            margin-bottom: 1rem;
-            color: #A0AEC0;
-        }
-
-        /* Badges */
-        .badge {
+            cursor: pointer;
+            transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 600;
+            gap: 0.75rem;
         }
 
-        .badge-new {
-            background: rgba(42, 157, 143, 0.15);
-            color: var(--color-accent);
-        }
-
-        .badge-draft {
-            background: rgba(214, 158, 46, 0.15);
-            color: var(--color-warning);
-        }
-
-        /* Grid Layouts */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        /* Buttons */
-        .btn-group {
-            display: flex;
-            gap: 1rem;
-            justify-content: flex-end;
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 2px solid var(--color-light);
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
         }
 
         .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 12px;
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
             font-weight: 600;
-            font-size: 1rem;
             cursor: pointer;
             transition: all 0.3s ease;
             border: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            min-width: 160px;
+            min-width: 120px;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .btn-cancel {
             background: white;
-            color: var(--color-dark);
-            border: 2px solid #E2E8F0;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
         }
 
-        .btn-cancel:hover {
-            background: #F7FAFC;
-            border-color: var(--color-dark);
-            transform: translateY(-2px);
+        .btn-cancel:hover:not(:disabled) {
+            background: var(--hover-bg);
         }
 
-        .btn-submit {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        .btn-save {
+            background: var(--primary-color);
             color: white;
-            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
         }
 
-        .btn-submit:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(29, 84, 108, 0.4);
+        .btn-save:hover:not(:disabled) {
+            background: var(--secondary-color);
         }
 
-        .btn-submit:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none !important;
-            box-shadow: none !important;
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
         }
 
-        /* Alert Messages */
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1.5rem;
+            color: var(--border-color);
+        }
+
+        /* Alert */
         .alert {
-            padding: 1.25rem 1.5rem;
+            padding: 1rem 1.5rem;
             border-radius: 12px;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
             gap: 1rem;
-            animation: slideIn 0.3s ease;
         }
 
         .alert-success {
-            background: rgba(56, 161, 105, 0.15);
-            border: 2px solid var(--color-success);
-            color: var(--color-success);
+            background: var(--success-bg);
+            color: var(--success-color);
+            border: 2px solid var(--success-color);
         }
 
         .alert-error {
-            background: rgba(229, 62, 62, 0.1);
-            border: 2px solid var(--color-danger);
-            color: var(--color-danger);
+            background: var(--danger-bg);
+            color: var(--danger-color);
+            border: 2px solid var(--danger-color);
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
         }
 
-        /* Sortable Styles */
-        .sortable-list {
-            position: relative;
+        .notification.show {
+            transform: translateX(0);
         }
 
-        .sortable-ghost {
-            opacity: 0.4;
-            background: rgba(29, 84, 108, 0.1);
+        .notification-success {
+            background: var(--success-color);
         }
 
-        .sortable-drag {
-            opacity: 0.8;
-            transform: rotate(2deg);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            z-index: 9999 !important;
+        .notification-error {
+            background: var(--danger-color);
         }
 
-        /* Loading State */
+        /* Loading */
         .loading {
-            position: relative;
-            opacity: 0.7;
-            pointer-events: none;
-        }
-
-        .loading::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+            display: inline-block;
             width: 20px;
             height: 20px;
-            border: 2px solid #f3f3f3;
-            border-top: 2px solid var(--color-primary);
+            border: 2px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
+            border-top-color: white;
             animation: spin 1s linear infinite;
         }
 
         @keyframes spin {
-            0% {
-                transform: translate(-50%, -50%) rotate(0deg);
-            }
-
-            100% {
-                transform: translate(-50%, -50%) rotate(360deg);
+            to {
+                transform: rotate(360deg);
             }
         }
 
         /* Responsive */
-        @media (max-width: 1024px) {
-            .grid-3 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
         @media (max-width: 768px) {
-            .section-card {
-                padding: 1.75rem;
-            }
-
-            .page-title {
-                font-size: 2rem;
-            }
-
-            .section-header {
+            .hero-slider-item {
                 flex-direction: column;
-                gap: 1rem;
                 align-items: flex-start;
-            }
-
-            .grid-2,
-            .grid-3 {
-                grid-template-columns: 1fr;
-            }
-
-            .item-header {
-                flex-direction: column;
                 gap: 1rem;
-                align-items: flex-start;
             }
 
-            .item-actions {
+            .slide-image-preview {
+                width: 100%;
+                height: 150px;
+            }
+
+            .slide-actions {
                 width: 100%;
                 justify-content: space-between;
             }
 
-            .btn-group {
-                flex-direction: column;
+            .grid-2 {
+                grid-template-columns: 1fr;
             }
 
-            .btn {
-                width: 100%;
+            .modal-content {
+                width: 95%;
+                margin: 1rem;
             }
 
-            .drag-handle {
-                position: relative;
-                top: auto;
-                left: auto;
-                margin-bottom: 1rem;
-            }
-
-            .pl-8 {
-                padding-left: 0 !important;
+            .modal-body {
+                padding: 1.5rem;
             }
         }
 
@@ -687,13 +607,11 @@
                 font-size: 1.75rem;
             }
 
-            .form-control {
-                padding: 0.875rem 1rem;
-            }
-
-            .action-btn {
-                padding: 0.4rem 0.75rem;
-                font-size: 0.8rem;
+            .modal-content {
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+                max-height: 100vh;
             }
         }
     </style>
@@ -702,11 +620,19 @@
         <!-- Header -->
         <div class="page-header">
             <h1 class="page-title">Home Page Content</h1>
+            <button type="button" id="add-hero-slide-btn" class="add-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add New Slide
+            </button>
         </div>
 
         @if (session('success'))
             <div class="alert alert-success">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {{ session('success') }}
@@ -724,815 +650,937 @@
             </div>
         @endif
 
-        <form action="{{ route('admin.home.update') }}" method="POST" enctype="multipart/form-data" id="home-content-form">
-            @csrf
-            @method('PUT')
+        <!-- Hero Slider Section -->
+        <div class="section-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                Hero Slider
+                <span class="text-sm font-normal text-gray-600 ml-2">({{ count($heroSlides ?? []) }} slides)</span>
+            </h2>
 
-            <!-- Hero Slider Section -->
-            <div class="section-card">
-                <div class="section-header">
-                    <div class="section-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                        </svg>
-                        Hero Slider
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <span class="section-badge">{{ count($heroSlides ?? []) }} Slides</span>
-                        <button type="button" id="add-hero-slide" class="add-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                            </svg>
-                            Add New Slide
-                        </button>
-                    </div>
-                </div>
-
-                <div id="hero-slides-container" class="sortable-list space-y-6">
-                    @foreach ($heroSlides as $slide)
-                        <div class="item-card sortable-item" data-id="{{ $slide->id }}">
-                            <div class="drag-handle">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 8h16M4 16h16" />
-                                </svg>
-                            </div>
-                            <div class="pl-8">
-                                <div class="item-header">
-                                    <div class="item-title">
-                                        <span
-                                            class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">
-                                            Slide {{ $loop->iteration }}
-                                        </span>
-                                        <input type="hidden" name="hero_slides[{{ $slide->id }}][id]"
-                                            value="{{ $slide->id }}">
-                                        <input type="hidden" name="hero_slides[{{ $slide->id }}][order]"
-                                            value="{{ $slide->order }}" class="order-input">
-                                    </div>
-                                    <div class="item-actions">
-                                        <span
-                                            class="status-badge {{ $slide->is_active ? 'status-active' : 'status-inactive' }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="{{ $slide->is_active ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12' }}" />
-                                            </svg>
-                                            {{ $slide->is_active ? 'Active' : 'Inactive' }}
-                                        </span>
-                                        <button type="button" class="action-btn toggle-btn toggle-status-btn"
-                                            data-id="{{ $slide->id }}" data-section="hero_slider">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                                            </svg>
-                                            Toggle
-                                        </button>
-                                        <button type="button" class="action-btn delete-btn delete-item-btn"
-                                            data-id="{{ $slide->id }}" data-section="hero_slider">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                            </svg>
-                                            Delete
-                                        </button>
-                                    </div>
+            <div class="hero-slider-list" id="hero-slides-list">
+                @forelse ($heroSlides as $slide)
+                    <div class="hero-slider-item {{ $slide->is_active ? 'active' : 'inactive' }}"
+                        data-id="{{ $slide->id }}">
+                        <div class="slide-image-preview">
+                            @if ($slide->image_url)
+                                <img src="{{ asset('storage/' . $slide->image_url) }}" alt="{{ $slide->title }}">
+                            @else
+                                <div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
                                 </div>
+                            @endif
+                        </div>
 
-                                <div class="grid-2 gap-6">
-                                    <div class="space-y-6">
-                                        <div class="form-group">
-                                            <label class="form-label">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                                                </svg>
-                                                Title
-                                            </label>
-                                            <input type="text" name="hero_slides[{{ $slide->id }}][title]"
-                                                value="{{ old("hero_slides.{$slide->id}.title", $slide->title) }}"
-                                                class="form-control" placeholder="Enter slide title">
-
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label class="form-label">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M4 6h16M4 12h16M4 18h16" />
-                                                </svg>
-                                                Description
-                                            </label>
-                                            <textarea name="hero_slides[{{ $slide->id }}][description]" rows="4" class="form-control textarea"
-                                                placeholder="Enter slide description">{{ old("hero_slides.{$slide->id}.description", $slide->description) }}</textarea>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="space-y-6">
-                                        <div class="form-group">
-                                            <label class="form-label">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                                </svg>
-                                                Current Image
-                                            </label>
-                                            @if ($slide->image_url)
-                                                <div class="image-preview-container">
-                                                    <img src="{{ asset('storage/' . $slide->image_url) }}"
-                                                        alt="{{ $slide->title }}" class="image-preview">
-                                                    <div class="image-overlay">
-                                                        <span class="image-text">Current Image</span>
-                                                    </div>
-                                                </div>
-                                            @else
-                                                <div class="no-image">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                        viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                                    </svg>
-                                                    <span>No image uploaded</span>
-                                                </div>
-                                            @endif
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label class="form-label">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                                                </svg>
-                                                Change Image (Optional)
-                                            </label>
-                                            <div class="file-input-container">
-                                                <input type="file" id="image-{{ $slide->id }}"
-                                                    name="hero_slides[{{ $slide->id }}][image]" accept="image/*"
-                                                    class="file-input">
-                                                <label for="image-{{ $slide->id }}" class="file-label">
-                                                    <div class="file-icon">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                stroke-width="2"
-                                                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                                                        </svg>
-                                                    </div>
-                                                    <div class="file-text">Click to upload or drag and drop</div>
-                                                    <div class="file-subtext">PNG, JPG, WEBP up to 2MB</div>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                        <div class="slide-info">
+                            <div class="slide-title">{{ $slide->title ?: 'Untitled Slide' }}</div>
+                            <div class="slide-desc">{{ $slide->description ?: 'No description' }}</div>
+                            <div class="slide-meta">
+                                <span class="slide-order">Slide {{ $slide->order }}</span>
+                                <span class="slide-status {{ $slide->is_active ? 'status-active' : 'status-inactive' }}">
+                                    {{ $slide->is_active ? 'Active' : 'Inactive' }}
+                                </span>
+                                <span class="text-gray-500 text-sm">
+                                    {{ $slide->created_at->format('M d, Y') }}
+                                </span>
                             </div>
                         </div>
-                    @endforeach
-                </div>
 
-                <!-- Template for new hero slide -->
-                <template id="new-hero-slide-template">
-                    <div class="item-card new-item">
-                        <div class="drag-handle">
+                        <div class="slide-actions">
+                            <button type="button" class="action-btn edit-btn edit-slide-btn"
+                                data-id="{{ $slide->id }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                                Edit
+                            </button>
+
+                            <button type="button" class="action-btn toggle-btn toggle-slide-btn"
+                                data-id="{{ $slide->id }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                </svg>
+                                Toggle
+                            </button>
+
+                            <button type="button" class="action-btn delete-btn delete-slide-btn"
+                                data-id="{{ $slide->id }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                @empty
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">No slides yet</h3>
+                        <p class="text-gray-600 mb-4">Add your first hero slider slide to get started.</p>
+                        <button type="button" id="add-first-slide-btn" class="add-btn">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 8h16M4 16h16" />
+                                    d="M12 4v16m8-8H4" />
                             </svg>
-                        </div>
-                        <div class="pl-8">
-                            <div class="item-header">
-                                <div class="item-title">
-                                    <span class="badge badge-new">NEW</span>
-                                    New Slide
-                                </div>
-                                <button type="button" class="action-btn delete-btn remove-new-item-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M6 18L18 6M6 6l12 12" />
-                                    </svg>
-                                    Remove
-                                </button>
-                            </div>
+                            Add First Slide
+                        </button>
+                    </div>
+                @endforelse
+            </div>
+        </div>
 
-                            <div class="grid-2 gap-6">
-                                <div class="space-y-6">
-                                    <div class="form-group">
-                                        <label class="form-label required">
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                                stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                                            </svg>
-                                            Title
-                                        </label>
-                                        <input type="text" name="hero_slides[new_{{ 'index' }}][title]"
-                                            class="form-control" placeholder="Enter slide title" required>
-                                    </div>
+        <!-- Features Section -->
+        <div class="section-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                Features Section
+                <span class="text-sm font-normal text-gray-600 ml-2">({{ count($features ?? []) }} features)</span>
+            </h2>
 
-                                    <div class="form-group">
-                                        <label class="form-label required">
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                                stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M4 6h16M4 12h16M4 18h16" />
-                                            </svg>
-                                            Description
-                                        </label>
-                                        <textarea name="hero_slides[new_{{ 'index' }}][description]" rows="4" class="form-control textarea"
-                                            placeholder="Enter slide description" required></textarea>
-                                    </div>
+            <form id="features-form" method="POST" action="{{ route('admin.home.update') }}">
+                @csrf
+                @method('PUT')
+
+                <div class="grid-2">
+                    @foreach ($features as $feature)
+                        <div class="hero-slider-item feature-item" data-id="{{ $feature->id }}">
+                            <div class="slide-info">
+                                <input type="hidden" name="features[{{ $feature->id }}][id]"
+                                    value="{{ $feature->id }}">
+
+                                <div class="form-group">
+                                    <label class="form-label">Title</label>
+                                    <input type="text" name="features[{{ $feature->id }}][title]"
+                                        value="{{ old('features.' . $feature->id . '.title', $feature->title) }}"
+                                        class="form-control">
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="form-label required">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                                        </svg>
-                                        Image
-                                    </label>
-                                    <div class="file-input-container">
-                                        <input type="file" id="new-image-{{ 'index' }}"
-                                            name="hero_slides[new_{{ 'index' }}][image]" accept="image/*"
-                                            class="file-input" required>
-                                        <label for="new-image-{{ 'index' }}" class="file-label">
-                                            <div class="file-icon">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                                                </svg>
-                                            </div>
-                                            <div class="file-text">Click to upload or drag and drop</div>
-                                            <div class="file-subtext">PNG, JPG, WEBP up to 2MB</div>
-                                        </label>
-                                    </div>
-                                    <p class="form-text">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                        </svg>
-                                        Recommended size: 1920x600px, landscape orientation
-                                    </p>
+                                    <label class="form-label">Description</label>
+                                    <textarea name="features[{{ $feature->id }}][description]" class="form-control textarea" rows="3">{{ old('features.' . $feature->id . '.description', $feature->description) }}</textarea>
                                 </div>
-                            </div>
 
-                            <input type="hidden" name="hero_slides[new_{{ 'index' }}][is_active]" value="1">
-                            <input type="hidden" name="hero_slides[new_{{ 'index' }}][order]" value="0"
-                                class="order-input">
-                        </div>
-                    </div>
-                </template>
-            </div>
-
-            <!-- Features Section -->
-            <div class="section-card">
-                <div class="section-header">
-                    <div class="section-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Features Section
-                    </div>
-                    <span class="section-badge">{{ count($features ?? []) }} Features</span>
-                </div>
-
-                <div id="features-container" class="grid-2">
-                    @foreach ($features as $feature)
-                        <div class="item-card">
-                            <div class="item-header">
-                                <div class="item-title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    {{ $feature->title ?: 'Feature ' . $loop->iteration }}
-                                </div>
-                                <div class="item-actions">
+                                <div class="slide-meta">
                                     <span
-                                        class="status-badge {{ $feature->is_active ? 'status-active' : 'status-inactive' }}">
+                                        class="slide-status {{ $feature->is_active ? 'status-active' : 'status-inactive' }}">
                                         {{ $feature->is_active ? 'Active' : 'Inactive' }}
                                     </span>
-                                    <button type="button" class="action-btn toggle-btn toggle-status-btn"
-                                        data-id="{{ $feature->id }}" data-section="features">
-                                        Toggle
-                                    </button>
                                 </div>
                             </div>
 
-                            <input type="hidden" name="features[{{ $feature->id }}][id]" value="{{ $feature->id }}">
-
-                            <div class="form-group">
-                                <label class="form-label">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                        stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                                    </svg>
-                                    Title
-                                </label>
-                                <input type="text" name="features[{{ $feature->id }}][title]"
-                                    value="{{ old("features.{$feature->id}.title", $feature->title) }}"
-                                    class="form-control" placeholder="Enter feature title">
-
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                        stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M4 6h16M4 12h16M4 18h16" />
-                                    </svg>
-                                    Description
-                                </label>
-                                <textarea name="features[{{ $feature->id }}][description]" rows="4" class="form-control textarea"
-                                    placeholder="Enter feature description">{{ old("features.{$feature->id}.description", $feature->description) }}</textarea>
-
+                            <div class="slide-actions">
+                                <button type="button" class="action-btn toggle-btn toggle-feature-btn"
+                                    data-id="{{ $feature->id }}">
+                                    Toggle
+                                </button>
                             </div>
                         </div>
                     @endforeach
                 </div>
-            </div>
 
-            <!-- Action Buttons -->
-            <div class="btn-group">
-                <a href="{{ route('admin.dashboard') }}" class="btn btn-cancel">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                <div class="flex justify-end mt-6">
+                    <button type="submit" class="btn btn-save" id="save-features-btn">
+                        Save Features
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Hero Slide Modal -->
+    <div id="edit-slide-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Hero Slide</h3>
+                <button type="button" class="modal-close close-edit-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
-                    Cancel
-                </a>
-                <button type="submit" class="btn btn-submit" id="submit-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    Save All Changes
                 </button>
             </div>
-        </form>
+
+            <form id="edit-slide-form" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body">
+                    <input type="hidden" id="edit-slide-id" name="id">
+
+                    <div class="grid-2">
+                        <div class="space-y-4">
+                            <div class="form-group">
+                                <label class="form-label required" for="edit-title">Title</label>
+                                <input type="text" id="edit-title" name="title" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required" for="edit-description">Description</label>
+                                <textarea id="edit-description" name="description" class="form-control textarea" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <div class="flex items-center space-x-4 mt-2">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="is_active" value="1" class="mr-2">
+                                        <span>Active</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="is_active" value="0" class="mr-2">
+                                        <span>Inactive</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="form-group">
+                                <label class="form-label">Current Image</label>
+                                <div class="image-preview-container" id="current-image-container">
+                                    <div class="text-center text-gray-500">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-2"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <p>Loading image...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="edit-image">Change Image (Optional)</label>
+                                <div class="file-input-container">
+                                    <input type="file" id="edit-image" name="image" accept="image/*"
+                                        class="file-input">
+                                    <label for="edit-image" class="file-label">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto mb-2 text-gray-400"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                        </svg>
+                                        <span>Click to upload or drag and drop</span>
+                                        <span class="text-sm text-gray-500 mt-1">PNG, JPG, WEBP up to 2MB</span>
+                                    </label>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-2">
+                                    Recommended size: 1920x600px, landscape orientation
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cancel close-edit-modal">Cancel</button>
+                    <button type="submit" class="btn btn-save" id="save-changes-btn">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <!-- Add Hero Slide Modal -->
+    <div id="add-slide-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Hero Slide</h3>
+                <button type="button" class="modal-close close-add-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="add-slide-form" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body">
+                    <div class="grid-2">
+                        <div class="space-y-4">
+                            <div class="form-group">
+                                <label class="form-label required" for="add-title">Title</label>
+                                <input type="text" id="add-title" name="title" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required" for="add-description">Description</label>
+                                <textarea id="add-description" name="description" class="form-control textarea" rows="4" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <div class="flex items-center space-x-4 mt-2">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="is_active" value="1" class="mr-2" checked>
+                                        <span>Active</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="is_active" value="0" class="mr-2">
+                                        <span>Inactive</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="form-group">
+                                <label class="form-label required" for="add-image">Image</label>
+                                <div class="file-input-container">
+                                    <input type="file" id="add-image" name="image" accept="image/*"
+                                        class="file-input" required>
+                                    <label for="add-image" class="file-label">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto mb-2 text-gray-400"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                        </svg>
+                                        <span>Click to upload or drag and drop</span>
+                                        <span class="text-sm text-gray-500 mt-1">PNG, JPG, WEBP up to 2MB</span>
+                                    </label>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-2">
+                                    Recommended size: 1920x600px, landscape orientation
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cancel close-add-modal">Cancel</button>
+                    <button type="submit" class="btn btn-save" id="save-new-slide-btn">
+                        Add Slide
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            let newSlideIndex = 0;
-            // File upload drag and drop
-            initializeFileUploads();
+            console.log('Home page loaded');
 
-            // Initialize Sortable for hero slides
-            const heroSlidesContainer = document.getElementById('hero-slides-container');
-            if (heroSlidesContainer) {
-                new Sortable(heroSlidesContainer, {
-                    animation: 150,
-                    ghostClass: 'sortable-ghost',
-                    handle: '.drag-handle',
-                    onStart: function(evt) {
-                        evt.item.classList.add('sortable-drag');
-                    },
-                    onEnd: function(evt) {
-                        evt.item.classList.remove('sortable-drag');
+            // Get CSRF token
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
-                        // Update order numbers
-                        const items = heroSlidesContainer.querySelectorAll('.sortable-item');
-                        items.forEach((item, index) => {
-                            const orderInput = item.querySelector('.order-input');
-                            if (orderInput) {
-                                orderInput.value = index + 1;
-                            }
-                        });
+            // Modal Elements
+            const editModal = document.getElementById('edit-slide-modal');
+            const addModal = document.getElementById('add-slide-modal');
+            const editForm = document.getElementById('edit-slide-form');
+            const addForm = document.getElementById('add-slide-form');
+            const featuresForm = document.getElementById('features-form');
+            const heroSlidesList = document.getElementById('hero-slides-list');
 
-                        // Save order via AJAX
-                        saveOrder('hero_slider');
-                    }
-                });
+            // Debug modal existence
+            console.log('Edit modal:', editModal);
+            console.log('Add modal:', addModal);
+
+            // Show Modal Functions
+            function showEditModal() {
+                console.log('Showing edit modal');
+                editModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
             }
 
-            // Save order function
-            function saveOrder(section) {
-                const items = [];
-                const container = document.querySelector(`#${section.replace('_', '-')}-container`);
+            function showAddModal() {
+                console.log('Showing add modal');
+                addModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
 
-                if (container) {
-                    container.querySelectorAll('.sortable-item').forEach((item, index) => {
-                        const id = item.getAttribute('data-id');
-                        if (id) {
-                            items.push({
-                                id: id,
-                                order: index + 1
-                            });
-                        }
-                    });
+            // Close Modal Functions
+            function closeEditModal() {
+                editModal.classList.remove('active');
+                editForm.reset();
+                document.body.style.overflow = 'auto';
+            }
 
-                    if (items.length > 0) {
-                        fetch('{{ route('admin.home.update-order') }}', {
-                                method: 'POST',
-                                headers: {
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                                    'Content-Type': 'application/json',
-                                },
-                                body: JSON.stringify({
-                                    items: items
-                                })
-                            }).then(response => response.json())
-                            .then(data => {
-                                if (!data.success) {
-                                    console.error('Failed to update order:', data.message);
-                                }
-                            });
-                    }
+            function closeAddModal() {
+                addModal.classList.remove('active');
+                addForm.reset();
+                document.body.style.overflow = 'auto';
+            }
+
+            // Event Listeners for opening modals
+            document.getElementById('add-hero-slide-btn')?.addEventListener('click', showAddModal);
+            document.getElementById('add-first-slide-btn')?.addEventListener('click', showAddModal);
+
+            // Event Listeners for closing modals
+            document.querySelectorAll('.close-edit-modal').forEach(btn => {
+                btn.addEventListener('click', closeEditModal);
+            });
+
+            document.querySelectorAll('.close-add-modal').forEach(btn => {
+                btn.addEventListener('click', closeAddModal);
+            });
+
+            // Close modal when clicking outside
+            editModal?.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeEditModal();
                 }
+            });
+
+            addModal?.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeAddModal();
+                }
+            });
+
+            // Open Edit Modal for slide
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.edit-slide-btn')) {
+                    const slideId = e.target.closest('.edit-slide-btn').getAttribute('data-id');
+                    console.log('Opening edit modal for slide:', slideId);
+                    loadSlideData(slideId);
+                }
+            });
+
+            // Load slide data for edit
+            function loadSlideData(slideId) {
+                const imageContainer = document.getElementById('current-image-container');
+                imageContainer.innerHTML = `
+                    <div class="text-center text-gray-500">
+                        <div class="loading mx-auto mb-2"></div>
+                        <p>Loading slide data...</p>
+                    </div>
+                `;
+
+                fetch(`/hero-slides/${slideId}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Failed to load slide: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            const slide = data.slide;
+
+                            document.getElementById('edit-slide-id').value = slide.id;
+                            document.getElementById('edit-title').value = slide.title || '';
+                            document.getElementById('edit-description').value = slide.description || '';
+
+                            // Set active status
+                            document.querySelectorAll('#edit-slide-form input[name="is_active"]').forEach(
+                                radio => {
+                                    radio.checked = radio.value == slide.is_active;
+                                });
+
+                            // Set current image
+                            if (slide.image_url) {
+                                imageContainer.innerHTML = `
+                                    <img src="/storage/${slide.image_url}" alt="${slide.title}" class="image-preview">
+                                    <div class="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-sm">
+                                        Current Image
+                                    </div>
+                                `;
+                            } else {
+                                imageContainer.innerHTML = `
+                                    <div class="h-full flex flex-col items-center justify-center text-gray-500">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <p>No image uploaded</p>
+                                    </div>
+                                `;
+                            }
+
+                            showEditModal();
+                        } else {
+                            throw new Error(data.message || 'Failed to load slide');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading slide:', error);
+                        imageContainer.innerHTML = `
+                            <div class="text-center text-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <p>Failed to load image</p>
+                            </div>
+                        `;
+                        showNotification('Failed to load slide: ' + error.message, 'error');
+                    });
             }
 
-            // Toggle status functionality
+            // Save Slide Changes
+            editForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const slideId = document.getElementById('edit-slide-id').value;
+                const formData = new FormData(this);
+                const saveBtn = document.getElementById('save-changes-btn');
+                const originalText = saveBtn.innerHTML;
+
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<div class="loading"></div> Saving...';
+
+                fetch(`/hero-slides/${slideId}/update`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': csrfToken,
+                        },
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            closeEditModal();
+                            showNotification('Slide updated successfully!', 'success');
+                            updateSlideInList(data.slide);
+                        } else {
+                            throw new Error(data.message || 'Failed to update slide');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error updating slide:', error);
+                        showNotification('Failed to update slide: ' + error.message, 'error');
+                    })
+                    .finally(() => {
+                        saveBtn.disabled = false;
+                        saveBtn.innerHTML = originalText;
+                    });
+            });
+
+            // Add New Slide
+            addForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const formData = new FormData(this);
+                const saveBtn = document.getElementById('save-new-slide-btn');
+                const originalText = saveBtn.innerHTML;
+
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<div class="loading"></div> Adding...';
+
+                fetch('/hero-slides', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': csrfToken
+                        },
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            closeAddModal();
+                            showNotification('Slide added successfully!', 'success');
+                            addSlideToList(data.slide);
+                        } else {
+                            throw new Error(data.message || 'Failed to add slide');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error adding slide:', error);
+                        showNotification('Failed to add slide: ' + error.message, 'error');
+                    })
+                    .finally(() => {
+                        saveBtn.disabled = false;
+                        saveBtn.innerHTML = originalText;
+                    });
+            });
+
+            // Toggle Slide Status
             document.addEventListener('click', function(e) {
-                if (e.target.closest('.toggle-status-btn')) {
-                    const button = e.target.closest('.toggle-status-btn');
-                    const itemId = button.getAttribute('data-id');
-                    const section = button.getAttribute('data-section');
-
-                    if (!itemId || !section) return;
-
-                    // Show loading state
-                    button.classList.add('loading');
+                if (e.target.closest('.toggle-slide-btn')) {
+                    const slideId = e.target.closest('.toggle-slide-btn').getAttribute('data-id');
+                    const slideItem = e.target.closest('.hero-slider-item');
+                    const statusBadge = slideItem.querySelector('.slide-status');
+                    const button = e.target.closest('.toggle-slide-btn');
                     const originalText = button.innerHTML;
 
-                    // Get the status badge
-                    const statusBadge = button.closest('.item-actions').querySelector('.status-badge');
+                    button.disabled = true;
+                    button.innerHTML = '<div class="loading"></div>';
 
-                    fetch(`/admin/home/${itemId}/toggle-status`, {
+                    fetch(`/hero-slides/${slideId}/toggle`, {
                             method: 'POST',
                             headers: {
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')
-                                    .content,
-                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': csrfToken,
+                                'Content-Type': 'application/json'
                             }
                         })
-                        .then(response => {
-                            if (!response.ok) {
-                                throw new Error('Network response was not ok');
-                            }
-                            return response.json();
-                        })
+                        .then(response => response.json())
                         .then(data => {
                             if (data.success) {
-                                // Update status badge
+                                slideItem.classList.toggle('active');
+                                slideItem.classList.toggle('inactive');
+
                                 if (data.is_active) {
-                                    statusBadge.className = 'status-badge status-active';
-                                    statusBadge.innerHTML = `
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                Active
-                            `;
+                                    statusBadge.className = 'slide-status status-active';
+                                    statusBadge.textContent = 'Active';
                                 } else {
-                                    statusBadge.className = 'status-badge status-inactive';
-                                    statusBadge.innerHTML = `
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                                Inactive
-                            `;
+                                    statusBadge.className = 'slide-status status-inactive';
+                                    statusBadge.textContent = 'Inactive';
                                 }
 
-                                // Show success message
                                 showNotification('Status updated successfully!', 'success');
                             } else {
                                 throw new Error(data.message || 'Failed to update status');
                             }
                         })
                         .catch(error => {
-                            console.error('Error:', error);
-                            showNotification(error.message ||
-                                'Failed to update status. Please try again.', 'error');
+                            console.error('Error toggling slide:', error);
+                            showNotification('Failed to update status: ' + error.message, 'error');
                         })
                         .finally(() => {
-                            button.classList.remove('loading');
+                            button.disabled = false;
+                            button.innerHTML = originalText;
+                        });
+                }
+
+                // Toggle Feature Status
+                if (e.target.closest('.toggle-feature-btn')) {
+                    const featureId = e.target.closest('.toggle-feature-btn').getAttribute('data-id');
+                    const featureItem = e.target.closest('.feature-item');
+                    const statusBadge = featureItem.querySelector('.slide-status');
+                    const button = e.target.closest('.toggle-feature-btn');
+                    const originalText = button.innerHTML;
+
+                    button.disabled = true;
+                    button.innerHTML = 'Toggling...';
+
+                    const formData = new FormData();
+                    formData.append('_token', csrfToken);
+
+                    fetch(`/features/${featureId}/toggle`, {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': csrfToken,
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            body: formData
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                if (data.is_active) {
+                                    statusBadge.className = 'slide-status status-active';
+                                    statusBadge.textContent = 'Active';
+                                } else {
+                                    statusBadge.className = 'slide-status status-inactive';
+                                    statusBadge.textContent = 'Inactive';
+                                }
+
+                                showNotification('Feature status updated!', 'success');
+                            } else {
+                                throw new Error(data.message || 'Failed to update status');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error toggling feature:', error);
+                            showNotification('Failed to update feature: ' + error.message, 'error');
+                        })
+                        .finally(() => {
+                            button.disabled = false;
                             button.innerHTML = originalText;
                         });
                 }
             });
 
-            // Delete item functionality
+            // Delete Slide
             document.addEventListener('click', function(e) {
-                if (e.target.closest('.delete-item-btn')) {
-                    const button = e.target.closest('.delete-item-btn');
-                    const itemId = button.getAttribute('data-id');
-                    const section = button.getAttribute('data-section');
-                    const itemCard = button.closest('.item-card');
-
+                if (e.target.closest('.delete-slide-btn')) {
                     if (!confirm(
-                        'Are you sure you want to delete this item? This action cannot be undone.')) {
+                            'Are you sure you want to delete this slide? This action cannot be undone.')) {
                         return;
                     }
 
-                    // Show loading state
-                    button.classList.add('loading');
+                    const slideId = e.target.closest('.delete-slide-btn').getAttribute('data-id');
+                    const slideItem = e.target.closest('.hero-slider-item');
+                    const button = e.target.closest('.delete-slide-btn');
                     const originalText = button.innerHTML;
 
-                    fetch(`/admin/home/${itemId}`, {
+                    button.disabled = true;
+                    button.innerHTML = '<div class="loading"></div>';
+
+                    fetch(`/hero-slides/${slideId}`, {
                             method: 'DELETE',
                             headers: {
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')
-                                    .content,
-                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': csrfToken,
+                                'Content-Type': 'application/json'
                             }
                         })
                         .then(response => response.json())
                         .then(data => {
                             if (data.success) {
-                                itemCard.style.opacity = '0.5';
-                                itemCard.style.transform = 'translateX(-20px)';
+                                slideItem.style.opacity = '0.5';
+                                slideItem.style.transform = 'translateX(-20px)';
 
                                 setTimeout(() => {
-                                    itemCard.remove();
-                                    showNotification('Item deleted successfully!', 'success');
-
-                                    // Update order for remaining items
-                                    saveOrder(section);
+                                    slideItem.remove();
+                                    updateEmptyState();
+                                    showNotification('Slide deleted successfully!', 'success');
                                 }, 300);
                             } else {
-                                throw new Error(data.message || 'Failed to delete item');
+                                throw new Error(data.message || 'Failed to delete slide');
                             }
                         })
                         .catch(error => {
-                            console.error('Error:', error);
-                            showNotification(error.message ||
-                                'Failed to delete item. Please try again.', 'error');
+                            console.error('Error deleting slide:', error);
+                            showNotification('Failed to delete slide: ' + error.message, 'error');
                         })
                         .finally(() => {
-                            button.classList.remove('loading');
+                            button.disabled = false;
                             button.innerHTML = originalText;
                         });
                 }
             });
 
-            // Add new hero slide
-            document.getElementById('add-hero-slide')?.addEventListener('click', function() {
-                const template = document.getElementById('new-hero-slide-template');
-                const container = document.getElementById('hero-slides-container');
-
-                if (!template || !container) return;
-
-                newSlideIndex++;
-
-                const newSlide = template.content.cloneNode(true);
-                const newSlideHTML = newSlide.querySelector('.new-item').outerHTML;
-
-                // Replace placeholders with actual index
-                const updatedHTML = newSlideHTML
-                    .replace(/{{ 'index' }}/g, newSlideIndex)
-                    .replace(/{{ 'index' }}/g, newSlideIndex)
-                    .replace(/{{ 'index' }}/g, newSlideIndex);
-
-                container.insertAdjacentHTML('beforeend', updatedHTML);
-
-                // Update the new slide element
-                const newElement = container.lastElementChild;
-
-                // Add event listeners to the new slide
-                initializeNewSlide(newElement, newSlideIndex);
-
-                // Initialize file upload for new slide
-                initializeFileUpload(newElement);
-
-                // Show success message
-                showNotification('New slide added! Fill in the details below.', 'success');
-            });
-
-            // Remove new slide (before saving)
-            document.addEventListener('click', function(e) {
-                if (e.target.closest('.remove-new-item-btn')) {
-                    const button = e.target.closest('.remove-new-item-btn');
-                    const slideItem = button.closest('.item-card');
-
-                    if (confirm('Are you sure you want to remove this new slide?')) {
-                        slideItem.style.opacity = '0.5';
-                        slideItem.style.transform = 'translateX(-20px)';
-
-                        setTimeout(() => {
-                            slideItem.remove();
-                            showNotification('Slide removed!', 'success');
-                        }, 300);
-                    }
-                }
-            });
-
-            // Form submission
-            const form = document.getElementById('home-content-form');
-            const submitBtn = document.getElementById('submit-btn');
-
-            if (form && submitBtn) {
-                form.addEventListener('submit', function(e) {
-                    // Validate form
-                    if (!validateForm()) {
-                        e.preventDefault();
-                        return;
-                    }
-
-                    // Show loading state
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = `
-                    <svg class="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Saving...
-                `;
-                });
-            }
-
-            function initializeFileUploads() {
-                document.querySelectorAll('.file-input-container').forEach(container => {
-                    const fileInput = container.querySelector('.file-input');
-                    const fileLabel = container.querySelector('.file-label');
-
-                    if (!fileInput || !fileLabel) return;
-
-                    fileLabel.addEventListener('dragover', function(e) {
-                        e.preventDefault();
-                        this.classList.add('dragover');
-                    });
-
-                    fileLabel.addEventListener('dragleave', function(e) {
-                        e.preventDefault();
-                        this.classList.remove('dragover');
-                    });
-
-                    fileLabel.addEventListener('drop', function(e) {
-                        e.preventDefault();
-                        this.classList.remove('dragover');
-                        fileInput.files = e.dataTransfer.files;
-
-                        // Show file name
-                        if (fileInput.files.length > 0) {
-                            const fileName = fileInput.files[0].name;
-                            this.querySelector('.file-text').textContent = fileName;
-                            this.querySelector('.file-subtext').textContent = 'File selected';
-                        }
-                    });
-
-                    fileInput.addEventListener('change', function() {
-                        if (this.files.length > 0) {
-                            const fileName = this.files[0].name;
-                            fileLabel.querySelector('.file-text').textContent = fileName;
-                            fileLabel.querySelector('.file-subtext').textContent = 'File selected';
-                        }
-                    });
-                });
-            }
-
-            function initializeFileUpload(element) {
-                const container = element.querySelector('.file-input-container');
-                if (!container) return;
-
-                const fileInput = container.querySelector('.file-input');
-                const fileLabel = container.querySelector('.file-label');
-
-                if (!fileInput || !fileLabel) return;
-
-                fileLabel.addEventListener('dragover', function(e) {
+            // Features form submit
+            if (featuresForm) {
+                featuresForm.addEventListener('submit', function(e) {
                     e.preventDefault();
-                    this.classList.add('dragover');
-                });
 
-                fileLabel.addEventListener('dragleave', function(e) {
-                    e.preventDefault();
-                    this.classList.remove('dragover');
-                });
+                    const formData = new FormData(this);
+                    const saveBtn = document.getElementById('save-features-btn');
+                    const originalText = saveBtn.innerHTML;
 
-                fileLabel.addEventListener('drop', function(e) {
-                    e.preventDefault();
-                    this.classList.remove('dragover');
-                    fileInput.files = e.dataTransfer.files;
+                    saveBtn.disabled = true;
+                    saveBtn.innerHTML = 'Saving...';
 
-                    if (fileInput.files.length > 0) {
-                        const fileName = fileInput.files[0].name;
-                        this.querySelector('.file-text').textContent = fileName;
-                        this.querySelector('.file-subtext').textContent = 'File selected';
-                    }
-                });
-
-                fileInput.addEventListener('change', function() {
-                    if (this.files.length > 0) {
-                        const fileName = this.files[0].name;
-                        fileLabel.querySelector('.file-text').textContent = fileName;
-                        fileLabel.querySelector('.file-subtext').textContent = 'File selected';
-                    }
+                    fetch(this.action, {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': csrfToken,
+                                'X-HTTP-Method-Override': 'PUT',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            body: formData
+                        })
+                        .then(response => {
+                            if (response.redirected) {
+                                window.location.href = response.url;
+                                return;
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data && data.success) {
+                                showNotification('Features updated successfully!', 'success');
+                            } else if (data && data.message) {
+                                showNotification(data.message, 'error');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error saving features:', error);
+                            showNotification('Failed to save features', 'error');
+                        })
+                        .finally(() => {
+                            saveBtn.disabled = false;
+                            saveBtn.innerHTML = originalText;
+                        });
                 });
             }
 
-            function initializeNewSlide(element, index) {
-                const titleInput = element.querySelector('input[name*="[title]"]');
-                const descTextarea = element.querySelector('textarea[name*="[description]"]');
+            // Helper Functions
+            function updateSlideInList(slide) {
+                const slideItem = document.querySelector(`.hero-slider-item[data-id="${slide.id}"]`);
+                if (slideItem) {
+                    slideItem.querySelector('.slide-title').textContent = slide.title || 'Untitled Slide';
+                    slideItem.querySelector('.slide-desc').textContent = slide.description || 'No description';
 
-                // Add drag handle functionality
-                const dragHandle = element.querySelector('.drag-handle');
-                if (dragHandle) {
-                    dragHandle.style.cursor = 'move';
-                }
-            }
-
-            function validateForm() {
-                let isValid = true;
-                const requiredFields = form.querySelectorAll('[required]');
-
-                requiredFields.forEach(field => {
-                    if (!field.value.trim()) {
-                        field.style.borderColor = 'var(--color-danger)';
-                        isValid = false;
-
-                        // Scroll to first error
-                        if (isValid === false) {
-                            field.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'center'
-                            });
-                            field.focus();
-                        }
+                    const statusBadge = slideItem.querySelector('.slide-status');
+                    if (slide.is_active) {
+                        slideItem.classList.add('active');
+                        slideItem.classList.remove('inactive');
+                        statusBadge.className = 'slide-status status-active';
+                        statusBadge.textContent = 'Active';
                     } else {
-                        field.style.borderColor = '';
+                        slideItem.classList.add('inactive');
+                        slideItem.classList.remove('active');
+                        statusBadge.className = 'slide-status status-inactive';
+                        statusBadge.textContent = 'Inactive';
                     }
-                });
 
-                if (!isValid) {
-                    showNotification('Please fill in all required fields.', 'error');
+                    // Update image if changed
+                    if (slide.image_url) {
+                        const imgContainer = slideItem.querySelector('.slide-image-preview');
+                        imgContainer.innerHTML = `<img src="/storage/${slide.image_url}" alt="${slide.title}">`;
+                    }
+                }
+            }
+
+            function addSlideToList(slide) {
+                const emptyState = heroSlidesList.querySelector('.empty-state');
+                if (emptyState) {
+                    emptyState.remove();
                 }
 
-                return isValid;
+                const slideItem = document.createElement('div');
+                slideItem.className = `hero-slider-item ${slide.is_active ? 'active' : 'inactive'}`;
+                slideItem.setAttribute('data-id', slide.id);
+
+                const imageUrl = slide.image_url ? `/storage/${slide.image_url}` : '';
+
+                slideItem.innerHTML = `
+                    <div class="slide-image-preview">
+                        ${imageUrl ? 
+                            `<img src="${imageUrl}" alt="${slide.title}">` : 
+                            `<div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>`
+                        }
+                    </div>
+                    
+                    <div class="slide-info">
+                        <div class="slide-title">${slide.title || 'Untitled Slide'}</div>
+                        <div class="slide-desc">${slide.description || 'No description'}</div>
+                        <div class="slide-meta">
+                            <span class="slide-order">Slide ${slide.order}</span>
+                            <span class="slide-status ${slide.is_active ? 'status-active' : 'status-inactive'}">
+                                ${slide.is_active ? 'Active' : 'Inactive'}
+                            </span>
+                            <span class="text-gray-500 text-sm">
+                                Just now
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-actions">
+                        <button type="button" class="action-btn edit-btn edit-slide-btn" data-id="${slide.id}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            Edit
+                        </button>
+                        
+                        <button type="button" class="action-btn toggle-btn toggle-slide-btn" data-id="${slide.id}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                            </svg>
+                            Toggle
+                        </button>
+                        
+                        <button type="button" class="action-btn delete-btn delete-slide-btn" data-id="${slide.id}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            Delete
+                        </button>
+                    </div>
+                `;
+
+                heroSlidesList.appendChild(slideItem);
+            }
+
+            function updateEmptyState() {
+                if (heroSlidesList.children.length === 0) {
+                    heroSlidesList.innerHTML = `
+                        <div class="empty-state">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">No slides yet</h3>
+                            <p class="text-gray-600 mb-4">Add your first hero slider slide to get started.</p>
+                            <button type="button" id="add-first-slide-btn" class="add-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                                Add First Slide
+                            </button>
+                        </div>
+                    `;
+
+                    // Re-attach event listener
+                    document.getElementById('add-first-slide-btn')?.addEventListener('click', showAddModal);
+                }
             }
 
             function showNotification(message, type = 'success') {
                 // Remove existing notifications
-                const existingNotifications = document.querySelectorAll('.custom-notification');
+                const existingNotifications = document.querySelectorAll('.notification');
                 existingNotifications.forEach(n => n.remove());
 
                 // Create notification
                 const notification = document.createElement('div');
-                notification.className = `custom-notification fixed top-4 right-4 z-50 px-6 py-4 rounded-lg shadow-lg transform transition-all duration-300 ${
-                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
-            }`;
+                notification.className = `notification notification-${type}`;
                 notification.innerHTML = `
-                <div class="flex items-center gap-3">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${
                             type === 'success' ? 'M5 13l4 4L19 7' : 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
                         }" />
                     </svg>
                     <span>${message}</span>
-                </div>
-            `;
+                `;
 
                 document.body.appendChild(notification);
 
-                // Animate in
+                // Trigger animation
                 setTimeout(() => {
-                    notification.style.transform = 'translateX(0)';
+                    notification.classList.add('show');
                 }, 10);
 
                 // Remove after 3 seconds
                 setTimeout(() => {
-                    notification.style.transform = 'translateX(100%)';
+                    notification.classList.remove('show');
                     setTimeout(() => {
                         notification.remove();
                     }, 300);
                 }, 3000);
             }
+
+            // Initialize file upload preview
+            function initializeFileUpload() {
+                document.querySelectorAll('.file-input').forEach(input => {
+                    input.addEventListener('change', function(e) {
+                        const label = this.closest('.file-input-container').querySelector(
+                            '.file-label');
+                        if (this.files.length > 0) {
+                            const fileName = this.files[0].name;
+                            label.innerHTML = `
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto mb-2 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                                <span class="font-medium">${fileName}</span>
+                                <span class="text-sm text-green-500 mt-1 block">File selected</span>
+                            `;
+                        }
+                    });
+                });
+            }
+
+            // Add keyboard support for closing modals
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeEditModal();
+                    closeAddModal();
+                }
+            });
+
+            // Initialize everything
+            initializeFileUpload();
+
+            // Debug info
+            console.log('Initialization complete');
+            console.log('Hero slides:', document.querySelectorAll('.hero-slider-item').length);
+            console.log('Features:', document.querySelectorAll('.feature-item').length);
         });
     </script>
-
-    <style>
-        .custom-notification {
-            transform: translateX(100%);
-        }
-
-        .pl-8 {
-            padding-left: 2rem;
-        }
-
-        @media (max-width: 768px) {
-            .pl-8 {
-                padding-left: 0 !important;
-            }
-        }
-    </style>
 @endsection

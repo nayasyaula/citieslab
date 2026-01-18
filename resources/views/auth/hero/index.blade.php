@@ -1,4 +1,3 @@
-{{-- resources/views/auth/hero/index.blade.php --}}
 @extends('auth.layouts.app')
 
 @section('title', 'Manage Hero Sections - CITIESLAB')
@@ -23,9 +22,6 @@
             --text-muted: #718096;
             --border-color: #E2E8F0;
             --hover-bg: #F7FAFC;
-            --light-bg: #F7FAFC;
-            --dark-color: #2D3748;
-            --medium-color: #4A5568;
         }
 
         .container {
@@ -35,7 +31,7 @@
         }
 
         /* Page Header */
-        .header {
+        .page-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -44,7 +40,7 @@
             border-bottom: 2px solid var(--primary-color);
         }
 
-        .title {
+        .page-title {
             font-size: 2rem;
             font-weight: 700;
             color: var(--primary-color);
@@ -54,25 +50,24 @@
         /* Alert */
         .alert {
             padding: 1rem 1.25rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
             display: flex;
             align-items: center;
             gap: 0.75rem;
             animation: slideIn 0.3s ease;
-            border: 1px solid;
         }
 
         .alert-success {
-            background: var(--success-bg);
-            color: var(--success-color);
-            border-color: rgba(34, 84, 61, 0.2);
+            background: rgba(56, 161, 105, 0.15);
+            border: 2px solid #16a34a;
+            color: #16a34a;
         }
 
         .alert-error {
-            background: var(--danger-bg);
-            color: var(--danger-color);
-            border-color: rgba(116, 42, 42, 0.2);
+            background: rgba(239, 68, 68, 0.15);
+            border: 2px solid #dc2626;
+            color: #dc2626;
         }
 
         .alert-icon {
@@ -92,223 +87,237 @@
             }
         }
 
-        /* Cards Grid */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .hero-card {
+        /* Main Card */
+        .section-card {
             background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-            text-decoration: none;
-            color: inherit;
-            display: block;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(226, 232, 240, 0.8);
             position: relative;
             overflow: hidden;
         }
 
-        .hero-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-            border-color: var(--primary-color);
-        }
-
-        .hero-card::before {
+        .section-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            width: 4px;
+            width: 5px;
             height: 100%;
-            background: var(--primary-color);
-            border-radius: 4px 0 0 4px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border-radius: 5px 0 0 5px;
         }
 
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
+        .section-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
         }
 
-        .page-name {
-            font-size: 1.125rem;
-            font-weight: 600;
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
             color: var(--text-dark);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
 
-        .badge {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 600;
+        .section-title svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary-color);
         }
 
-        /* Image Container */
-        .image-container {
-            position: relative;
-            width: 100%;
-            height: 180px;
-            border-radius: 8px;
+        /* Table Container */
+        .table-container {
+            background: white;
+            border-radius: 16px;
             overflow: hidden;
-            margin-bottom: 1rem;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
             border: 1px solid var(--border-color);
-            background: var(--light-bg);
         }
 
-        .card-image {
+        .hero-table {
             width: 100%;
-            height: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .hero-table thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+
+        .hero-table th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+        }
+
+        .hero-table th:first-child {
+            border-top-left-radius: 16px;
+        }
+
+        .hero-table th:last-child {
+            border-top-right-radius: 16px;
+        }
+
+        .hero-table tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+
+        .hero-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .hero-table tbody tr:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .hero-table td {
+            padding: 1.5rem 1.5rem;
+            color: #475569;
+            vertical-align: middle;
+            border: none;
+        }
+
+        /* Image Cell */
+        .image-cell {
+            width: 120px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
             object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--hover-bg);
             transition: transform 0.3s ease;
         }
 
-        .hero-card:hover .card-image {
+        .thumbnail:hover {
             transform: scale(1.05);
         }
 
-        .no-image {
-            width: 100%;
-            height: 100%;
+        .thumbnail-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            border: 2px dashed #CBD5E0;
+            background: var(--hover-bg);
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
+        }
+
+        .thumbnail-placeholder svg {
+            width: 24px;
+            height: 24px;
+            color: #94A3B8;
+        }
+
+        /* Content Cells */
+        .page-cell {
+            width: 150px;
+        }
+
+        .page-badge {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .title-cell {
+            min-width: 200px;
+            max-width: 300px;
+        }
+
+        .title-text {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .subtitle-text {
+            font-size: 0.875rem;
             color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .actions-cell {
+            width: 150px;
+        }
+
+        /* Action Buttons */
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: #F8FAFC;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .count-info h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .count-info p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .action-buttons {
+            display: flex;
             gap: 0.5rem;
         }
 
-        .no-image svg {
-            width: 48px;
-            height: 48px;
-            color: var(--border-color);
-        }
-
-        .image-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
-            padding: 0.75rem;
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        .card-content {
-            padding: 0.5rem 0;
-        }
-
-        .card-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-            line-height: 1.4;
-        }
-
-        .card-subtitle {
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
             font-size: 0.875rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-            margin-bottom: 1rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            text-decoration: none;
+            min-width: 80px;
+            justify-content: center;
         }
 
         .edit-btn {
-            width: 100%;
-            padding: 0.75rem;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
         }
 
         .edit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(29, 84, 108, 0.3);
-        }
-
-        .edit-btn svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .cards-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 1rem;
-                margin: 1.5rem auto;
-            }
-
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
-
-            .title {
-                font-size: 1.75rem;
-            }
-
-            .cards-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-
-            .hero-card {
-                padding: 1.25rem;
-            }
-
-            .image-container {
-                height: 160px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 0.75rem;
-            }
-
-            .title {
-                font-size: 1.5rem;
-            }
-
-            .hero-card {
-                padding: 1rem;
-            }
-
-            .image-container {
-                height: 140px;
-            }
+            background: #3b82f6;
+            color: white;
         }
 
         /* Empty State */
@@ -316,15 +325,11 @@
             text-align: center;
             padding: 4rem 2rem;
             color: var(--text-muted);
-            background: white;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            margin-top: 2rem;
         }
 
         .empty-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
             opacity: 0.5;
         }
 
@@ -336,45 +341,96 @@
         }
 
         .empty-text {
+            font-size: 1rem;
             margin-bottom: 1.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
         }
 
-        /* Debug Panel (Temporary) */
-        .debug-panel {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            font-family: monospace;
-            font-size: 0.85rem;
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            .hero-table {
+                min-width: 900px;
+            }
         }
 
-        .debug-item {
-            margin-bottom: 10px;
-            padding: 10px;
-            background: white;
-            border-radius: 5px;
-            border-left: 4px solid var(--primary-color);
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+                margin: 1.5rem auto;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
         }
 
-        .debug-title {
-            font-weight: bold;
-            color: var(--primary-color);
-            margin-bottom: 5px;
-        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.75rem;
+            }
 
-        .debug-content {
-            color: var(--text-muted);
-            font-size: 0.8rem;
+            .section-card {
+                padding: 1.25rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
+
+            .hero-table td,
+            .hero-table th {
+                padding: 1rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
         }
     </style>
 
     <div class="container">
-        <div class="header">
-            <h1 class="title">Hero Sections Management</h1>
+        <!-- Header -->
+        <div class="page-header">
+            <h1 class="page-title">Hero Sections Management</h1>
         </div>
 
+        <!-- Success Alert -->
         @if (session('success'))
             <div class="alert alert-success">
                 <svg xmlns="http://www.w3.org/2000/svg" class="alert-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -394,131 +450,144 @@
             </div>
         @endif
 
-        {{-- <!-- Debug Panel (Comment out after fixing) -->
-        <div class="debug-panel">
-            <h4 style="color: #dc3545; margin-bottom: 15px;">Debug Information ({{ $heroes->count() }} hero sections)</h4>
-            @foreach($heroes as $index => $hero)
-                <div class="debug-item">
-                    <div class="debug-title">{{ $index + 1 }}. {{ strtoupper($hero->page) }}</div>
-                    <div class="debug-content">
-                        Title: {{ $hero->title }}<br>
-                        Image URL: {{ $hero->image_url ?? 'NULL' }}<br>
-                        Attributes Image URL: {{ $hero->getAttributes()['image_url'] ?? 'NULL' }}<br>
-                        Has Image: {{ $hero->hasImage() ? 'Yes' : 'No' }}<br>
-                        Image Path: {{ $hero->getImagePath() ?? 'NULL' }}<br>
-                        @if($hero->getAttributes()['image_url'])
-                            File Exists: {{ file_exists(public_path('storage/' . $hero->getAttributes()['image_url'])) ? 'Yes' : 'No' }}<br>
-                            <a href="{{ asset('storage/' . $hero->getAttributes()['image_url']) }}" target="_blank" style="color: #007bff;">
-                                Test Link
-                            </a>
-                        @endif
-                    </div>
-                </div>
-            @endforeach
-        </div> --}}
+        <!-- Main Content Card -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                    Hero Sections List
+                </h2>
+            </div>
 
-        @if($heroes->count() > 0)
-            <div class="cards-grid">
-                @foreach($heroes as $hero)
-                    <a href="{{ route('admin.hero.edit', $hero->page) }}" class="hero-card">
-                        <div class="card-header">
-                            <span class="page-name">{{ strtoupper($hero->page) }}</span>
-                            <span class="badge">Edit</span>
-                        </div>
-                        
-                        <div class="image-container">
-                            @php
-                                $imageUrl = $hero->image_url;
-                                $imagePath = $hero->getAttributes()['image_url'] ?? null;
-                                $hasImage = $imageUrl && $imagePath;
-                            @endphp
-                            
-                            @if($hasImage)
-                                <img src="{{ $imageUrl }}" 
-                                     alt="{{ $hero->title }}" 
-                                     class="card-image"
-                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                
-                                <div class="no-image" style="display: none;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-                                    </svg>
-                                    <span>Failed to load image</span>
-                                </div>
-                                
-                                <div class="image-overlay">
-                                    Current Image
-                                </div>
-                            @else
-                                <div class="no-image">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                    <span>No Image Set</span>
-                                </div>
-                            @endif
-                        </div>
-                        
-                        <div class="card-content">
-                            <h3 class="card-title">{{ $hero->title }}</h3>
-                            <p class="card-subtitle">{{ $hero->subtitle }}</p>
-                        </div>
-                        
-                        <button class="edit-btn" type="button">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                            </svg>
-                            Edit Hero Section
-                        </button>
-                    </a>
-                @endforeach
-            </div>
-        @else
-            <div class="empty-state">
-                <div class="empty-icon">🏞️</div>
-                <h3 class="empty-title">No Hero Sections Found</h3>
-                <p class="empty-text">Hero sections will be automatically created when you visit the edit page for each section.</p>
-                <div style="margin-top: 1.5rem;">
-                    <a href="{{ route('admin.dashboard') }}" 
-                       style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: var(--primary-color); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                        </svg>
-                        Back to Dashboard
-                    </a>
+            <div class="header-actions">
+                <div class="count-info">
+                    <h3>All Hero Sections</h3>
+                    <p>Total {{ $heroes->count() }} sections</p>
                 </div>
             </div>
-        @endif
+
+            <!-- Hero Table -->
+            <div class="table-container">
+                @if($heroes->count() > 0)
+                    <table class="hero-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Image</th>
+                                <th>Page</th>
+                                <th>Title & Subtitle</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($heroes as $hero)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td class="image-cell">
+                                        @php
+                                            $imageUrl = $hero->image_url;
+                                            $imagePath = $hero->getAttributes()['image_url'] ?? null;
+                                            $hasImage = $imageUrl && $imagePath;
+                                        @endphp
+                                        
+                                        @if($hasImage)
+                                            <img src="{{ $imageUrl }}" 
+                                                 alt="{{ $hero->title }}" 
+                                                 class="thumbnail"
+                                                 loading="lazy"
+                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            
+                                            <div class="thumbnail-placeholder" style="display: none;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                </svg>
+                                            </div>
+                                        @else
+                                            <div class="thumbnail-placeholder">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                </svg>
+                                            </div>
+                                        @endif
+                                    </td>
+                                    <td class="page-cell">
+                                        <span class="page-badge">{{ strtoupper($hero->page) }}</span>
+                                    </td>
+                                    <td class="title-cell">
+                                        <div class="title-text">{{ $hero->title }}</div>
+                                        <div class="subtitle-text">{{ Str::limit($hero->subtitle, 120) }}</div>
+                                    </td>
+                                    <td class="actions-cell">
+                                        <div class="action-buttons">
+                                            <a href="{{ route('admin.hero.edit', $hero->page) }}" 
+                                               class="action-btn edit-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                                Edit
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @else
+                    <div class="empty-state">
+                        <div class="empty-icon">🏞️</div>
+                        <h3 class="empty-title">No Hero Sections Found</h3>
+                        <p class="empty-text">Hero sections will be automatically created when you visit the edit page for each section.</p>
+                        <div style="margin-top: 1.5rem;">
+                            <a href="{{ route('admin.dashboard') }}" 
+                               style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: var(--primary-color); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                </svg>
+                                Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                @endif
+            </div>
+
+            <!-- Pagination Info -->
+            @if($heroes->count() > 0)
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">
+                        Showing {{ $heroes->count() }} of {{ $heroes->count() }} sections
+                    </p>
+                </div>
+            @endif
+        </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Add loading state to cards
-            const heroCards = document.querySelectorAll('.hero-card');
-            
-            heroCards.forEach(card => {
-                card.addEventListener('click', function(e) {
-                    // Prevent default if clicking on button
-                    if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
-                        return;
-                    }
+            // Add loading state to edit buttons
+            const editButtons = document.querySelectorAll('.edit-btn');
+            editButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const originalHTML = this.innerHTML;
                     
-                    const button = this.querySelector('.edit-btn');
-                    const originalHTML = button.innerHTML;
-                    
-                    button.innerHTML = `
+                    this.innerHTML = `
                         <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
                         Loading...
                     `;
-                    button.disabled = true;
+                    this.disabled = true;
                     
-                    // Navigate to edit page
-                    window.location.href = this.getAttribute('href');
+                    // Navigate after a brief delay to show loading state
+                    setTimeout(() => {
+                        window.location.href = this.getAttribute('href');
+                    }, 100);
                 });
             });
 
@@ -534,9 +603,6 @@
                 }
             `;
             document.head.appendChild(style);
-
-            // Log debug info
-            console.log('Hero Management Loaded');
         });
     </script>
 @endsection

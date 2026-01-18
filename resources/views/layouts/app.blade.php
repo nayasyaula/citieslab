@@ -34,9 +34,28 @@
             box-shadow: none;
         }
 
-        header.scrolled {
-            background-color: white;
+        /* header.scrolled {
+            background-color: rgba(255, 255, 255, 0.2);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        } */
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header.scrolled .nav-link {
+            color: var(--color-dark);
+        }
+
+        header.scrolled .nav-link:hover {
+            color: var(--color-primary);
+        }
+
+        header.scrolled .mobile-menu-btn span {
+            background-color: var(--color-dark);
         }
 
         .logo {
@@ -200,7 +219,7 @@
         .footer-logo {
             height: 60px;
             margin-bottom: 1.5rem;
-                        filter: brightness(0) invert(1);
+            filter: brightness(0) invert(1);
             -webkit-filter: brightness(0) invert(1);
 
         }
@@ -282,6 +301,50 @@
 
             .hero-section h1 {
                 font-size: 2rem;
+            }
+        }
+
+                .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg,
+                    #ADD8E6 0%,
+                        #6BB8D8 25%,
+                        #4094B9 50%,
+                        #1A3D64 75%,
+                        #0C2B4E 100%
+                );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+
+            opacity: 0;
+            transform: translateY(50px);
+            animation:
+                titleSlideIn 1s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards,
+                gradientShift 8s ease infinite 2s;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes titleSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
     </style>

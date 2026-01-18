@@ -4,147 +4,130 @@
 
 @section('content')
     <style>
-        /* ===== VARIABLES ===== */
         :root {
             --primary-color: #1D546C;
-            --primary-light: rgba(29, 84, 108, 0.1);
             --secondary-color: #1A3D64;
+            --accent-color: #2A9D8F;
             --success-color: #22543D;
             --success-bg: #C6F6D5;
             --danger-color: #742A2A;
             --danger-bg: #FED7D7;
-            --warning-color: #744210;
-            --warning-bg: #FEF3C7;
             --info-color: #2A4365;
             --info-bg: #BEE3F8;
-            --gray-50: #F9FAFB;
-            --gray-100: #F3F4F6;
-            --gray-200: #E5E7EB;
-            --gray-300: #D1D5DB;
-            --gray-400: #9CA3AF;
-            --gray-500: #6B7280;
-            --gray-600: #4B5563;
-            --gray-700: #374151;
-            --gray-800: #1F2937;
             --edit-color: #3182CE;
             --edit-hover: #2C6CB0;
             --delete-color: #F56565;
             --delete-hover: #E53E3E;
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.08);
-            --radius-sm: 6px;
-            --radius: 8px;
-            --radius-lg: 12px;
-            --transition: all 0.2s ease;
+            --text-dark: #2D3748;
+            --text-muted: #718096;
+            --border-color: #E2E8F0;
+            --hover-bg: #F7FAFC;
         }
 
-        /* ===== BASE CONTAINER ===== */
-        .admin-container {
+        .container {
             max-width: 1400px;
             margin: 2rem auto;
-            padding: 0 1.25rem;
+            padding: 0 1rem;
         }
 
-        /* ===== HEADER ===== */
-        .admin-header {
+        /* Page Header */
+        .page-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
+            padding-bottom: 1rem;
             border-bottom: 2px solid var(--primary-color);
-            flex-wrap: wrap;
-            gap: 1rem;
         }
 
-        .admin-title {
+        .page-title {
             font-size: 2rem;
             font-weight: 700;
             color: var(--primary-color);
             margin: 0;
-            line-height: 1.2;
         }
 
-        .btn-create {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            text-decoration: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: var(--radius);
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-            white-space: nowrap;
-        }
-
-        .btn-create:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            color: white;
-        }
-
-        /* ===== ALERTS ===== */
+        /* Alert */
         .alert {
             padding: 1rem 1.25rem;
-            border-radius: var(--radius);
-            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 0.75rem;
             animation: slideIn 0.3s ease;
-            line-height: 1.5;
         }
 
         .alert-success {
-            background: var(--success-bg);
-            color: var(--success-color);
-            border: 1px solid rgba(34, 84, 61, 0.2);
+            background: rgba(56, 161, 105, 0.15);
+            border: 2px solid #16a34a;
+            color: #16a34a;
         }
 
         .alert-error {
-            background: var(--danger-bg);
-            color: var(--danger-color);
-            border: 1px solid rgba(116, 42, 42, 0.2);
-        }
-
-        .alert-icon {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-            margin-top: 0.125rem;
+            background: rgba(239, 68, 68, 0.15);
+            border: 2px solid #dc2626;
+            color: #dc2626;
         }
 
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== SEARCH AND FILTERS ===== */
-        .search-filter-container {
+        /* Main Card */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border-radius: 5px 0 0 5px;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary-color);
+        }
+
+        /* Search and Filter Section */
+        .filter-section {
             display: flex;
             gap: 1rem;
             margin-bottom: 2rem;
             flex-wrap: wrap;
-            background: white;
-            padding: 1.5rem;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--gray-200);
         }
 
-        .search-wrapper {
+        .search-box {
             flex: 1;
             min-width: 300px;
             position: relative;
@@ -152,18 +135,18 @@
 
         .search-input {
             width: 100%;
-            padding: 0.75rem 1rem 0.75rem 2.75rem;
-            border: 2px solid var(--gray-300);
-            border-radius: var(--radius);
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
             font-size: 0.95rem;
-            transition: var(--transition);
-            background-color: white;
+            transition: all 0.3s ease;
+            background: white;
         }
 
         .search-input:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.1);
         }
 
         .search-icon {
@@ -171,787 +154,716 @@
             left: 1rem;
             top: 50%;
             transform: translateY(-50%);
-            width: 16px;
-            height: 16px;
-            color: var(--gray-400);
-            pointer-events: none;
+            color: #94A3B8;
+            width: 18px;
+            height: 18px;
         }
 
-        .clear-search {
-            position: absolute;
-            right: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: var(--gray-400);
-            cursor: pointer;
-            padding: 0.25rem;
-            font-size: 1.25rem;
-            line-height: 1;
-            transition: var(--transition);
-        }
-
-        .clear-search:hover {
-            color: var(--gray-600);
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
         }
 
         .filter-select {
-            padding: 0.75rem 1rem;
-            border: 2px solid var(--gray-300);
-            border-radius: var(--radius);
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
             font-size: 0.95rem;
+            background: white;
+            color: var(--text-dark);
             min-width: 150px;
             cursor: pointer;
-            background: white;
-            color: var(--gray-700);
-            transition: var(--transition);
         }
 
         .filter-select:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px var(--primary-light);
         }
 
-        /* ===== TABLE STYLES ===== */
-        .news-table {
+        /* Table Container */
+        .table-container {
             background: white;
-            border-radius: var(--radius-lg);
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--gray-200);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .news-table {
             width: 100%;
             border-collapse: collapse;
+            font-size: 0.95rem;
         }
 
         .news-table thead {
-            background: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
         }
 
         .news-table th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
             color: white;
-            padding: 1rem 1.5rem;
             font-weight: 600;
             font-size: 0.875rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            text-align: left;
-            white-space: nowrap;
+            letter-spacing: 0.05em;
+            border: none;
         }
 
-        .news-table td {
-            padding: 1.25rem 1.5rem;
-            border-bottom: 1px solid var(--gray-200);
-            vertical-align: middle;
-            transition: var(--transition);
+        .news-table th:first-child {
+            border-top-left-radius: 16px;
+        }
+
+        .news-table th:last-child {
+            border-top-right-radius: 16px;
         }
 
         .news-table tbody tr {
-            transition: var(--transition);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
         }
 
-        .news-table tbody tr:hover {
-            background-color: var(--gray-50);
-        }
-
-        .news-table tbody tr:last-child td {
+        .news-table tbody tr:last-child {
             border-bottom: none;
         }
 
-        /* ===== TABLE CELL CONTENT ===== */
-        .news-content {
-            min-width: 0;
-            max-width: 400px;
+        .news-table tbody tr:hover {
+            background-color: var(--hover-bg);
         }
 
-        .news-title {
-            font-weight: 600;
-            color: var(--gray-800);
-            margin-bottom: 0.375rem;
-            line-height: 1.4;
-            font-size: 1rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 1;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        .news-table td {
+            padding: 1.5rem 1.5rem;
+            color: #475569;
+            vertical-align: middle;
+            border: none;
         }
 
-        .news-description {
-            color: var(--gray-600);
-            font-size: 0.875rem;
-            line-height: 1.5;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            margin: 0;
-        }
-
-        /* ===== IMAGE THUMBNAIL ===== */
-        .thumbnail-cell {
+        /* Image Cell - LANDSCAPE */
+        .image-cell {
             width: 120px;
         }
 
         .thumbnail {
             width: 100px;
-            height: 70px;
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            border: 1px solid var(--gray-300);
-            background: var(--gray-100);
-        }
-
-        .thumbnail img {
-            width: 100%;
-            height: 100%;
+            height: 60px;
             object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: var(--hover-bg);
             transition: transform 0.3s ease;
         }
 
-        .thumbnail:hover img {
+        .thumbnail:hover {
             transform: scale(1.05);
         }
 
-        .no-image {
+        .thumbnail-placeholder {
             width: 100px;
-            height: 70px;
+            height: 60px;
+            border-radius: 8px;
+            border: 2px dashed #CBD5E0;
+            background: var(--hover-bg);
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--gray-100);
-            border: 1px dashed var(--gray-300);
-            border-radius: var(--radius-sm);
-            color: var(--gray-400);
-            font-size: 0.75rem;
         }
 
-        /* ===== STATUS BADGES ===== */
-        .badge {
+        .thumbnail-placeholder svg {
+            width: 20px;
+            height: 20px;
+            color: #94A3B8;
+        }
+
+        /* Content Cells */
+        .title-cell {
+            min-width: 250px;
+            max-width: 350px;
+        }
+
+        .title-text {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .description-text {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .date-cell {
+            width: 120px;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+        }
+
+        /* Status Badges */
+        .status-badge {
             display: inline-flex;
             align-items: center;
-            padding: 0.35rem 0.75rem;
+            padding: 0.4rem 0.875rem;
             border-radius: 20px;
             font-size: 0.75rem;
             font-weight: 600;
-            text-transform: uppercase;
-            line-height: 1;
-            letter-spacing: 0.3px;
-            border: 1px solid transparent;
-            white-space: nowrap;
+            gap: 0.375rem;
         }
 
-        .badge-draft {
-            background: var(--warning-bg);
-            color: var(--warning-color);
-            border-color: rgba(116, 66, 16, 0.2);
+        .status-published {
+            background: rgba(34, 197, 94, 0.15);
+            color: #16a34a;
+            border: 1px solid rgba(34, 197, 94, 0.3);
         }
 
-        .badge-published {
-            background: var(--success-bg);
-            color: var(--success-color);
-            border-color: rgba(34, 84, 61, 0.2);
+        .status-draft {
+            background: rgba(239, 68, 68, 0.15);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
-        .badge-archived {
-            background: var(--gray-100);
-            color: var(--gray-700);
-            border-color: var(--gray-300);
+        /* Actions Cell */
+        .actions-cell {
+            width: 180px;
         }
 
-        /* ===== DATE CELL ===== */
-        .date-cell {
-            color: var(--gray-600);
+        /* Action Buttons */
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: #F8FAFC;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .count-info h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .count-info p {
             font-size: 0.875rem;
-            line-height: 1.4;
-            font-weight: 500;
-            white-space: nowrap;
+            color: var(--text-muted);
         }
 
-        /* ===== ACTION BUTTONS ===== */
+        .add-new-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add-new-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(29, 84, 108, 0.3);
+        }
+
         .action-buttons {
             display: flex;
             gap: 0.5rem;
-            justify-content: flex-start;
         }
 
-        .btn-action {
-            width: 36px;
-            height: 36px;
-            border-radius: var(--radius-sm);
-            border: none;
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
             cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
             display: inline-flex;
             align-items: center;
+            gap: 0.375rem;
+            text-decoration: none;
+            min-width: 80px;
             justify-content: center;
-            transition: var(--transition);
-            padding: 0;
-            position: relative;
         }
 
-        .btn-action::after {
-            content: attr(title);
-            position: absolute;
-            bottom: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--gray-800);
-            color: white;
-            padding: 0.25rem 0.5rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.75rem;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 10;
-            pointer-events: none;
+        .edit-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
         }
 
-        .btn-action:hover::after {
-            opacity: 1;
-            visibility: visible;
-            bottom: -35px;
-        }
-
-        .btn-edit {
-            background: var(--edit-color);
+        .edit-btn:hover {
+            background: #3b82f6;
             color: white;
         }
 
-        .btn-edit:hover {
-            background: var(--edit-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(49, 130, 206, 0.3);
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
         }
 
-        .btn-delete {
-            background: var(--delete-color);
+        .delete-btn:hover {
+            background: #ef4444;
             color: white;
         }
 
-        .btn-delete:hover {
-            background: var(--delete-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(245, 101, 101, 0.3);
-        }
-
-        .btn-action svg {
-            width: 16px;
-            height: 16px;
-            stroke-width: 2;
-        }
-
-        .delete-form {
-            display: inline;
-            margin: 0;
-        }
-
-        /* ===== EMPTY STATE ===== */
+        /* Empty State */
         .empty-state {
             text-align: center;
             padding: 4rem 2rem;
-            color: var(--gray-500);
-            background: var(--gray-50);
-            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            color: var(--text-muted);
         }
 
         .empty-icon {
             font-size: 3.5rem;
             margin-bottom: 1.5rem;
-            opacity: 0.6;
-            display: inline-block;
+            opacity: 0.5;
         }
 
         .empty-title {
             font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            color: var(--gray-700);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
         }
 
         .empty-text {
             font-size: 1rem;
+            margin-bottom: 1.5rem;
             max-width: 400px;
-            margin: 0 auto 1.5rem;
+            margin-left: auto;
+            margin-right: auto;
             line-height: 1.6;
         }
 
-        /* ===== PAGINATION ===== */
-        .pagination-container {
-            display: flex;
-            justify-content: center;
-            padding: 1.5rem;
-            border-top: 1px solid var(--gray-200);
-            background: white;
-            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-        }
-
-        .pagination {
-            display: flex;
-            gap: 0.375rem;
-            align-items: center;
-        }
-
-        .page-link {
-            padding: 0.5rem 0.75rem;
-            border-radius: var(--radius-sm);
-            color: var(--gray-700);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: var(--transition);
-            border: 1px solid var(--gray-300);
-            background: white;
-            min-width: 40px;
-            text-align: center;
-        }
-
-        .page-link:hover {
-            background: var(--gray-50);
-            border-color: var(--gray-400);
-        }
-
-        .page-link.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
-        .page-link.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            background: var(--gray-100);
-        }
-
-        /* ===== RESPONSIVE DESIGN ===== */
+        /* Responsive */
         @media (max-width: 1024px) {
-            .news-table th,
-            .news-table td {
-                padding: 1rem;
+            .table-container {
+                overflow-x: auto;
             }
-
-            .thumbnail {
-                width: 80px;
-                height: 60px;
-            }
-
-            .no-image {
-                width: 80px;
-                height: 60px;
+            
+            .news-table {
+                min-width: 900px;
             }
         }
 
         @media (max-width: 768px) {
-            .admin-container {
-                margin: 1.5rem auto;
+            .container {
                 padding: 0 1rem;
+                margin: 1.5rem auto;
             }
 
-            .admin-header {
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .header-actions {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 1.5rem;
+                gap: 1rem;
             }
 
-            .admin-title {
-                font-size: 1.75rem;
-                text-align: center;
-            }
-
-            .btn-create {
+            .add-new-btn {
                 width: 100%;
                 justify-content: center;
-                padding: 0.875rem 1.5rem;
             }
 
-            .search-filter-container {
-                padding: 1.25rem;
+            .filter-section {
+                flex-direction: column;
             }
 
-            .search-wrapper,
+            .search-box,
             .filter-select {
-                min-width: 100%;
                 width: 100%;
-            }
-
-            /* Responsive table */
-            .news-table {
-                display: block;
-                overflow-x: auto;
-            }
-
-            .news-table thead {
-                display: none;
-            }
-
-            .news-table tbody {
-                display: block;
-            }
-
-            .news-table tr {
-                display: block;
-                margin-bottom: 1rem;
-                padding: 1.25rem;
-                border: 1px solid var(--gray-200);
-                border-radius: var(--radius);
-                background: white;
-                box-shadow: var(--shadow-sm);
-            }
-
-            .news-table td {
-                display: block;
-                padding: 0.75rem 0;
-                border-bottom: 1px solid var(--gray-200);
-                text-align: center;
-            }
-
-            .news-table td:last-child {
-                border-bottom: none;
-                padding-top: 1rem;
-            }
-
-            .news-table td:before {
-                content: attr(data-label);
-                display: block;
-                font-weight: 600;
-                color: var(--gray-700);
-                margin-bottom: 0.25rem;
-                font-size: 0.85rem;
-                text-transform: uppercase;
-            }
-
-            .thumbnail-cell:before {
-                content: "Thumbnail";
-            }
-
-            .thumbnail-cell {
-                width: 100%;
-                margin-bottom: 1rem;
-            }
-
-            .thumbnail,
-            .no-image {
-                width: 200px;
-                height: 140px;
-                margin: 0 auto;
-            }
-
-            .news-content {
-                max-width: none;
-                text-align: center;
-            }
-
-            .action-buttons {
-                justify-content: center;
-            }
-
-            .empty-state {
-                padding: 3rem 1.5rem;
-            }
-
-            .empty-title {
-                font-size: 1.35rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .thumbnail,
-            .no-image {
-                width: 150px;
-                height: 100px;
-            }
-
-            .news-table tr {
-                padding: 1rem;
             }
         }
 
         @media (max-width: 480px) {
-            .admin-container {
+            .container {
                 padding: 0 0.75rem;
             }
 
-            .admin-title {
+            .section-card {
+                padding: 1.25rem;
+            }
+
+            .page-title {
                 font-size: 1.5rem;
             }
 
-            .news-title {
-                font-size: 1.05rem;
-            }
-
-            .badge {
-                font-size: 0.7rem;
-                padding: 0.3rem 0.65rem;
-            }
-
-            .btn-action {
-                width: 40px;
-                height: 40px;
-            }
-
-            .btn-action::after {
-                display: none;
-            }
-
-            .empty-icon {
-                font-size: 3rem;
-            }
-
-            .empty-title {
+            .section-title {
                 font-size: 1.25rem;
             }
 
-            .pagination {
-                flex-wrap: wrap;
-                justify-content: center;
+            .news-table td,
+            .news-table th {
+                padding: 1rem;
             }
-        }
 
-        /* ===== ANIMATIONS ===== */
-        .animate-spin {
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            from {
-                transform: rotate(0deg);
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
             }
-            to {
-                transform: rotate(360deg);
+
+            .action-btn {
+                width: 100%;
             }
-        }
-
-        /* ===== UTILITIES ===== */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-
-        .text-truncate {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
     </style>
 
-    <div class="admin-container">
+    <div class="container">
         <!-- Header -->
-        <div class="admin-header">
-            <h1 class="admin-title">News Management</h1>
-            <a href="{{ route('admin.news.create') }}" class="btn-create">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
-                Create News
-            </a>
+        <div class="page-header">
+            <h1 class="page-title">News Management</h1>
         </div>
 
         <!-- Success Alert -->
         @if (session('success'))
             <div class="alert alert-success">
-                <svg xmlns="http://www.w3.org/2000/svg" class="alert-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {{ session('success') }}
             </div>
         @endif
 
-        <!-- Search and Filters -->
-        <div class="search-filter-container">
-            <div class="search-wrapper">
-                <form method="GET" class="search-form">
-                    <div class="relative">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        @if (session('error'))
+            <div class="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                {{ session('error') }}
+            </div>
+        @endif
+
+        <!-- Main Content Card -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                    </svg>
+                    News List
+                </h2>
+            </div>
+
+            <div class="header-actions">
+                <div class="count-info">
+                    <h3>All News</h3>
+                    <p>Total {{ $news->count() }} news articles</p>
+                </div>
+                <a href="{{ route('admin.news.create') }}" class="add-new-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Add New News
+                </a>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="filter-section">
+                <form method="GET" action="{{ route('admin.news.index') }}" class="w-full">
+                    <div class="search-box">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input 
-                            type="text" 
-                            name="search" 
-                            placeholder="Search news by title or description..." 
-                            value="{{ request('search') }}" 
-                            class="search-input"
-                        >
-                        @if(request('search'))
-                            <button type="button" class="clear-search" onclick="clearSearch()">
-                                ✕
-                            </button>
-                        @endif
+                        <input type="text" 
+                               name="search" 
+                               class="search-input" 
+                               placeholder="Search news by title or description..." 
+                               value="{{ request('search') }}"
+                               id="searchInput">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <select name="status" class="filter-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published</option>
+                            <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                        </select>
+                        
+                        <button type="button" class="action-btn edit-btn" onclick="resetFilters()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Reset
+                        </button>
                     </div>
                 </form>
             </div>
 
-            <form method="GET" class="filter-form">
-                <select name="status" class="filter-select" onchange="this.form.submit()">
-                    <option value="">All Status</option>
-                    <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
-                    <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published</option>
-                    <option value="archived" {{ request('status') == 'archived' ? 'selected' : '' }}>Archived</option>
-                </select>
-            </form>
-        </div>
-
-        <!-- News Table -->
-        @if($news->count() > 0)
-            <div class="table-responsive">
-                <table class="news-table">
-                    <thead>
-                        <tr>
-                            <th>Thumbnail</th>
-                            <th>Title & Description</th>
-                            <th>Status</th>
-                            <th>Publish Date</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($news as $item)
+            <!-- News Table -->
+            <div class="table-container">
+                @if($news->count() > 0)
+                    <table class="news-table">
+                        <thead>
                             <tr>
-                                <!-- Kolom 1: Thumbnail -->
-                                <td class="thumbnail-cell" data-label="Thumbnail">
-                                    @if ($item->image_url)
-                                        <div class="thumbnail">
-                                            <img src="{{ Storage::url($item->image_url) }}" alt="{{ $item->title }}">
-                                        </div>
-                                    @else
-                                        <div class="no-image">No Image</div>
-                                    @endif
-                                </td>
-
-                                <!-- Kolom 2: Title & Description -->
-                                <td data-label="Content">
-                                    <div class="news-content">
-                                        <div class="news-title">{{ $item->title }}</div>
-                                        <div class="news-description">{{ $item->description }}</div>
-                                    </div>
-                                </td>
-
-                                <!-- Kolom 3: Status -->
-                                <td data-label="Status">
-                                    <span class="badge badge-{{ $item->status }}">
-                                        {{ ucfirst($item->status) }}
-                                    </span>
-                                </td>
-
-                                <!-- Kolom 4: Publish Date -->
-                                <td class="date-cell" data-label="Publish Date">
-                                    {{ $item->publish_date->format('M d, Y') }}
-                                </td>
-
-                                <!-- Kolom 5: Actions -->
-                                <td data-label="Actions">
-                                    <div class="action-buttons">
-                                        <!-- Edit Button -->
-                                        <a href="{{ route('admin.news.edit', $item) }}" class="btn-action btn-edit" title="Edit">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                            </svg>
-                                        </a>
-
-                                        <!-- Delete Button -->
-                                        <form action="{{ route('admin.news.destroy', $item) }}" method="POST" onsubmit="return confirmDelete()" class="delete-form">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn-action btn-delete" title="Delete">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                </svg>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
+                                <th>#</th>
+                                <th>Image</th>
+                                <th>News Details</th>
+                                <th>Publish Date</th>
+                                <th>Status</th>
+                                <th style="text-align: center;">Actions</th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody id="newsTableBody">
+                            @foreach($news as $item)
+                                <tr data-title="{{ strtolower($item->title) }}" 
+                                    data-description="{{ strtolower($item->description) }}"
+                                    data-status="{{ $item->status }}">
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td class="image-cell">
+                                        @if ($item->image_url)
+                                            <img src="{{ Storage::url($item->image_url) }}" 
+                                                 alt="{{ $item->title }}" 
+                                                 class="thumbnail"
+                                                 loading="lazy"
+                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            
+                                            <div class="thumbnail-placeholder" style="display: none;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                </svg>
+                                            </div>
+                                        @else
+                                            <div class="thumbnail-placeholder">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                </svg>
+                                            </div>
+                                        @endif
+                                    </td>
+                                    <td class="title-cell">
+                                        <div class="title-text">{{ $item->title }}</div>
+                                        <div class="description-text">{{ Str::limit($item->description, 100) }}</div>
+                                    </td>
+                                    <td class="date-cell">
+                                        {{ \Carbon\Carbon::parse($item->publish_date ?? $item->created_at)->format('M d, Y') }}
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-{{ $item->status }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="{{ $item->status == 'published' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12' }}" />
+                                            </svg>
+                                            {{ ucfirst($item->status) }}
+                                        </span>
+                                    </td>
+                                    <td class="actions-cell">
+                                        <div class="action-buttons">
+                                            <a href="{{ route('admin.news.edit', $item) }}" 
+                                               class="action-btn edit-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                                Edit
+                                            </a>
+                                            
+                                            <form action="{{ route('admin.news.destroy', $item) }}" 
+                                                  method="POST" 
+                                                  onsubmit="return confirmDelete('{{ addslashes($item->title) }}')"
+                                                  style="display: inline;">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="action-btn delete-btn">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                    </svg>
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @else
+                    <div class="empty-state">
+                        <div class="empty-icon">📰</div>
+                        <h3 class="empty-title">No News Found</h3>
+                        <p class="empty-text">Get started by adding your first news article.</p>
+                        <a href="{{ route('admin.news.create') }}" class="add-new-btn" style="display: inline-flex; width: auto;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            Add First News
+                        </a>
+                    </div>
+                @endif
             </div>
 
-            <!-- Pagination -->
-            @if ($news->hasPages())
-                <div class="pagination-container">
-                    <div class="pagination">
-                        {{ $news->links() }}
-                    </div>
+            <!-- Pagination Info -->
+            @if($news->count() > 0)
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">
+                        Showing {{ $news->count() }} of {{ $news->total() }} news articles
+                    </p>
                 </div>
             @endif
-        @else
-            <!-- Empty State -->
-            <div class="empty-state">
-                <div class="empty-icon">📰</div>
-                <h3 class="empty-title">No News Found</h3>
-                <p class="empty-text">Get started by creating your first news article.</p>
-                <a href="{{ route('admin.news.create') }}" class="btn-create" style="max-width: 200px; margin: 0 auto;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                    </svg>
-                    Create News
-                </a>
-            </div>
-        @endif
+        </div>
     </div>
 
     <script>
         // Delete confirmation
-        function confirmDelete() {
-            return confirm('Are you sure you want to delete this news? This action cannot be undone.');
+        function confirmDelete(title) {
+            return confirm(`Are you sure you want to delete "${title}"?\nThis action cannot be undone.`);
         }
 
-        // Clear search function
-        function clearSearch() {
-            const searchInput = document.querySelector('input[name="search"]');
-            if (searchInput) {
-                searchInput.value = '';
-                searchInput.closest('form').submit();
-            }
-        }
-
-        // Loading state for delete buttons
+        // Search and Filter functionality
         document.addEventListener('DOMContentLoaded', function() {
-            const deleteForms = document.querySelectorAll('.delete-form');
+            const searchInput = document.getElementById('searchInput');
+            const statusFilter = document.getElementById('statusFilter');
+            const newsRows = document.querySelectorAll('#newsTableBody tr');
+            const emptyState = document.querySelector('.empty-state');
 
-            deleteForms.forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    const button = this.querySelector('.btn-delete');
-                    const originalHTML = button.innerHTML;
+            function filterNewsRows() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const statusValue = statusFilter.value;
+                let visibleRows = 0;
 
-                    // Show loading state
-                    button.innerHTML = `
-                        <svg class="animate-spin" width="14" height="14" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                newsRows.forEach(row => {
+                    const title = row.getAttribute('data-title');
+                    const description = row.getAttribute('data-description');
+                    const status = row.getAttribute('data-status');
+                    
+                    const matchesSearch = searchTerm === '' || 
+                        title.includes(searchTerm) || 
+                        (description && description.includes(searchTerm));
+                    const matchesStatus = statusValue === '' || status === statusValue;
+                    
+                    if (matchesSearch && matchesStatus) {
+                        row.style.display = '';
+                        visibleRows++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                // Update row numbers
+                let counter = 1;
+                newsRows.forEach(row => {
+                    if (row.style.display !== 'none') {
+                        const numberCell = row.querySelector('td:first-child');
+                        if (numberCell) {
+                            numberCell.textContent = counter++;
+                        }
+                    }
+                });
+
+                // Update counter in header
+                const countInfo = document.querySelector('.count-info p');
+                if (countInfo && newsRows.length > 0) {
+                    if (searchTerm || statusValue) {
+                        countInfo.textContent = `Showing ${visibleRows} of ${newsRows.length} news`;
+                    } else {
+                        countInfo.textContent = `Total ${newsRows.length} news`;
+                    }
+                }
+            }
+
+            // Reset filters function
+            window.resetFilters = function() {
+                searchInput.value = '';
+                statusFilter.value = '';
+                filterNewsRows();
+                
+                // Clear URL parameters
+                const url = new URL(window.location);
+                url.search = '';
+                window.history.replaceState({}, '', url);
+            };
+
+            // Event listeners for filters
+            searchInput.addEventListener('input', function() {
+                filterNewsRows();
+            });
+
+            statusFilter.addEventListener('change', function() {
+                filterNewsRows();
+                // Submit form for server-side filtering
+                this.closest('form').submit();
+            });
+
+            // Initialize filter
+            filterNewsRows();
+
+            // Loading state for edit buttons
+            const editButtons = document.querySelectorAll('.edit-btn');
+            editButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const originalHTML = this.innerHTML;
+                    
+                    this.innerHTML = `
+                        <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
+                        Loading...
                     `;
-                    button.disabled = true;
-                    button.style.opacity = '0.7';
-                    button.style.cursor = 'wait';
-                    
-                    // Reset button after form submission completes
-                    setTimeout(() => {
-                        button.innerHTML = originalHTML;
-                        button.disabled = false;
-                        button.style.opacity = '';
-                        button.style.cursor = '';
-                    }, 3000); // Fallback timeout
+                    this.disabled = true;
                 });
             });
 
-            // Auto-submit search on typing with debounce
-            const searchInput = document.querySelector('input[name="search"]');
-            if (searchInput) {
-                let timeout = null;
-                searchInput.addEventListener('input', function() {
-                    clearTimeout(timeout);
-                    timeout = setTimeout(() => {
-                        this.form.submit();
-                    }, 500);
+            // Loading state for delete buttons
+            const deleteForms = document.querySelectorAll('form[onsubmit^="return confirmDelete"]');
+            deleteForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    const button = this.querySelector('.delete-btn');
+                    if (button) {
+                        const originalHTML = button.innerHTML;
+                        
+                        button.innerHTML = `
+                            <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        `;
+                        button.disabled = true;
+                    }
                 });
-            }
+            });
         });
+
+        // Add spinning animation style
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+            .animate-spin {
+                animation: spin 1s linear infinite;
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 @endsection

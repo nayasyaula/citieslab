@@ -76,26 +76,6 @@
             }
         }
 
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
-            opacity: 0;
-            transform: translateY(40px);
-            animation: titleSlideIn 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
-        }
-
-        @keyframes titleSlideIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         .hero-divider {
             width: 100px;
             height: 4px;
@@ -306,11 +286,41 @@
             border-radius: 16px;
             padding: 3rem;
             margin: 3rem 0;
-            border-left: 5px solid var(--color-primary);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
             opacity: 0;
             transform: translateY(30px);
             animation: cardSlideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.7s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .core-activities::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                    var(--color-primary) 0%,
+                    var(--color-accent) 50%,
+                    var(--color-secondary) 100%);
+            background-size: 100% 200%;
+            animation: gradientFlowVertical 3s ease infinite;
+        }
+
+        @keyframes gradientFlowVertical {
+            0% {
+                background-position: 50% 0%;
+            }
+
+            50% {
+                background-position: 50% 100%;
+            }
+
+            100% {
+                background-position: 50% 0%;
+            }
         }
 
         @keyframes cardSlideIn {
@@ -345,7 +355,6 @@
             margin: 0;
         }
 
-        /* Animasi untuk semua activity items */
         .activity-item {
             display: flex;
             align-items: flex-start;
@@ -358,22 +367,14 @@
             border: 1px solid #E2E8F0;
             opacity: 0;
             transform: translateX(-30px);
-            /* HAPUS animasi default, gunakan inline style dari blade */
         }
 
-        /* Animation keyframes tetap sama */
         @keyframes activitySlideIn {
             to {
                 opacity: 1;
                 transform: translateX(0);
             }
         }
-
-        /* HAPUS selector ini:
-    .activity-item:nth-child(1) { ... }
-    .activity-item:nth-child(2) { ... }
-    .activity-item:nth-child(3) { ... }
-    */
 
         .activity-item:hover {
             transform: translateY(-8px) scale(1.02);
@@ -675,7 +676,8 @@
                         <h2 class="activities-title">Core Activities</h2>
                         <div class="activity-list">
                             @foreach ($activities as $index => $activity)
-                                <div class="activity-item" style="animation: activitySlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) {{ 0.9 + $index * 0.2 }}s forwards;">
+                                <div class="activity-item"
+                                    style="animation: activitySlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) {{ 0.9 + $index * 0.2 }}s forwards;">
                                     <div class="activity-icon">
                                         @switch($activity->icon ?? 'shield-check')
                                             @case('building')

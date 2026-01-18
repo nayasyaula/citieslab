@@ -28,24 +28,13 @@ class HomeController extends Controller
         return view('auth.home', compact('heroSlides', 'features', 'quickLinks'));
     }
 
-    // Update konten
+    // Update konten (batch update dari form lama)
     public function update(Request $request)
     {
         $validated = $request->validate([
-            // Hero Slides validation
-            'hero_slides.*.title' => 'nullable|string|max:255',
-            'hero_slides.*.description' => 'nullable|string',
-            'hero_slides.*.image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-            
             // Features validation
             'features.*.title' => 'nullable|string|max:255',
             'features.*.description' => 'nullable|string',
-            
-            // Quick Links validation
-            'quick_links.*.title' => 'nullable|string|max:255',
-            'quick_links.*.description' => 'nullable|string',
-            'quick_links.*.link_text' => 'nullable|string|max:255',
-            'quick_links.*.link_url' => 'nullable|url',
         ]);
 
         try {
@@ -98,16 +87,15 @@ class HomeController extends Controller
                 }
             }
 
-            return redirect()->route('home.edit')
+            return redirect()->route('admin.home.edit')
                 ->with('success', 'Content updated successfully!');
-
         } catch (\Exception $e) {
             return redirect()->back()
                 ->with('error', 'Failed to update content: ' . $e->getMessage());
         }
     }
 
-    // Toggle status item
+    // Toggle status item (untuk semua section)
     public function toggleStatus(Request $request, $id)
     {
         try {
@@ -128,17 +116,17 @@ class HomeController extends Controller
         }
     }
 
-    // Hapus konten
+    // Hapus konten (untuk semua section)
     public function destroy($id)
     {
         try {
             $home = Home::findOrFail($id);
-            
+
             // Hapus gambar jika ada
             if ($home->image_url && Storage::exists('public/' . $home->image_url)) {
                 Storage::delete('public/' . $home->image_url);
             }
-            
+
             $section = $home->section;
             $home->delete();
 
@@ -157,7 +145,7 @@ class HomeController extends Controller
         }
     }
 
-    // Update order
+    // Update order untuk semua section
     public function updateOrder(Request $request)
     {
         try {
@@ -187,56 +175,159 @@ class HomeController extends Controller
     private function reorderSection($section)
     {
         $items = Home::where('section', $section)->orderBy('order')->get();
-        
+
         foreach ($items as $index => $item) {
             $item->order = $index + 1;
             $item->save();
         }
     }
 
-    // Update single item
-    public function updateItem(Request $request, $id)
+    // ================= HERO SLIDES SPECIFIC METHODS =================
+
+    // Get single hero slide for modal
+    public function getHeroSlide($id)
+    {
+        $slide = Home::findOrFail($id);
+
+        return response()->json([
+            'success' => true,
+            'slide' => $slide
+        ]);
+    }
+
+    // Store new hero slide via modal
+    public function storeHeroSlide(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'is_active' => 'boolean'
+        ]);
+
+        // Get the next order number for hero_slider section
+        $order = Home::where('section', 'hero_slider')->max('order') ?? 0;
+        $order++;
+
+        // Store image
+        $imagePath = $request->file('image')->store('hero-slider', 'public');
+
+        $slide = Home::create([
+            'section' => 'hero_slider',
+            'title' => $validated['title'],
+            'description' => $validated['description'],
+            'image_url' => $imagePath,
+            'is_active' => $validated['is_active'] ?? true,
+            'order' => $order
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Slide created successfully',
+            'slide' => $slide
+        ]);
+    }
+
+    // Update hero slide via modal
+    public function updateHeroSlide(Request $request, $id)
     {
         try {
-            $home = Home::findOrFail($id);
-            
+            // Cari slide berdasarkan ID
+            $slide = Home::findOrFail($id);
+
+            // Validasi data untuk SATU slide
             $validated = $request->validate([
-                'title' => 'nullable|string|max:255',
-                'description' => 'nullable|string',
-                'link_text' => 'nullable|string|max:255',
-                'link_url' => 'nullable|url',
-                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048'
+                'title' => 'required|string|max:255',
+                'description' => 'required|string',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+                'is_active' => 'boolean'
             ]);
 
-            $home->title = $validated['title'] ?? $home->title;
-            $home->description = $validated['description'] ?? $home->description;
-            
-            if ($home->section === 'quick_links') {
-                $home->link_text = $validated['link_text'] ?? $home->link_text;
-                $home->link_url = $validated['link_url'] ?? $home->link_url;
-            }
+            // Update data slide
+            $slide->title = $validated['title'];
+            $slide->description = $validated['description'];
+            $slide->is_active = $request->boolean('is_active');
 
-            if (isset($validated['image'])) {
-                // Hapus gambar lama jika ada
-                if ($home->image_url && Storage::exists('public/' . $home->image_url)) {
-                    Storage::delete('public/' . $home->image_url);
+            // Update image jika ada
+            if ($request->hasFile('image')) {
+                // Delete old image if exists
+                if ($slide->image_url && Storage::exists('public/' . $slide->image_url)) {
+                    Storage::delete('public/' . $slide->image_url);
                 }
-                // Simpan gambar baru
-                $home->image_url = $validated['image']->store('hero-slides', 'public');
+
+                // Save new image
+                $imagePath = $request->file('image')->store('hero-slides', 'public');
+                $slide->image_url = $imagePath;
             }
 
-            $home->save();
+            $slide->save();
 
             return response()->json([
                 'success' => true,
-                'message' => 'Item updated successfully!',
-                'data' => $home
+                'message' => 'Slide updated successfully',
+                'slide' => $slide
             ]);
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to update item: ' . $e->getMessage()
+                'message' => 'Failed to update slide: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    // Delete hero slide via modal
+    public function destroyHeroSlide($id)
+    {
+        $slide = Home::findOrFail($id);
+
+        // Delete image
+        if ($slide->image_url) {
+            Storage::disk('public')->delete($slide->image_url);
+        }
+
+        $slide->delete();
+
+        // Reorder remaining slides in hero_slider section
+        $heroSlides = Home::where('section', 'hero_slider')->orderBy('order')->get();
+        foreach ($heroSlides as $index => $slide) {
+            $slide->update(['order' => $index + 1]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Slide deleted successfully'
+        ]);
+    }
+
+    // Toggle hero slide status via modal
+    public function toggleHeroSlide($id)
+    {
+        $slide = Home::findOrFail($id);
+        $slide->update([
+            'is_active' => !$slide->is_active
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'is_active' => $slide->is_active,
+            'message' => 'Status updated successfully'
+        ]);
+    }
+
+    // ================= FEATURES SPECIFIC METHODS =================
+
+    // Toggle feature status
+    public function toggleFeature($id)
+    {
+        $feature = Home::findOrFail($id);
+        $feature->update([
+            'is_active' => !$feature->is_active
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'is_active' => $feature->is_active,
+            'message' => 'Feature status updated successfully'
+        ]);
     }
 }

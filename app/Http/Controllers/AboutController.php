@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\About;
 use App\Models\Hero;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 class AboutController extends Controller
 {
+    // Show public about page
     public function show()
     {
         try {
@@ -27,21 +28,9 @@ class AboutController extends Controller
                 ->where('is_active', true)
                 ->first();
 
-            // Debug lebih detail
-            \Log::info('About Page Data:', [
-                'hero' => $aboutHero ? $aboutHero->toArray() : 'Not found',
-                'introduction' => $introduction ? $introduction->toArray() : 'Not found',
-                'activities' => $activities->toArray(),
-                'foundation' => $foundation ? $foundation->toArray() : 'Not found'
-            ]);
-
-            // Debug jumlah data di About model
-            \Log::info('Total About records:', ['count' => About::count()]);
-            \Log::info('About sections:', About::pluck('section')->toArray());
-
             return view('about', compact('aboutHero', 'introduction', 'activities', 'foundation'));
         } catch (\Exception $e) {
-            \Log::error('Error in about page: ' . $e->getMessage());
+            Log::error('Error in about page: ' . $e->getMessage());
             return view('about', [
                 'aboutHero' => null,
                 'introduction' => null,
@@ -51,120 +40,295 @@ class AboutController extends Controller
         }
     }
 
-    // Show edit form
     public function edit()
     {
         $introduction = About::where('section', 'introduction')->first();
-        $activities = About::where('section', 'activities')->get();
+        $activities = About::where('section', 'activities')
+            ->orderBy('order', 'asc')
+            ->get();
         $foundation = About::where('section', 'foundation')->first();
 
-        return view('auth.about', compact('introduction', 'activities', 'foundation'));
+        // Set default values jika tidak ada
+        if (!$introduction) {
+            $introduction = (object) [
+                'title' => 'Who We Are',
+                'content' => ''
+            ];
+        }
+
+        if (!$foundation) {
+            $foundation = (object) [
+                'title' => 'Collaboration & Foundation',
+                'content' => ''
+            ];
+        }
+
+        // Calculate next order number for new activities
+        $nextOrder = $activities->count() + 1;
+
+        return view('auth.about', compact('introduction', 'activities', 'foundation', 'nextOrder'));
     }
 
-    // Update about page
-    public function update(Request $request)
+    // Update Introduction Only
+    public function updateIntroduction(Request $request)
     {
-        $validated = $request->validate([
-            'introduction.content' => 'required|string',
+        try {
+            \Log::info('=== UPDATE INTRODUCTION REQUEST ===');
+            \Log::info('Request Data:', $request->all());
 
-            'foundation.content' => 'required|string',
+            $validated = $request->validate([
+                'title' => 'required|string|max:255',
+                'content' => 'required|string',
+            ]);
 
-            'activities.*.id' => 'nullable|exists:abouts,id',
-            'activities.*.title' => 'required|string|max:255',
-            'activities.*.description' => 'required|string|max:500',
-            'activities.*.icon' => 'nullable|string|max:50',
+            \Log::info('Validated Data:', $validated);
 
-            'new_activities.*.title' => 'nullable|string|max:255',
-            'new_activities.*.description' => 'nullable|string|max:500',
-            'new_activities.*.icon' => 'nullable|string|max:50',
-        ]);
+            // Update or create introduction
+            $introduction = About::updateOrCreate(
+                ['section' => 'introduction'],
+                [
+                    'title' => $validated['title'],
+                    'content' => $validated['content'],
+                    'is_active' => true
+                ]
+            );
 
-        // Update introduction
-        About::updateOrCreate(
-            ['section' => 'introduction'],
-            [
-                'title' => 'Who We Are',
-                'content' => $validated['introduction']['content'],
-            ]
-        );
+            \Log::info('Introduction saved:', $introduction->toArray());
 
-        // Update existing activities
-        if (isset($validated['activities'])) {
-            foreach ($validated['activities'] as $id => $activity) {
-                $activityModel = About::find($id);
-                if ($activityModel) {
-                    $activityModel->update([
-                        'title' => $activity['title'],
-                        'content' => $activity['description'],
-                        'icon' => $activity['icon'] ?? 'default-icon',
-                    ]);
-                }
+            // Jika request AJAX, return JSON
+            if ($request->ajax() || $request->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Introduction saved successfully!',
+                    'data' => $introduction
+                ]);
             }
-        }
 
-        // Add new activities
-        if (isset($validated['new_activities'])) {
-            foreach ($validated['new_activities'] as $newActivity) {
-                if (!empty($newActivity['title'])) {
-                    About::create([
-                        'section' => 'activities',
-                        'title' => $newActivity['title'],
-                        'content' => $newActivity['description'],
-                        'icon' => $newActivity['icon'] ?? 'default-icon',
-                        'order' => About::where('section', 'activities')->max('order') + 1,
-                    ]);
-                }
+            return redirect()->route('admin.about.edit')
+                ->with('success', 'Introduction saved successfully!')
+                ->with('introduction', $introduction);
+        } catch (\Exception $e) {
+            \Log::error('Error updating introduction: ' . $e->getMessage());
+            \Log::error('Error trace:', ['trace' => $e->getTraceAsString()]);
+
+            $errorMessage = 'Failed to save introduction: ' . $e->getMessage();
+
+            // Jika request AJAX, return JSON error
+            if ($request->ajax() || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $errorMessage
+                ], 500);
             }
+
+            return back()->with('error', $errorMessage);
         }
+    }
 
-        // Update foundation
-        About::updateOrCreate(
-            ['section' => 'foundation'],
-            [
-                'title' => 'Collaboration & Foundation',
-                'content' => $validated['foundation']['content'],
-            ]
-        );
+    // Update Foundation Only
+    public function updateFoundation(Request $request)
+    {
+        try {
+            \Log::info('=== UPDATE FOUNDATION REQUEST ===');
+            \Log::info('Request Data:', $request->all());
 
-        return redirect()->route('admin.about.edit')->with('success', 'About page updated successfully!');
+            $validated = $request->validate([
+                'title' => 'required|string|max:255',
+                'content' => 'required|string',
+            ]);
+
+            \Log::info('Validated Data:', $validated);
+
+            // Update or create foundation
+            $foundation = About::updateOrCreate(
+                ['section' => 'foundation'],
+                [
+                    'title' => $validated['title'],
+                    'content' => $validated['content'],
+                    'is_active' => true
+                ]
+            );
+
+            \Log::info('Foundation saved:', $foundation->toArray());
+
+            // Jika request AJAX, return JSON
+            if ($request->ajax() || $request->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Foundation saved successfully!',
+                    'data' => $foundation
+                ]);
+            }
+
+            return redirect()->route('admin.about.edit')
+                ->with('success', 'Foundation saved successfully!')
+                ->with('foundation', $foundation);
+        } catch (\Exception $e) {
+            \Log::error('Error updating foundation: ' . $e->getMessage());
+            \Log::error('Error trace:', ['trace' => $e->getTraceAsString()]);
+
+            $errorMessage = 'Failed to save foundation: ' . $e->getMessage();
+
+            // Jika request AJAX, return JSON error
+            if ($request->ajax() || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $errorMessage
+                ], 500);
+            }
+
+            return back()->with('error', $errorMessage);
+        }
+    }
+
+    public function updateActivity(Request $request, $id)
+    {
+        try {
+            $activity = About::findOrFail($id);
+
+            $validated = $request->validate([
+                'title' => 'required|string|max:255',
+                'content' => 'required|string|max:1000',
+                'icon' => 'nullable|string|max:50',
+                'order' => 'required|integer|min:1',
+                'is_active' => 'required|boolean'
+            ]);
+
+            // Keep the original order when editing
+            $validated['order'] = $activity->order;
+
+            $activity->update([
+                'title' => $validated['title'],
+                'content' => $validated['content'],
+                'icon' => $validated['icon'] ?? 'shield-check',
+                'is_active' => $validated['is_active']
+                // Order tetap tidak diubah
+            ]);
+
+            Log::info('Activity updated:', ['id' => $activity->id, 'title' => $activity->title]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Activity updated successfully!',
+                'activity' => $activity
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Error updating activity: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update activity: ' . $e->getMessage()
+            ], 500);
+        }
     }
 
     // Delete activity
     public function destroyActivity($id)
     {
         try {
-            // Cek apakah activity ada
-            $activity = About::find($id);
+            $activity = About::findOrFail($id);
 
-            if (!$activity) {
-                return redirect()->route('admin.about.edit')
-                    ->with('error', 'Activity not found');
-            }
-
-            // Pastikan ini adalah activity (section = activities)
+            // Pastikan ini adalah activity
             if ($activity->section !== 'activities') {
-                return redirect()->route('admin.about.edit')
-                    ->with('error', 'Only activity items can be deleted');
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Only activity items can be deleted'
+                ], 400);
             }
 
-            // Simpan title untuk pesan
             $activityTitle = $activity->title;
-
-            // Delete
             $activity->delete();
 
-            \Log::info('Activity deleted:', ['id' => $id, 'title' => $activityTitle]);
+            Log::info('Activity deleted:', ['id' => $id, 'title' => $activityTitle]);
 
-            return redirect()->route('about.edit')
-                ->with('success', 'Activity "' . $activityTitle . '" deleted successfully!');
+            return response()->json([
+                'success' => true,
+                'message' => 'Activity deleted successfully!'
+            ]);
         } catch (\Exception $e) {
-            \Log::error('Error deleting activity:', [
-                'id' => $id,
-                'error' => $e->getMessage()
+            Log::error('Error deleting activity: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete activity: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    // Get single activity (for AJAX)
+    public function getActivity($id)
+    {
+        try {
+            $activity = About::findOrFail($id);
+
+            return response()->json([
+                'success' => true,
+                'activity' => $activity
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error getting activity: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Activity not found'
+            ], 404);
+        }
+    }
+
+    public function storeActivity(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'title' => 'required|string|max:255',
+                'content' => 'required|string|max:1000',
+                'icon' => 'nullable|string|max:50',
+                'order' => 'required|integer|min:1',
+                'is_active' => 'required|boolean'
             ]);
 
-            return redirect()->route('about.edit')
-                ->with('error', 'Error deleting activity: ' . $e->getMessage());
+            // Jika order sudah ada, shift activities yang lain
+            $existingOrder = About::where('section', 'activities')
+                ->where('order', $validated['order'])
+                ->exists();
+
+            if ($existingOrder) {
+                // Increment order untuk semua activities yang order >= order baru
+                About::where('section', 'activities')
+                    ->where('order', '>=', $validated['order'])
+                    ->increment('order');
+            }
+
+            $activity = About::create([
+                'section' => 'activities',
+                'title' => $validated['title'],
+                'content' => $validated['content'],
+                'icon' => $validated['icon'] ?? 'shield-check',
+                'order' => $validated['order'],
+                'is_active' => $validated['is_active']
+            ]);
+
+            Log::info('Activity created:', ['id' => $activity->id, 'title' => $activity->title]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Activity added successfully!',
+                'activity' => $activity
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Error storing activity: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to add activity: ' . $e->getMessage()
+            ], 500);
         }
     }
 }

@@ -88,30 +88,6 @@
             }
         }
 
-        .hero-title {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
-            background: linear-gradient(135deg, #ffffff 0%, #e0f7ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            opacity: 0;
-            transform: translateY(50px);
-            animation: titleSlideIn 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
-        }
-
-        @keyframes titleSlideIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         .hero-divider {
             width: 120px;
             height: 4px;

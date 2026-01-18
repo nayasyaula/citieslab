@@ -43,12 +43,26 @@ Route::middleware(['auth'])->group(function () {
     | Home Page Management
     |--------------------------------------------------------------------------
     */
-    Route::prefix('admin/home')->name('admin.home.')->group(function () {
+    // routes/web.php
+    Route::prefix('home')->name('admin.home.')->group(function () {
         Route::get('/edit', [HomeController::class, 'edit'])->name('edit');
         Route::put('/update', [HomeController::class, 'update'])->name('update');
         Route::post('/update-order', [HomeController::class, 'updateOrder'])->name('update-order');
         Route::post('/{id}/toggle-status', [HomeController::class, 'toggleStatus'])->name('toggle-status');
-        Route::delete('/{id}', [HomeController::class, 'destroy'])->name('destroy');
+    });
+
+    // Hero slides AJAX routes
+    Route::prefix('hero-slides')->name('hero-slides.')->group(function () {
+        Route::get('/{id}', [HomeController::class, 'getHeroSlide'])->name('show');
+        Route::post('/', [HomeController::class, 'storeHeroSlide'])->name('store');
+        Route::post('/{id}/update', [HomeController::class, 'updateHeroSlide'])->name('update');
+        Route::delete('/{id}', [HomeController::class, 'destroyHeroSlide'])->name('destroy');
+        Route::post('/{id}/toggle', [HomeController::class, 'toggleHeroSlide'])->name('toggle');
+    });
+
+    // Features AJAX routes
+    Route::prefix('features')->name('features.')->group(function () {
+        Route::post('/{id}/toggle', [HomeController::class, 'toggleFeature'])->name('toggle');
     });
 
     /*
@@ -56,12 +70,14 @@ Route::middleware(['auth'])->group(function () {
     | About Page Management
     |--------------------------------------------------------------------------
     */
-    Route::prefix('admin/about')->name('admin.about.')->group(function () {
-        Route::get('/edit', [AboutController::class, 'edit'])->name('edit');
-        Route::post('/update', [AboutController::class, 'update'])->name('update');
-        Route::delete('/activity/{id}', [AboutController::class, 'destroyActivity'])->name('activity.destroy');
-    });
-
+    Route::get('/about/edit', [AboutController::class, 'edit'])->name('admin.about.edit');
+Route::post('/about/introduction', [AboutController::class, 'updateIntroduction'])->name('admin.about.update-introduction');
+Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->name('admin.about.update-foundation');
+    // Activities CRUD
+    Route::get('/activities/{id}', [AboutController::class, 'getActivity'])->name('admin.activities.show');
+    Route::post('/activities', [AboutController::class, 'storeActivity'])->name('admin.activities.store');
+    Route::post('/activities/{id}/update', [AboutController::class, 'updateActivity'])->name('admin.activities.update');
+    Route::delete('/activities/{id}', [AboutController::class, 'destroyActivity'])->name('admin.activities.destroy');
     /*
     |--------------------------------------------------------------------------
     | Publications Management
@@ -138,14 +154,12 @@ Route::middleware(['auth'])->group(function () {
     | Navigation & Footer Management
     |--------------------------------------------------------------------------
     */
-    Route::prefix('admin/navbar-footer')->name('admin.navbar-footer.')->group(function () {
-        Route::get('/edit', [NavbarFooterController::class, 'edit'])->name('edit');
-        Route::put('/update', [NavbarFooterController::class, 'update'])->name('update');
-        Route::post('/navigation/update-order', [NavbarFooterController::class, 'updateOrder'])->name('update-order');
-        Route::delete('/navigation/{id}/delete', [NavbarFooterController::class, 'deleteItem'])->name('delete');
-    });
+    Route::post('/navigation/update/{navigation}', [NavbarFooterController::class, 'update'])->name('admin.navigation.update');
+    Route::post('/navigation/update-order', [NavbarFooterController::class, 'updateOrder'])->name('admin.navigation.update-order');
 
-    /*
+    Route::put('/footer/update', [NavbarFooterController::class, 'updateFooter'])->name('admin.footer.update');
+
+    Route::get('/navbar-footer', [NavbarFooterController::class, 'edit'])->name('admin.navbar-footer.edit');    /*
     |--------------------------------------------------------------------------
     | NUA URL Management
     |--------------------------------------------------------------------------

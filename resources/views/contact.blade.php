@@ -79,26 +79,6 @@
             }
         }
 
-        .hero-title {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
-            opacity: 0;
-            transform: translateY(40px);
-            animation: titleSlideIn 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
-        }
-
-        @keyframes titleSlideIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         .hero-divider {
             width: 100px;
             height: 4px;
@@ -561,7 +541,7 @@
             background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
         }
 
-        .social-icon {
+        .social-icon1 {
             width: 70px;
             height: 70px;
             background: var(--color-light);
@@ -576,7 +556,7 @@
             overflow: hidden;
         }
 
-        .social-icon::before {
+        .social-icon1::before {
             content: '';
             position: absolute;
             top: 0;
@@ -588,17 +568,17 @@
             transition: opacity 0.3s ease;
         }
 
-        .social-card:hover .social-icon {
+        .social-card:hover .social-icon1 {
             background: var(--color-primary);
             transform: scale(1.15) rotate(360deg);
             border-color: rgba(255, 255, 255, 0.3);
         }
 
-        .social-card:hover .social-icon::before {
+        .social-card:hover .social-icon1::before {
             opacity: 1;
         }
 
-        .social-icon svg {
+        .social-icon1 svg {
             width: 32px;
             height: 32px;
             color: var(--color-primary);
@@ -607,7 +587,7 @@
             z-index: 1;
         }
 
-        .social-card:hover .social-icon svg {
+        .social-card:hover .social-icon1 svg {
             color: white;
             transform: scale(1.1);
         }
@@ -1010,7 +990,7 @@
 
                                 <a href="{{ $url }}" target="_blank" class="social-card"
                                     style="animation-delay: {{ 2.8 + $index * 0.2 }}s;">
-                                    <div class="social-icon">
+                                    <div class="social-icon1">
                                         {!! $iconSvg !!}
                                     </div>
                                     <div class="social-name">{{ $name }}</div>

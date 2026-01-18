@@ -13,69 +13,52 @@
         --medium-color: #4a5568;
         --light-color: #f7fafc;
         --border-color: #e2e8f0;
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-        --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.12);
     }
 
-    .admin-container {
+    .container {
         max-width: 1400px;
         margin: 2rem auto;
         padding: 0 1rem;
     }
 
-    .admin-header {
+    /* Page Header */
+    .page-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin-bottom: 2rem;
-        padding-bottom: 1.5rem;
+        padding-bottom: 1rem;
         border-bottom: 2px solid var(--primary-color);
     }
 
-    .admin-title {
+    .page-title {
         font-size: 2rem;
         font-weight: 700;
         color: var(--primary-color);
         margin: 0;
     }
 
-    .btn-create {
-        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-        color: white;
-        text-decoration: none;
-        padding: 0.75rem 1.5rem;
-        border-radius: 8px;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        transition: all 0.3s ease;
-        border: none;
-        cursor: pointer;
-    }
-
-    .btn-create:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 12px rgba(29, 84, 108, 0.2);
-    }
-
+    /* Alert */
     .alert {
         padding: 1rem 1.25rem;
-        border-radius: 8px;
-        margin-bottom: 1.5rem;
-        background: #C6F6D5;
-        color: #22543D;
-        border: 1px solid rgba(34, 84, 61, 0.2);
+        border-radius: 12px;
+        margin-bottom: 2rem;
         display: flex;
         align-items: center;
         gap: 0.75rem;
         animation: slideIn 0.3s ease;
     }
 
+    .alert-success {
+        background: rgba(56, 161, 105, 0.15);
+        border: 2px solid #16a34a;
+        color: #16a34a;
+    }
+
     .alert-error {
-        background: #FED7D7;
-        color: #742A2A;
-        border: 1px solid rgba(116, 42, 42, 0.2);
+        background: rgba(239, 68, 68, 0.15);
+        border: 2px solid #dc2626;
+        color: #dc2626;
     }
 
     @keyframes slideIn {
@@ -83,245 +66,314 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
-    .search-container {
+    /* Main Card */
+    .section-card {
         background: white;
-        padding: 1.5rem;
-        border-radius: 12px;
-        margin-bottom: 2rem;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid var(--border-color);
-    }
-
-    .search-input {
-        width: 100%;
-        padding: 0.75rem 1rem;
-        border: 2px solid var(--border-color);
-        border-radius: 8px;
-        font-size: 0.95rem;
-        transition: all 0.3s ease;
-    }
-
-    .search-input:focus {
-        outline: none;
-        border-color: var(--primary-color);
-        box-shadow: 0 0 0 3px rgba(29, 84, 108, 0.1);
-    }
-
-    /* Video Grid */
-    .videos-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-        gap: 1.5rem;
-        margin-bottom: 2rem;
-    }
-
-    .video-card {
-        background: white;
-        border-radius: 12px;
+        border-radius: 16px;
+        padding: 2.5rem;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        position: relative;
         overflow: hidden;
-        box-shadow: var(--shadow-md);
-        transition: all 0.3s ease;
-        border: 1px solid var(--border-color);
-        display: flex;
-        flex-direction: column;
-        height: 100%;
     }
 
-    .video-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    .section-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        border-radius: 5px 0 0 5px;
+    }
+
+    .section-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .section-title svg {
+        width: 28px;
+        height: 28px;
+        color: var(--primary-color);
+    }
+
+    /* Table Container */
+    .table-container {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-color);
+    }
+
+    .videos-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+
+    .videos-table thead {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    }
+
+    .videos-table th {
+        padding: 1.25rem 1.5rem;
+        text-align: left;
+        color: white;
+        font-weight: 600;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border: none;
+    }
+
+    .videos-table th:first-child {
+        border-top-left-radius: 16px;
+    }
+
+    .videos-table th:last-child {
+        border-top-right-radius: 16px;
+    }
+
+    .videos-table tbody tr {
+        border-bottom: 1px solid var(--border-color);
+        transition: background-color 0.2s ease;
+    }
+
+    .videos-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .videos-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .videos-table td {
+        padding: 1.5rem 1.5rem;
+        color: #475569;
+        vertical-align: middle;
+        border: none;
+    }
+
+    /* Image/Thumbnail Cell */
+    .thumbnail-cell {
+        width: 120px;
     }
 
     .video-thumbnail {
-        position: relative;
-        width: 100%;
-        height: 200px;
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
         overflow: hidden;
-        background: #1a202c;
-        flex-shrink: 0;
+        border: 2px solid var(--border-color);
+        background: #000;
+        position: relative;
     }
 
     .video-thumbnail img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.5s ease;
     }
 
-    .video-card:hover .video-thumbnail img {
-        transform: scale(1.05);
-    }
-
-    .video-play-btn {
+    .play-overlay {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 60px;
-        height: 60px;
-        background: rgba(255, 255, 255, 0.9);
-        border-radius: 50%;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
         display: flex;
         align-items: center;
         justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
         cursor: pointer;
-        transition: all 0.3s ease;
-        border: none;
-        padding: 0;
     }
 
-    .video-play-btn:hover {
-        background: white;
-        transform: translate(-50%, -50%) scale(1.1);
+    .play-overlay:hover {
+        opacity: 1;
     }
 
-    .video-play-btn svg {
+    .play-overlay svg {
         width: 24px;
         height: 24px;
-        color: var(--primary-color);
-        margin-left: 4px;
+        color: white;
     }
 
-    .video-content {
-        padding: 1.5rem;
-        flex-grow: 1;
-        display: flex;
-        flex-direction: column;
+    /* Content Cells */
+    .title-cell {
+        min-width: 200px;
+        max-width: 300px;
     }
 
-    .video-title {
-        font-size: 1.1rem;
+    .title-text {
         font-weight: 600;
         color: var(--dark-color);
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.25rem;
         line-height: 1.4;
-        flex-grow: 1;
     }
 
-    .video-description {
+    .description-text {
+        font-size: 0.875rem;
         color: var(--medium-color);
-        font-size: 0.9rem;
         line-height: 1.5;
-        margin-bottom: 1rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        flex-grow: 1;
     }
 
-    .video-meta {
+    .duration-cell {
+        width: 100px;
+    }
+
+    .duration-badge {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .date-cell {
+        width: 120px;
+        font-size: 0.875rem;
+        color: var(--medium-color);
+    }
+
+    .actions-cell {
+        width: 150px;
+    }
+
+    /* Action Buttons */
+    .header-actions {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border-color);
-        font-size: 0.85rem;
+        margin-bottom: 2rem;
+        background: #F8FAFC;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+    }
+
+    .count-info h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 0.25rem;
+    }
+
+    .count-info p {
+        font-size: 0.875rem;
         color: var(--medium-color);
-        margin-top: auto;
     }
 
-    .video-date {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-
-    .video-duration {
-        background: var(--primary-color);
+    .add-new-btn {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
         color: white;
-        padding: 0.25rem 0.5rem;
-        border-radius: 4px;
-        font-size: 0.75rem;
-        font-weight: 500;
-    }
-
-    .video-actions {
-        display: flex;
-        gap: 0.5rem;
-        margin-top: 1rem;
-    }
-
-    .btn-action {
-        width: 32px;
-        height: 32px;
-        border-radius: 6px;
-        border: none;
-        cursor: pointer;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .add-new-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(29, 84, 108, 0.3);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .action-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
         transition: all 0.2s ease;
-        padding: 0;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        text-decoration: none;
+        min-width: 80px;
+        justify-content: center;
     }
 
-    .btn-view {
-        background: #BEE3F8;
-        color: #2A4365;
+    .edit-btn {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+        border: 1px solid rgba(59, 130, 246, 0.2);
     }
 
-    .btn-view:hover {
-        background: #2A4365;
+    .edit-btn:hover {
+        background: #3b82f6;
         color: white;
-        transform: translateY(-1px);
     }
 
-    .btn-edit {
-        background: var(--primary-color);
+    .delete-btn {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .delete-btn:hover {
+        background: #ef4444;
         color: white;
-    }
-
-    .btn-edit:hover {
-        background: var(--secondary-color);
-        transform: translateY(-1px);
-    }
-
-    .btn-delete {
-        background: #FED7D7;
-        color: #742A2A;
-    }
-
-    .btn-delete:hover {
-        background: var(--danger-color);
-        color: white;
-        transform: translateY(-1px);
-    }
-
-    .btn-action svg {
-        width: 14px;
-        height: 14px;
     }
 
     /* Empty State */
     .empty-state {
         text-align: center;
         padding: 4rem 2rem;
-        background: white;
-        border-radius: 12px;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid var(--border-color);
-        grid-column: 1 / -1;
+        color: var(--medium-color);
     }
 
     .empty-icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
         opacity: 0.5;
     }
 
     .empty-title {
         font-size: 1.5rem;
         font-weight: 600;
-        color: var(--dark-color);
         margin-bottom: 0.5rem;
+        color: var(--dark-color);
     }
 
     .empty-text {
-        color: var(--medium-color);
+        font-size: 1rem;
         margin-bottom: 1.5rem;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
     }
 
-    /* Modal for Video Preview */
+    /* Video Modal */
     .video-modal {
         display: none;
         position: fixed;
@@ -424,137 +476,95 @@
         margin: 0;
     }
 
-    /* Pagination */
-    .pagination {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 0.5rem;
-        margin-top: 2rem;
-    }
-
-    .pagination .page-item {
-        list-style: none;
-    }
-
-    .pagination .page-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 40px;
-        height: 40px;
-        padding: 0 0.75rem;
-        border-radius: 8px;
-        background: white;
-        color: var(--dark-color);
-        text-decoration: none;
-        border: 1px solid var(--border-color);
-        transition: all 0.3s ease;
-        font-weight: 500;
-    }
-
-    .pagination .page-link:hover {
-        background: var(--primary-color);
-        color: white;
-        border-color: var(--primary-color);
-    }
-
-    .pagination .page-item.active .page-link {
-        background: var(--primary-color);
-        color: white;
-        border-color: var(--primary-color);
-    }
-
-    .pagination .page-item.disabled .page-link {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-
     /* Responsive */
+    @media (max-width: 1024px) {
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .videos-table {
+            min-width: 900px;
+        }
+    }
+
     @media (max-width: 768px) {
-        .admin-header {
+        .container {
+            padding: 0 1rem;
+            margin: 1.5rem auto;
+        }
+
+        .section-card {
+            padding: 1.5rem;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
             flex-direction: column;
             align-items: stretch;
             gap: 1rem;
         }
 
-        .admin-title {
-            font-size: 1.75rem;
-        }
-
-        .btn-create {
+        .add-new-btn {
             width: 100%;
             justify-content: center;
-        }
-
-        .videos-grid {
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        }
-
-        .modal-content {
-            margin: 0 1rem;
-        }
-
-        .modal-body {
-            padding: 1rem;
-        }
-    }
-
-    @media (max-width: 640px) {
-        .videos-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .video-thumbnail {
-            height: 180px;
-        }
-
-        .video-content {
-            padding: 1.25rem;
-        }
-
-        .video-title {
-            font-size: 1rem;
         }
     }
 
     @media (max-width: 480px) {
-        .admin-title {
+        .container {
+            padding: 0 0.75rem;
+        }
+
+        .section-card {
+            padding: 1.25rem;
+        }
+
+        .page-title {
             font-size: 1.5rem;
         }
 
-        .search-container {
+        .section-title {
+            font-size: 1.25rem;
+        }
+
+        .videos-table td,
+        .videos-table th {
             padding: 1rem;
         }
 
-        .video-actions {
-            justify-content: center;
+        .action-buttons {
+            flex-direction: column;
+            width: 100%;
         }
 
-        .pagination .page-link {
-            min-width: 36px;
-            height: 36px;
-            padding: 0 0.5rem;
-            font-size: 0.875rem;
+        .action-btn {
+            width: 100%;
         }
     }
 </style>
 
-<div class="admin-container">
+<div class="container">
     <!-- Header -->
-    <div class="admin-header">
-        <h1 class="admin-title">Video Management</h1>
-        <a href="{{ route('videos.create') }}" class="btn-create">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-            </svg>
-            Add New Video
-        </a>
+    <div class="page-header">
+        <h1 class="page-title">Video Management</h1>
     </div>
 
-    <!-- Alerts -->
+    <!-- Success Alert -->
     @if(session('success'))
-        <div class="alert">
+        <div class="alert alert-success">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
@@ -571,115 +581,142 @@
         </div>
     @endif
 
-    <!-- Search -->
-    <div class="search-container">
-        <form method="GET" action="{{ route('videos.index') }}">
-            <input type="text" 
-                   name="search" 
-                   placeholder="Search videos by title or description..." 
-                   value="{{ request('search') }}"
-                   class="search-input">
-        </form>
-    </div>
-
-    <!-- Videos Grid -->
-    @if($videos->count() > 0)
-        <div class="videos-grid">
-            @foreach($videos as $video)
-                <div class="video-card">
-                    <!-- Video Thumbnail -->
-                    <div class="video-thumbnail">
-                        @php
-                            // Extract YouTube ID and get thumbnail
-                            $youtubeId = null;
-                            if ($video->url) {
-                                preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/', $video->url, $matches);
-                                $youtubeId = $matches[1] ?? null;
-                            }
-                            
-                            // Get thumbnail URL from YouTube
-                            $thumbnailUrl = $youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/hqdefault.jpg" : 
-                                            'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
-                        @endphp
-                        
-                                                <img src="{{ $thumbnailUrl }}" 
-                             alt="{{ $video->title }}" 
-                             loading="lazy"
-                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
-
-                        @if($video->url)
-                            <button class="video-play-btn" 
-                                    onclick="playVideo('{{ $video->url }}', '{{ addslashes($video->title) }}', '{{ addslashes($video->description) }}')">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                            </button>
-                        @endif
-                    </div>
-
-                    <!-- Video Content -->
-                    <div class="video-content">
-                        <h3 class="video-title">{{ Str::limit($video->title, 60) }}</h3>
-                        <p class="video-description">{{ Str::limit($video->description, 120) }}</p>
-                        
-                        <div class="video-meta">
-                            <div class="video-date">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                </svg>
-                                {{ $video->created_at->format('M d, Y') }}
-                            </div>
-                            
-                            @if($video->duration)
-                                <span class="video-duration">{{ $video->duration }}</span>
-                            @endif
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="video-actions">
-                            <a href="{{ route('videos.edit', $video) }}" 
-                               class="btn-action btn-edit"
-                               title="Edit">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                </svg>
-                            </a>
-
-                            <form action="{{ route('videos.destroy', $video) }}" 
-                                  method="POST" 
-                                  onsubmit="return confirmDelete()"
-                                  style="display: inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" 
-                                        class="btn-action btn-delete" 
-                                        title="Delete">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                    </svg>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
+    <!-- Main Content Card -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2 class="section-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Videos List
+            </h2>
         </div>
 
-        <!-- Pagination -->
-        @if($videos->hasPages())
-            <div class="pagination">
-                {{ $videos->links() }}
+        <div class="header-actions">
+            <div class="count-info">
+                <h3>All Videos</h3>
+                <p>Total {{ $videos->count() }} videos</p>
+            </div>
+            <a href="{{ route('videos.create') }}" class="add-new-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add New Video
+            </a>
+        </div>
+
+        <!-- Videos Table -->
+        <div class="table-container">
+            @if($videos->count() > 0)
+                <table class="videos-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Thumbnail</th>
+                            <th>Title & Description</th>
+                            <th>Duration</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($videos as $video)
+                            @php
+                                // Extract YouTube ID and get thumbnail
+                                $youtubeId = null;
+                                if ($video->url) {
+                                    preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/', $video->url, $matches);
+                                    $youtubeId = $matches[1] ?? null;
+                                }
+                                
+                                $thumbnailUrl = $youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/hqdefault.jpg" : 
+                                                'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                            @endphp
+                            
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td class="thumbnail-cell">
+                                    <div class="video-thumbnail">
+                                        <img src="{{ $thumbnailUrl }}" 
+                                             alt="{{ $video->title }}" 
+                                             loading="lazy"
+                                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                                        
+                                        @if($video->url)
+                                            <div class="play-overlay" 
+                                                 onclick="playVideo('{{ $video->url }}', '{{ addslashes($video->title) }}', '{{ addslashes($video->description) }}')">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                            </div>
+                                        @endif
+                                    </div>
+                                </td>
+                                <td class="title-cell">
+                                    <div class="title-text">{{ $video->title }}</div>
+                                    <div class="description-text">{{ Str::limit($video->description, 100) }}</div>
+                                </td>
+                                <td class="duration-cell">
+                                    @if($video->duration)
+                                        <span class="duration-badge">{{ $video->duration }}</span>
+                                    @else
+                                        <span style="color: var(--medium-color); font-size: 0.875rem;">-</span>
+                                    @endif
+                                </td>
+                                <td class="date-cell">
+                                    {{ $video->created_at->format('M d, Y') }}
+                                </td>
+                                <td class="actions-cell">
+                                    <div class="action-buttons">
+                                        <a href="{{ route('videos.edit', $video) }}" 
+                                           class="action-btn edit-btn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                            </svg>
+                                            Edit
+                                        </a>
+                                        
+                                        <form action="{{ route('videos.destroy', $video) }}" 
+                                              method="POST" 
+                                              onsubmit="return confirmDelete('{{ addslashes($video->title) }}')"
+                                              style="display: inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="action-btn delete-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <div class="empty-state">
+                    <div class="empty-icon">🎬</div>
+                    <h3 class="empty-title">No Videos Found</h3>
+                    <p class="empty-text">Get started by adding your first video.</p>
+                </div>
+            @endif
+        </div>
+
+        <!-- Pagination Info -->
+        @if($videos->count() > 0)
+            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
+                <p style="color: var(--medium-color); font-size: 0.875rem;">
+                    Showing {{ $videos->count() }} of {{ $videos->count() }} videos
+                </p>
             </div>
         @endif
-    @else
-        <!-- Empty State -->
-        <div class="empty-state">
-            <div class="empty-icon">🎬</div>
-            <h3 class="empty-title">No Videos Found</h3>
-            <p class="empty-text">Get started by adding your first video.</p>
-        </div>
-    @endif
+    </div>
 </div>
 
 <!-- Video Modal -->
@@ -700,8 +737,8 @@
 
 <script>
     // Delete confirmation
-    function confirmDelete() {
-        return confirm('Are you sure you want to delete this video? This action cannot be undone.');
+    function confirmDelete(title) {
+        return confirm(`Are you sure you want to delete "${title}"?\nThis action cannot be undone.`);
     }
 
     // Video modal functions
@@ -817,38 +854,43 @@
             });
         }
 
+        // Loading state for edit buttons
+        const editButtons = document.querySelectorAll('.edit-btn');
+        
+        editButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                const originalHTML = this.innerHTML;
+                
+                this.innerHTML = `
+                    <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Loading...
+                `;
+                this.disabled = true;
+            });
+        });
+
         // Loading state for delete buttons
-        const deleteForms = document.querySelectorAll('form[onsubmit="return confirmDelete()"]');
+        const deleteForms = document.querySelectorAll('form[onsubmit^="return confirmDelete"]');
         
         deleteForms.forEach(form => {
             form.addEventListener('submit', function(e) {
-                const button = this.querySelector('.btn-delete');
+                const button = this.querySelector('.delete-btn');
                 if (button) {
                     const originalHTML = button.innerHTML;
                     
                     button.innerHTML = `
-                        <svg class="animate-spin" width="14" height="14" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
                     `;
                     button.disabled = true;
-                    button.style.opacity = '0.7';
-                    button.style.cursor = 'wait';
                 }
             });
         });
-
-        // Auto-submit search on Enter key
-        const searchInput = document.querySelector('input[name="search"]');
-        if (searchInput) {
-            searchInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    this.form.submit();
-                }
-            });
-        }
     });
 </script>
 
