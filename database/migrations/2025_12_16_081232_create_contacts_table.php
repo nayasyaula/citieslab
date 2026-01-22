@@ -19,6 +19,9 @@ return new class extends Migration
             $table->string('email_secondary')->nullable();
             $table->string('phone_number');
             $table->json('social_media')->nullable();
+            $table->text('map_embed_url')->nullable(); // Tambahkan field untuk embed URL
+            $table->string('latitude')->nullable(); // Optional: untuk koordinat
+            $table->string('longitude')->nullable(); // Optional: untuk koordinat
             $table->timestamps();
         });
     }

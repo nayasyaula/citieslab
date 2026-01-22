@@ -16,14 +16,12 @@ class PublicationSeeder extends Seeder
             [
                 'title' => 'Urban Planning in Modern Cities',
                 'description' => 'A comprehensive study on urban planning strategies for modern metropolitan areas.',
-                'badge_text' => 'New',
                 'is_external' => false,
                 'is_published' => true
             ],
             [
                 'title' => 'Sustainable Development Goals',
                 'description' => 'Analysis of SDG implementation in urban environments.',
-                'badge_text' => 'Research',
                 'is_external' => true,
                 'external_url' => 'https://example.com/publication1',
                 'is_published' => true
@@ -31,7 +29,6 @@ class PublicationSeeder extends Seeder
             [
                 'title' => 'Community Engagement Methods',
                 'description' => 'Effective techniques for community participation in urban projects.',
-                'badge_text' => 'Featured',
                 'is_external' => false,
                 'is_published' => true
             ]

@@ -233,20 +233,6 @@
         line-height: 1.5;
     }
 
-    .duration-cell {
-        width: 100px;
-    }
-
-    .duration-badge {
-        background: var(--primary-color);
-        color: white;
-        padding: 0.25rem 0.75rem;
-        border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        display: inline-block;
-    }
-
     .date-cell {
         width: 120px;
         font-size: 0.875rem;
@@ -615,7 +601,6 @@
                             <th>#</th>
                             <th>Thumbnail</th>
                             <th>Title & Description</th>
-                            <th>Duration</th>
                             <th>Date</th>
                             <th>Actions</th>
                         </tr>
@@ -657,13 +642,6 @@
                                 <td class="title-cell">
                                     <div class="title-text">{{ $video->title }}</div>
                                     <div class="description-text">{{ Str::limit($video->description, 100) }}</div>
-                                </td>
-                                <td class="duration-cell">
-                                    @if($video->duration)
-                                        <span class="duration-badge">{{ $video->duration }}</span>
-                                    @else
-                                        <span style="color: var(--medium-color); font-size: 0.875rem;">-</span>
-                                    @endif
                                 </td>
                                 <td class="date-cell">
                                     {{ $video->created_at->format('M d, Y') }}

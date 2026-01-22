@@ -2,50 +2,56 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Hero;
 use App\Models\Publication;
+use App\Models\Category;
+use App\Models\Hero;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class PublicationController extends Controller
 {
     /**
      * Display a listing of the resource for admin.
      */
-    public function adminIndex(Request $request)
+    public function index(Request $request)
     {
-        $query = Publication::query();
+        $query = Publication::latest()->with('category');
 
-        // Search by title or description
-        if ($request->has('search') && $request->search != '') {
+        // Search
+        if ($request->has('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhere('author', 'like', "%{$search}%")
+                    ->orWhere('news_keywords', 'like', "%{$search}%");
             });
         }
 
-        // Filter by type
-        if ($request->has('type') && $request->type != '') {
+        // Filter by status
+        if ($request->has('status') && in_array($request->status, ['draft', 'published', 'archived'])) {
+            $query->where('status', $request->status);
+        }
+
+        // Filter by category
+        if ($request->has('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        // Filter by type (external/internal)
+        if ($request->has('type')) {
             if ($request->type == 'external') {
                 $query->where('is_external', true);
-            } elseif ($request->type == 'pdf') {
+            } elseif ($request->type == 'internal') {
                 $query->where('is_external', false);
             }
         }
 
-        // Filter by publication status (is_published)
-        if ($request->has('published_status') && $request->published_status != '') {
-            if ($request->published_status == 'published') {
-                $query->where('is_published', true);
-            } elseif ($request->published_status == 'draft') {
-                $query->where('is_published', false);
-            }
-        }
+        $publications = $query->paginate(15);
+        $categories = Category::where('type', 'publication')->get();
 
-        $publications = $query->orderBy('created_at', 'desc')->paginate(10);
-
-        return view('auth.publications.index', compact('publications'));
+        return view('auth.publications.index', compact('publications', 'categories'));
     }
 
     /**
@@ -53,224 +59,352 @@ class PublicationController extends Controller
      */
     public function create()
     {
-        return view('auth.publications.create');
+        $categories = Category::where('type', 'publication')->get();
+        return view('auth.publications.create', compact('categories'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-public function store(Request $request)
-{
-    $validated = $request->validate([
-        'title' => 'required|string|max:255',
-        'description' => 'nullable|string',
-        'is_external' => 'boolean',
-        'external_url' => 'nullable|required_if:is_external,true|url',
-        'pdf_file' => 'nullable|required_unless:is_external,true|file|mimes:pdf|max:10240',
-        'image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
-        'badge_text' => 'nullable|string|max:20',
-        'is_published' => 'boolean',
-    ]);
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'author' => 'nullable|string|max:255',
+            'publisher' => 'nullable|string|max:255',
+            'publication_date' => 'nullable|date',
+            'pages' => 'nullable|integer|min:1',
+            'category_id' => 'nullable|exists:categories,id',
+            'is_external' => 'required|boolean',
+            'external_url' => 'nullable|required_if:is_external,true|url',
+            'pdf_file' => 'nullable|required_unless:is_external,true|file|mimes:pdf|max:10240',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:5120',
+            'image_name' => 'nullable|string|max:255',
+            'image_keywords' => 'nullable|string|max:500',
+            'news_keywords' => 'nullable|string|max:500',
+            'meta_description' => 'nullable|string|max:160',
+            'status' => 'required|in:draft,published,archived',
+        ]);
 
-    // Generate slug from title
-    $slug = \Illuminate\Support\Str::slug($validated['title']);
-    
-    // Cek jika slug sudah ada, tambahkan angka
-    $count = Publication::where('slug', 'like', $slug . '%')->count();
-    if ($count > 0) {
-        $slug = $slug . '-' . ($count + 1);
+        // Upload PDF file dengan nama custom
+        if ($request->hasFile('pdf_file') && !$request->is_external) {
+            $file = $request->file('pdf_file');
+            $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+            $extension = $file->getClientOriginalExtension();
+
+            $customName = $validated['pdf_name'] ?? 'publication-' . Str::slug($request->title) . '-' . time() . '.' . $extension;
+            $pdfPath = $file->storeAs('publications', $customName, 'public');
+            $validated['pdf_file'] = $pdfPath;
+
+            // Set pdf name jika kosong
+            if (empty($validated['pdf_name'])) {
+                $validated['pdf_name'] = $originalName;
+            }
+        }
+
+        // Upload image dengan nama custom
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+            $extension = $file->getClientOriginalExtension();
+
+            $customName = $request->image_name
+                ? Str::slug($request->image_name) . '.' . $extension
+                : 'publication-' . Str::slug($request->title) . '-' . time() . '.' . $extension;
+
+            $imagePath = $file->storeAs('publications/images', $customName, 'public');
+            $validated['image_url'] = $imagePath;
+
+            // Set image name jika kosong
+            if (empty($validated['image_name'])) {
+                $validated['image_name'] = $originalName;
+            }
+        }
+
+        // Generate news keywords otomatis jika kosong
+        if (empty($validated['news_keywords']) && $request->title) {
+            $validated['news_keywords'] = $this->generateKeywords($request->title);
+        }
+
+        // Generate image keywords otomatis jika kosong
+        if (empty($validated['image_keywords']) && $request->title) {
+            $validated['image_keywords'] = $this->generateKeywords($request->title);
+        }
+
+        // Generate meta description otomatis jika kosong
+        if (empty($validated['meta_description']) && $request->description) {
+            $validated['meta_description'] = Str::limit(strip_tags($request->description), 160);
+        }
+
+        // Generate slug otomatis
+        $validated['slug'] = Str::slug($request->title);
+
+        // Cek jika slug sudah ada
+        $count = Publication::where('slug', $validated['slug'])->count();
+        if ($count > 0) {
+            $validated['slug'] = $validated['slug'] . '-' . time();
+        }
+
+        Publication::create($validated);
+
+        return redirect()->route('admin.publications.index')
+            ->with('success', 'Publication created successfully.');
     }
-
-    $data = [
-        'title' => $validated['title'],
-        'slug' => $slug,
-        'description' => $validated['description'] ?? null,
-        'badge_text' => $validated['badge_text'] ?? null,
-        'is_external' => $request->boolean('is_external'),
-        'is_published' => $request->boolean('is_published'),
-    ];
-
-    // Handle PDF file upload - SIMPAN PATH RELATIF, BUKAN URL
-    if ($request->hasFile('pdf_file') && !$request->boolean('is_external')) {
-        $pdfPath = $request->file('pdf_file')->store('publications/pdfs', 'public');
-        $data['pdf_file'] = $pdfPath; // Contoh: "publications/pdfs/filename.pdf"
-    }
-
-    // Handle image upload - SIMPAN PATH RELATIF, BUKAN URL
-    if ($request->hasFile('image')) {
-        $imagePath = $request->file('image')->store('publications/images', 'public');
-        $data['image_url'] = $imagePath; // Contoh: "publications/images/filename.jpg"
-    }
-
-    // Handle external link
-    if ($request->boolean('is_external')) {
-        $data['external_url'] = $validated['external_url'] ?? null;
-        $data['pdf_file'] = null;
-    }
-
-    // Debug: Lihat data sebelum disimpan
-    // dd($data);
-
-    // Simpan ke database
-    Publication::create($data);
-
-    return redirect()->route('admin.publications.index')
-        ->with('success', 'Publication created successfully.');
-}
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(Publication $publication)
     {
-        return view('auth.publications.edit', compact('publication'));
+        $categories = Category::where('type', 'publication')->get();
+        return view('auth.publications.edit', compact('publication', 'categories'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-public function update(Request $request, Publication $publication)
-{
-    $validated = $request->validate([
-        'title' => 'required|string|max:255',
-        'description' => 'nullable|string',
-        'is_external' => 'boolean',
-        'external_url' => 'nullable|required_if:is_external,true|url',
-        'pdf_file' => 'nullable|file|mimes:pdf|max:10240',
-        'image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
-        'badge_text' => 'nullable|string|max:20',
-        'is_published' => 'boolean',
-    ]);
+    public function update(Request $request, Publication $publication)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'author' => 'nullable|string|max:255',
+            'publisher' => 'nullable|string|max:255',
+            'publication_date' => 'nullable|date',
+            'pages' => 'nullable|integer|min:1',
+            'category_id' => 'nullable|exists:categories,id',
+            'is_external' => 'required|boolean',
+            'external_url' => 'nullable|required_if:is_external,true|url',
+            'pdf_file' => 'nullable|file|mimes:pdf|max:10240',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:5120',
+            'image_name' => 'nullable|string|max:255',
+            'image_keywords' => 'nullable|string|max:500',
+            'news_keywords' => 'nullable|string|max:500',
+            'meta_description' => 'nullable|string|max:160',
+            'status' => 'required|in:draft,published,archived',
+        ]);
 
-    $data = [
-        'title' => $validated['title'],
-        'description' => $validated['description'] ?? null,
-        'badge_text' => $validated['badge_text'] ?? null,
-        'is_external' => $request->boolean('is_external'),
-        'is_published' => $request->boolean('is_published'),
-    ];
+        if ($request->hasFile('pdf_file') && !$request->is_external) {
+            // Delete old PDF file
+            if ($publication->pdf_file && !$publication->is_external) {
+                Storage::disk('public')->delete($publication->pdf_file);
+            }
 
-    // Update slug jika title berubah
-    if ($publication->title !== $validated['title']) {
-        $slug = \Illuminate\Support\Str::slug($validated['title']);
-        $count = Publication::where('slug', 'like', $slug . '%')
-            ->where('id', '!=', $publication->id)
-            ->count();
-        if ($count > 0) {
-            $slug = $slug . '-' . ($count + 1);
+            // Upload PDF baru dengan nama custom
+            $file = $request->file('pdf_file');
+            $extension = $file->getClientOriginalExtension();
+
+            $customName = $validated['pdf_name'] ?? 'publication-' . Str::slug($request->title) . '-' . time() . '.' . $extension;
+            $pdfPath = $file->storeAs('publications', $customName, 'public');
+            $validated['pdf_file'] = $pdfPath;
         }
-        $data['slug'] = $slug;
+
+        // Handle PDF removal if switching to external
+        if ($request->is_external && !$publication->is_external && $publication->pdf_file) {
+            Storage::disk('public')->delete($publication->pdf_file);
+            $validated['pdf_file'] = null;
+            $validated['pdf_name'] = null;
+        }
+
+        if ($request->hasFile('image')) {
+            // Delete old image
+            if ($publication->image_url) {
+                Storage::disk('public')->delete($publication->image_url);
+            }
+
+            // Upload gambar baru dengan nama custom
+            $file = $request->file('image');
+            $extension = $file->getClientOriginalExtension();
+
+            $customName = $request->image_name
+                ? Str::slug($request->image_name) . '.' . $extension
+                : 'publication-' . Str::slug($request->title) . '-' . time() . '.' . $extension;
+
+            $imagePath = $file->storeAs('publications/images', $customName, 'public');
+            $validated['image_url'] = $imagePath;
+        }
+
+        // Update image name jika changed
+        if ($request->has('image_name') && $request->image_name !== $publication->image_name) {
+            $validated['image_name'] = $request->image_name;
+
+            // Jika ada file gambar, rename file
+            if ($publication->image_url && $request->hasFile('image') === false) {
+                $oldPath = $publication->image_url;
+                $extension = pathinfo($oldPath, PATHINFO_EXTENSION);
+                $newFileName = Str::slug($request->image_name) . '.' . $extension;
+                $newPath = 'publications/images/' . $newFileName;
+
+                Storage::disk('public')->move($oldPath, $newPath);
+                $validated['image_url'] = $newPath;
+            }
+        }
+
+        // Generate keywords otomatis jika kosong
+        if (empty($validated['news_keywords']) && $request->title) {
+            $validated['news_keywords'] = $this->generateKeywords($request->title);
+        }
+
+        if (empty($validated['image_keywords']) && $request->title) {
+            $validated['image_keywords'] = $this->generateKeywords($request->title);
+        }
+
+        // Generate meta description otomatis jika kosong
+        if (empty($validated['meta_description']) && $request->description) {
+            $validated['meta_description'] = Str::limit(strip_tags($request->description), 160);
+        }
+
+        // Update slug jika title berubah
+        if ($request->title !== $publication->title) {
+            $validated['slug'] = Str::slug($request->title);
+
+            // Cek jika slug sudah ada (selain dirinya sendiri)
+            $count = Publication::where('slug', $validated['slug'])
+                ->where('id', '!=', $publication->id)
+                ->count();
+            if ($count > 0) {
+                $validated['slug'] = $validated['slug'] . '-' . time();
+            }
+        }
+
+        $publication->update($validated);
+
+        return redirect()->route('admin.publications.index')
+            ->with('success', 'Publication updated successfully.');
     }
-
-    // Handle PDF file update - SIMPAN PATH RELATIF
-    if ($request->hasFile('pdf_file') && !$request->boolean('is_external')) {
-        // Delete old PDF file if exists
-        if ($publication->pdf_file && !$publication->is_external) {
-            // Hapus URL dari path jika ada
-            $oldPath = str_replace(url('/storage/'), '', $publication->pdf_file);
-            $oldPath = str_replace('storage/', '', $oldPath);
-            Storage::disk('public')->delete($oldPath);
-        }
-        $data['pdf_file'] = $request->file('pdf_file')->store('publications/pdfs', 'public');
-        $data['external_url'] = null;
-    }
-
-    // Handle image update - SIMPAN PATH RELATIF
-    if ($request->hasFile('image')) {
-        // Delete old image if exists
-        if ($publication->image_url) {
-            // Hapus URL dari path jika ada
-            $oldPath = str_replace(url('/storage/'), '', $publication->image_url);
-            $oldPath = str_replace('storage/', '', $oldPath);
-            Storage::disk('public')->delete($oldPath);
-        }
-        $data['image_url'] = $request->file('image')->store('publications/images', 'public');
-    } elseif ($request->has('remove_image') && $request->remove_image) {
-        // Handle image removal
-        if ($publication->image_url) {
-            // Hapus URL dari path jika ada
-            $oldPath = str_replace(url('/storage/'), '', $publication->image_url);
-            $oldPath = str_replace('storage/', '', $oldPath);
-            Storage::disk('public')->delete($oldPath);
-        }
-        $data['image_url'] = null;
-    }
-
-    // Handle external link update
-    if ($request->boolean('is_external')) {
-        $data['external_url'] = $validated['external_url'] ?? null;
-        $data['pdf_file'] = null;
-        
-        // If switching from PDF to external, delete old PDF
-        if (!$publication->is_external && $publication->pdf_file) {
-            // Hapus URL dari path jika ada
-            $oldPath = str_replace(url('/storage/'), '', $publication->pdf_file);
-            $oldPath = str_replace('storage/', '', $oldPath);
-            Storage::disk('public')->delete($oldPath);
-        }
-    } else {
-        // Jika tidak external, pastikan external_url null
-        $data['external_url'] = null;
-    }
-
-    // Update database
-    $publication->update($data);
-
-    return redirect()->route('admin.publications.index')
-        ->with('success', 'Publication updated successfully.');
-}
 
     /**
      * Remove the specified resource from storage.
      */
-public function destroy(Publication $publication)
-{
-    // Delete image if exists - HAPUS URL DARI PATH
-    if ($publication->image_url) {
-        $imagePath = str_replace(url('/storage/'), '', $publication->image_url);
-        $imagePath = str_replace('storage/', '', $imagePath);
-        Storage::disk('public')->delete($imagePath);
+    public function destroy(Publication $publication)
+    {
+        // Delete image if exists
+        if ($publication->image_url) {
+            Storage::disk('public')->delete($publication->image_url);
+        }
+
+        // Delete PDF if exists and not external
+        if (!$publication->is_external && $publication->pdf_file) {
+            Storage::disk('public')->delete($publication->pdf_file);
+        }
+
+        $publication->delete();
+
+        return redirect()->route('admin.publications.index')
+            ->with('success', 'Publication deleted successfully.');
     }
-
-    // Delete PDF if exists and not external - HAPUS URL DARI PATH
-    if (!$publication->is_external && $publication->pdf_file) {
-        $pdfPath = str_replace(url('/storage/'), '', $publication->pdf_file);
-        $pdfPath = str_replace('storage/', '', $pdfPath);
-        Storage::disk('public')->delete($pdfPath);
-    }
-
-    $publication->delete();
-
-    return redirect()->route('admin.publications.index')
-        ->with('success', 'Publication deleted successfully.');
-}
 
     /**
-     * Display a listing of the resource for frontend.
+     * Display publications for frontend.
      */
-    public function index()
+    public function indexPublic()
     {
         $publicationsHero = Hero::where('page', 'publications')->first();
 
-        $publications = Publication::where('is_published', true)
-            ->orderBy('created_at', 'desc')
-            ->get();
+        $publications = Publication::published()
+            ->latest('publication_date')
+            ->paginate(12);
 
         return view('publications.index', compact('publicationsHero', 'publications'));
     }
 
-    public function show($id, $slug = null)
+    /**
+     * Show single publication for frontend.
+     */
+    public function showPublic($slug)
+    {
+        $publication = Publication::published()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return view('publications.show', compact('publication'));
+    }
+
+    /**
+     * Preview PDF for frontend.
+     */
+    public function preview($id)
     {
         $publication = Publication::findOrFail($id);
-        
-        // Optional: Validate slug for SEO
-        if ($slug && $publication->slug !== $slug) {
-            return redirect()->route('publications.show', [
-                'id' => $publication->id,
-                'slug' => $publication->slug
-            ]);
+
+        if (!$publication->pdf_file || $publication->is_external) {
+            abort(404);
         }
-        
-        return view('publications.show', compact('publication'));
+
+        $path = storage_path('app/public/' . $publication->pdf_file);
+
+        if (!file_exists($path)) {
+            abort(404);
+        }
+
+        return response()->file($path, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . basename($path) . '"'
+        ]);
+    }
+
+    /**
+     * Download PDF.
+     */
+    public function download($id)
+    {
+        $publication = Publication::findOrFail($id);
+
+        if (!$publication->pdf_file || $publication->is_external) {
+            abort(404);
+        }
+
+        $path = storage_path('app/public/' . $publication->pdf_file);
+
+        if (!file_exists($path)) {
+            abort(404);
+        }
+
+        // Increment download count
+        $publication->increment('download_count');
+
+        return response()->download($path, $publication->pdf_name ?? basename($path));
+    }
+
+    /**
+     * Generate keywords from title
+     */
+    private function generateKeywords($title, $content = null)
+    {
+        $keywords = [];
+
+        // Tambahkan kata dari judul
+        $titleWords = preg_split('/\s+/', strtolower($title));
+        $keywords = array_merge($keywords, array_slice($titleWords, 0, 5));
+
+        // Tambahkan kata umum untuk publications
+        $commonKeywords = ['publication', 'research', 'paper', 'report', 'article', 'study'];
+        $keywords = array_merge($keywords, $commonKeywords);
+
+        // Hapus duplikat dan join dengan koma
+        $keywords = array_unique($keywords);
+        return implode(',', array_slice($keywords, 0, 10));
+    }
+
+    public function publish(Publication $publication)
+    {
+        $publication->update(['status' => 'published']);
+        return redirect()->back()->with('success', 'Publication published successfully.');
+    }
+
+    public function unpublish(Publication $publication)
+    {
+        $publication->update(['status' => 'draft']);
+        return redirect()->back()->with('success', 'Publication unpublished successfully.');
+    }
+
+    public function __construct()
+    {
+        $this->middleware('permission:publications.view')->only(['index', 'show']);
+        $this->middleware('permission:publications.create')->only(['create', 'store']);
+        $this->middleware('permission:publications.edit')->only(['edit', 'update']);
+        $this->middleware('permission:publications.delete')->only(['destroy']);
+        $this->middleware('permission:publications.publish')->only(['publish', 'unpublish']);
     }
 }

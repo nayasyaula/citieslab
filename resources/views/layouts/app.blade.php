@@ -4,8 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="{{ asset('images/fav.png') }}">
     <title>@yield('title', 'CITIESLAB - CRITICAL THINKING FOR URBAN ISSUES')</title>
+    <!-- Favicon dari database -->
+    @if ($favicon = \App\Models\SiteSetting::getValue('setting/favicon'))
+        <link rel="icon" type="image/x-icon" href="{{ asset($favicon) }}">
+    @else
+        <!-- Fallback ke default -->
+        <link rel="icon" type="image/x-icon" href="{{ asset('images/fav.png') }}">
+    @endif
+
+    <!-- Apple Touch Icon -->
+    @if ($appleIcon = \App\Models\SiteSetting::getValue('setting/apple_touch_icon'))
+        <link rel="apple-touch-icon" href="{{ asset($appleIcon) }}">
+    @else
+        <!-- Fallback ke default -->
+        <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    @endif
+
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -304,7 +319,7 @@
             }
         }
 
-                .hero-title {
+        .hero-title {
             font-size: 4.5rem;
             font-weight: 800;
             margin-bottom: 2rem;
@@ -312,11 +327,10 @@
             letter-spacing: -0.5px;
             background: linear-gradient(135deg,
                     #ADD8E6 0%,
-                        #6BB8D8 25%,
-                        #4094B9 50%,
-                        #1A3D64 75%,
-                        #0C2B4E 100%
-                );
+                    #6BB8D8 25%,
+                    #4094B9 50%,
+                    #1A3D64 75%,
+                    #0C2B4E 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;

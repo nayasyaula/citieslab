@@ -5,22 +5,25 @@
 @section('content')
     <style>
         :root {
-            --primary-color: #1D546C;
-            --secondary-color: #1A3D64;
-            --success-color: #22543D;
-            --success-bg: #C6F6D5;
-            --danger-color: #742A2A;
-            --danger-bg: #FED7D7;
-            --info-color: #2A4365;
-            --info-bg: #BEE3F8;
-            --edit-color: #3182CE;
-            --edit-hover: #2C6CB0;
-            --delete-color: #F56565;
-            --delete-hover: #E53E3E;
-            --text-dark: #2D3748;
-            --text-muted: #718096;
-            --border-color: #E2E8F0;
-            --hover-bg: #F7FAFC;
+            --color-primary: #1D546C;
+            --color-secondary: #1A3D64;
+            --color-accent: #2A9D8F;
+            --color-success: #38a169;
+            --color-success-bg: #C6F6D5;
+            --color-danger: #e53e3e;
+            --color-danger-bg: #FED7D7;
+            --color-info: #2A4365;
+            --color-info-bg: #BEE3F8;
+            --color-edit: #3182CE;
+            --color-edit-hover: #2C6CB0;
+            --color-delete: #F56565;
+            --color-delete-hover: #E53E3E;
+            --color-dark: #2D3748;
+            --color-medium: #4A5568;
+            --color-light: #F7FAFC;
+            --color-border: #E2E8F0;
+            --color-hover-bg: #F7FAFC;
+            --color-card-shadow: rgba(0, 0, 0, 0.08);
         }
 
         .container {
@@ -36,13 +39,13 @@
             align-items: center;
             margin-bottom: 2rem;
             padding-bottom: 1rem;
-            border-bottom: 2px solid var(--primary-color);
+            border-bottom: 2px solid var(--color-primary);
         }
 
         .page-title {
             font-size: 2rem;
             font-weight: 700;
-            color: var(--primary-color);
+            color: var(--color-primary);
         }
 
         /* ===== CARD STYLES ===== */
@@ -51,7 +54,7 @@
             border-radius: 16px;
             padding: 2.5rem;
             margin-bottom: 2.5rem;
-            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 6px 25px var(--color-card-shadow);
             border: 1px solid rgba(226, 232, 240, 0.8);
             position: relative;
             overflow: hidden;
@@ -111,7 +114,6 @@
                 opacity: 0;
                 transform: translateY(-10px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -122,7 +124,7 @@
             background: white;
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 6px 25px var(--color-card-shadow);
         }
 
         .gallery-table {
@@ -145,17 +147,17 @@
         }
 
         .gallery-table tbody tr {
-            border-bottom: 1px solid var(--color-light);
+            border-bottom: 1px solid var(--color-border);
             transition: background-color 0.2s ease;
         }
 
         .gallery-table tbody tr:hover {
-            background-color: #f8fafc;
+            background-color: var(--color-hover-bg);
         }
 
         .gallery-table td {
             padding: 1.25rem 1.5rem;
-            color: #475569;
+            color: var(--color-medium);
             vertical-align: middle;
         }
 
@@ -176,6 +178,49 @@
             border-radius: 8px;
             border: 2px solid var(--color-border);
             background: var(--color-light);
+        }
+
+        .category-cell {
+            width: 150px;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            gap: 0.375rem;
+            background: rgba(66, 153, 225, 0.15);
+            color: var(--color-info);
+            border: 1px solid rgba(66, 153, 225, 0.3);
+        }
+
+        .no-category {
+            color: var(--color-medium);
+            font-size: 0.875rem;
+            font-style: italic;
+        }
+
+        .keywords-cell {
+            max-width: 200px;
+        }
+
+        .keywords-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+
+        .keyword-badge {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            background: var(--color-light);
+            color: var(--color-medium);
+            border: 1px solid var(--color-border);
         }
 
         .status-cell {
@@ -227,11 +272,15 @@
             align-items: center;
             gap: 0.5rem;
             transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
         }
 
         .add-new-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 25px rgba(29, 84, 108, 0.3);
+            color: white;
+            text-decoration: none;
         }
 
         .action-buttons {
@@ -262,6 +311,7 @@
         .edit-btn:hover {
             background: #3b82f6;
             color: white;
+            text-decoration: none;
         }
 
         .delete-btn {
@@ -273,6 +323,7 @@
         .delete-btn:hover {
             background: #ef4444;
             color: white;
+            text-decoration: none;
         }
 
         /* ===== EMPTY STATE ===== */
@@ -298,269 +349,46 @@
         .empty-text {
             font-size: 0.95rem;
             margin-bottom: 1.5rem;
-        }
-
-        .modal-container {
-            background: white;
-            border-radius: 16px;
-            padding: 2rem;
-            max-width: 600px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            animation: modalSlideIn 0.3s ease;
-        }
-
-        @keyframes modalSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px) scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--color-light);
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--color-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            color: var(--color-medium);
-            cursor: pointer;
-            padding: 0.5rem;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .close-btn:hover {
-            background: var(--color-light);
-            color: var(--color-dark);
-        }
-
-        /* ===== FORM ELEMENTS IN MODAL ===== */
-        .form-group {
-            margin-bottom: 1.75rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.75rem;
-            font-weight: 600;
-            color: var(--color-dark);
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .form-label svg {
-            width: 18px;
-            height: 18px;
-            color: var(--color-primary);
-        }
-
-        .required::after {
-            content: '*';
-            color: var(--color-danger);
-            margin-left: 0.25rem;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 1rem 1.25rem;
-            border: 2px solid var(--color-border);
-            border-radius: 12px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: white;
-            font-family: inherit;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.1);
-            background: white;
-        }
-
-        .form-text {
-            font-size: 0.875rem;
-            color: #718096;
-            margin-top: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .form-text svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-        }
-
-        .textarea {
-            min-height: 120px;
-            resize: vertical;
-            line-height: 1.6;
-        }
-
-        /* ===== FILE UPLOAD ===== */
-        .file-input-container {
-            position: relative;
-        }
-
-        .file-input {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            cursor: pointer;
-            z-index: 10;
-        }
-
-        .file-label {
-            display: block;
-            padding: 2rem;
-            border: 2px dashed #CBD5E0;
-            border-radius: 12px;
-            text-align: center;
-            background: var(--color-light);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .file-label:hover {
-            border-color: var(--color-primary);
-            background: rgba(29, 84, 108, 0.05);
-        }
-
-        .file-label.dragover {
-            border-color: var(--color-accent);
-            background: rgba(42, 157, 143, 0.1);
-        }
-
-        .file-icon {
-            width: 56px;
-            height: 56px;
-            margin: 0 auto 1.25rem;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .file-icon svg {
-            width: 28px;
-            height: 28px;
-            color: white;
-        }
-
-        .file-text {
-            font-weight: 600;
-            color: var(--color-dark);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .file-subtext {
-            font-size: 0.875rem;
-            color: #718096;
             line-height: 1.5;
         }
 
-        /* ===== IMAGE PREVIEW ===== */
-        .current-image-section {
-            margin-bottom: 1.5rem;
-        }
-
-        .current-image-label {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--color-medium);
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .current-image-preview {
-            width: 100%;
-            max-height: 200px;
-            object-fit: contain;
-            border-radius: 12px;
-            border: 2px solid var(--color-border);
-            background: var(--color-light);
-            padding: 0.5rem;
-        }
-
-        /* ===== BUTTONS ===== */
-        .btn-group {
+        /* ===== FILTER SECTION ===== */
+        .filter-section {
             display: flex;
             gap: 1rem;
-            justify-content: flex-end;
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 2px solid var(--color-light);
-        }
-
-        .btn {
-            padding: 0.875rem 2rem;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            min-width: 140px;
-        }
-
-        .btn-cancel {
-            background: white;
-            color: var(--color-dark);
-            border: 2px solid var(--color-border);
-        }
-
-        .btn-cancel:hover {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
             background: var(--color-light);
-            border-color: var(--color-dark);
-            transform: translateY(-2px);
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
         }
 
-        .btn-submit {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-            color: white;
-            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
+        .filter-group {
+            flex: 1;
         }
 
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(29, 84, 108, 0.4);
+        .filter-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            background: white;
+        }
+
+        /* ===== FILE INFO ===== */
+        .file-info {
+            font-size: 0.75rem;
+            color: var(--color-medium);
+            margin-top: 0.25rem;
         }
 
         /* ===== RESPONSIVE ===== */
@@ -588,6 +416,10 @@
                 gap: 1rem;
             }
 
+            .filter-section {
+                flex-direction: column;
+            }
+
             .gallery-table {
                 display: block;
                 overflow-x: auto;
@@ -596,19 +428,16 @@
             .gallery-table th,
             .gallery-table td {
                 white-space: nowrap;
+                padding: 0.75rem 1rem;
             }
 
-            .modal-container {
-                padding: 1.5rem;
-                margin: 1rem;
-            }
-
-            .btn-group {
+            .action-buttons {
                 flex-direction: column;
             }
 
-            .btn {
+            .action-btn {
                 width: 100%;
+                justify-content: center;
             }
         }
 
@@ -624,27 +453,34 @@
             .section-title {
                 font-size: 1.25rem;
             }
+        }
 
-            .action-buttons {
-                flex-direction: column;
+        /* ===== ANIMATIONS ===== */
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
             }
-
-            .action-btn {
-                width: 100%;
-                justify-content: center;
+            to {
+                transform: rotate(360deg);
             }
+        }
 
-            .form-control {
-                padding: 0.875rem 1rem;
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
             }
-
-            .file-label {
-                padding: 1.5rem;
-            }
-
-            .file-icon {
-                width: 48px;
-                height: 48px;
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
     </style>
@@ -657,7 +493,7 @@
 
         <!-- Success Alert -->
         @if (session('success'))
-            <div class="alert alert-success">
+            <div class="alert alert-success fade-in">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
@@ -666,7 +502,7 @@
         @endif
 
         <!-- Gallery Items Section -->
-        <div class="section-card">
+        <div class="section-card fade-in">
             <div class="section-header">
                 <h2 class="section-title">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -677,10 +513,37 @@
                 </h2>
             </div>
 
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label class="filter-label">Filter by Category</label>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="">All Categories</option>
+                        @foreach($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Filter by Status</label>
+                    <select class="filter-select" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="header-actions">
                 <div>
-                    <h3 class="text-lg font-semibold text-gray-800">All Items</h3>
-                    <p class="text-gray-600">{{ count($galleryItems) }} items total</p>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--color-dark); margin-bottom: 0.5rem;">
+                        Gallery Items
+                    </h3>
+                    <p style="color: var(--color-medium); margin: 0;">
+                        {{ count($galleryItems) }} items total
+                        • {{ $galleryItems->where('is_active', true)->count() }} active
+                        • {{ $galleryItems->where('is_active', false)->count() }} inactive
+                    </p>
                 </div>
                 <a href="{{ route('admin.gallery.create') }}" class="add-new-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
@@ -699,20 +562,25 @@
                             <tr>
                                 <th>#</th>
                                 <th>Image</th>
-                                <th>Title</th>
-                                <th>Subtitle</th>
+                                <th>Title & Subtitle</th>
+                                <th>Category</th>
+                                <th>Keywords</th>
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($galleryItems as $item)
-                                <tr>
+                                <tr class="gallery-item fade-in" 
+                                    data-category="{{ $item->category_id }}" 
+                                    data-status="{{ $item->is_active ? 'active' : 'inactive' }}">
                                     <td>{{ $loop->iteration }}</td>
                                     <td class="image-cell">
                                         @if ($item->image_url)
-                                            <img src="{{ asset('storage/' . $item->image_url) }}" alt="{{ $item->title }}"
-                                                class="thumbnail">
+                                            <img src="{{ asset('storage/' . $item->image_url) }}" 
+                                                 alt="{{ $item->alt_text ?? $item->title }}"
+                                                 class="thumbnail"
+                                                 title="{{ $item->description ?? $item->title }}">
                                         @else
                                             <div class="thumbnail flex items-center justify-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400"
@@ -723,11 +591,45 @@
                                             </div>
                                         @endif
                                     </td>
-                                    <td>{{ $item->title }}</td>
-                                    <td>{{ Str::limit($item->subtitle, 50) }}</td>
+                                    <td>
+                                        <div style="font-weight: 600; color: var(--color-dark); margin-bottom: 0.25rem;">
+                                            {{ $item->title }}
+                                        </div>
+                                        @if($item->subtitle)
+                                            <div style="font-size: 0.875rem; color: var(--color-medium);">
+                                                {{ Str::limit($item->subtitle, 50) }}
+                                            </div>
+                                        @endif
+                                        @if($item->image_name)
+                                            <div class="file-info">
+                                                File: {{ $item->image_name }}
+                                            </div>
+                                        @endif
+                                    </td>
+                                    <td class="category-cell">
+                                        @if ($item->category)
+                                            <span class="category-badge">
+                                                {{ $item->category->name }}
+                                            </span>
+                                        @else
+                                            <span class="no-category">No category</span>
+                                        @endif
+                                    </td>
+                                    <td class="keywords-cell">
+                                        @if($item->image_keywords)
+                                            <div class="keywords-container">
+                                                @foreach(explode(',', $item->image_keywords) as $keyword)
+                                                    @if(trim($keyword))
+                                                        <span class="keyword-badge">{{ trim($keyword) }}</span>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            <span class="no-category">No keywords</span>
+                                        @endif
+                                    </td>
                                     <td class="status-cell">
-                                        <span
-                                            class="status-badge {{ $item->is_active ? 'status-active' : 'status-inactive' }}">
+                                        <span class="status-badge {{ $item->is_active ? 'status-active' : 'status-inactive' }}">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
                                                 viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -748,11 +650,12 @@
                                                 Edit
                                             </a>
                                             <form action="{{ route('admin.gallery.destroy', $item->id) }}" method="POST"
-                                                class="inline"
-                                                onsubmit="return confirmDelete(event, '{{ $item->title }}')">
+                                                class="inline">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="action-btn delete-btn">
+                                                <button type="submit" 
+                                                        class="action-btn delete-btn"
+                                                        onclick="return confirm('Are you sure you want to delete {{ $item->title }}?')">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
                                                         viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -788,29 +691,60 @@
     </div>
 
     <script>
-        // Delete confirmation
-        function confirmDelete(event, title) {
-            event.preventDefault();
-            if (confirm(`Are you sure you want to delete "${title}"?\nThis action cannot be undone.`)) {
-                event.target.closest('form').submit();
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const categoryFilter = document.getElementById('categoryFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            function applyFilters() {
+                const selectedCategory = categoryFilter.value;
+                const selectedStatus = statusFilter.value;
+                
+                galleryItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    const itemStatus = item.getAttribute('data-status');
+                    
+                    let showItem = true;
+                    
+                    // Apply category filter
+                    if (selectedCategory && itemCategory !== selectedCategory) {
+                        showItem = false;
+                    }
+                    
+                    // Apply status filter
+                    if (selectedStatus && itemStatus !== selectedStatus) {
+                        showItem = false;
+                    }
+                    
+                    // Show/hide item
+                    if (showItem) {
+                        item.style.display = '';
+                        item.classList.add('fade-in');
+                    } else {
+                        item.style.display = 'none';
+                        item.classList.remove('fade-in');
+                    }
+                });
             }
-            return false;
-        }
+            
+            // Add event listeners to filters
+            categoryFilter.addEventListener('change', applyFilters);
+            statusFilter.addEventListener('change', applyFilters);
+            
+            // Delete confirmation
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!confirm('Are you sure you want to delete this item?')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+            
+            // Animate rows on load
+            galleryItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.05}s`;
+            });
+        });
     </script>
-
-    <style>
-        .animate-spin {
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-    </style>
 @endsection

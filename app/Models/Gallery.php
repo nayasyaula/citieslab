@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 class Gallery extends Model
 {
@@ -11,40 +11,86 @@ class Gallery extends Model
         'title',
         'subtitle',
         'image_url',
-        'type',
+        'image_name',
+        'image_keywords',
+        'description',
+        'alt_text',
+        'slug',
+        'category_id',
         'order',
-        'is_active'
+        'is_active',
+        'type'
     ];
 
-    /**
-     * Scope untuk hero section
-     */
-    public function scopeHero(Builder $query): Builder
+    protected $casts = [
+        'is_active' => 'boolean',
+        'order' => 'integer'
+    ];
+
+    // Relasi ke kategori
+    public function category()
     {
-        return $query->where('type', 'hero');
+        return $this->belongsTo(Category::class);
     }
 
-    /**
-     * Scope untuk gallery items
-     */
-    public function scopeItems(Builder $query): Builder
+    // Scope untuk items (bukan hero)
+    public function scopeItems($query)
     {
         return $query->where('type', 'item');
     }
 
-    /**
-     * Scope untuk item aktif saja
-     */
-    public function scopeActive(Builder $query): Builder
+    // Scope untuk active items
+    public function scopeActive($query)
     {
         return $query->where('is_active', true);
     }
 
-    /**
-     * Scope untuk urutan
-     */
-    public function scopeOrdered(Builder $query): Builder
+    // Accessor untuk keywords array
+    public function getKeywordsArrayAttribute()
     {
-        return $query->orderBy('order', 'asc');
+        return $this->image_keywords ? explode(',', $this->image_keywords) : [];
+    }
+
+    // Accessor untuk alt text otomatis
+    public function getAutoAltTextAttribute()
+    {
+        if ($this->alt_text) {
+            return $this->alt_text;
+        }
+        
+        return $this->title . ($this->subtitle ? ' - ' . $this->subtitle : '');
+    }
+
+    // Accessor untuk nama file yang aman
+    public function getSafeImageNameAttribute()
+    {
+        if ($this->image_name) {
+            return Str::slug($this->image_name);
+        }
+        
+        return Str::slug($this->title) . '-' . time();
+    }
+
+    // Mutator untuk slug otomatis
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($gallery) {
+            if (empty($gallery->slug)) {
+                $gallery->slug = Str::slug($gallery->title);
+            }
+            
+            // Generate nama file otomatis jika tidak ada
+            if (empty($gallery->image_name)) {
+                $gallery->image_name = $gallery->title;
+            }
+        });
+
+        static::updating(function ($gallery) {
+            if ($gallery->isDirty('title') && empty($gallery->slug)) {
+                $gallery->slug = Str::slug($gallery->title);
+            }
+        });
     }
 }

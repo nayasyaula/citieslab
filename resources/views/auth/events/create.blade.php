@@ -411,7 +411,7 @@
                 <p class="section-subtitle">Fill in the details below to create a new event</p>
             </div>
 
-            <form action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data" id="eventForm">
+            <form action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data" id="eventForm">
                 @csrf
 
                 <!-- Title -->
@@ -463,6 +463,30 @@
                     @enderror
                 </div>
 
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category_id" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                        Category
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="category_id" name="category_id" class="form-control @error('category_id') error @enderror">
+                            <option value="">Select Category (Optional)</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @error('category_id')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                </div>
+
                 <!-- Publish Date -->
                 <div class="form-group">
                     <label for="publish_date" class="form-label required">
@@ -470,7 +494,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        Event Date
+                        Publish Date
                     </label>
                     <input type="date" id="publish_date" name="publish_date"
                         class="form-control @error('publish_date') error @enderror"
@@ -480,19 +504,53 @@
                     @enderror
                 </div>
 
+                <!-- Start Date -->
+                <div class="form-group">
+                    <label for="start_date" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Start Date (Optional)
+                    </label>
+                    <input type="datetime-local" id="start_date" name="start_date"
+                        class="form-control @error('start_date') error @enderror"
+                        value="{{ old('start_date') }}">
+                    @error('start_date')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <!-- End Date -->
+                <div class="form-group">
+                    <label for="end_date" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        End Date (Optional)
+                    </label>
+                    <input type="datetime-local" id="end_date" name="end_date"
+                        class="form-control @error('end_date') error @enderror"
+                        value="{{ old('end_date') }}">
+                    @error('end_date')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                </div>
+
                 <!-- Registration Link -->
                 <div class="form-group">
-                    <label for="registration_link" class="form-label">
+                    <label for="register_url" class="form-label">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                         </svg>
                         Registration Link
                     </label>
-                    <input type="url" id="registration_link" name="registration_link"
-                        class="form-control @error('registration_link') error @enderror"
-                        value="{{ old('registration_link') }}" placeholder="https://example.com/register">
-                    @error('registration_link')
+                    <input type="url" id="register_url" name="register_url"
+                        class="form-control @error('register_url') error @enderror"
+                        value="{{ old('register_url') }}" placeholder="https://example.com/register">
+                    @error('register_url')
                         <div class="error-message">{{ $message }}</div>
                     @enderror
                 </div>
@@ -520,15 +578,91 @@
                             </div>
                             <div class="file-text">Upload Event Image</div>
                             <div class="file-subtext">Click to browse or drag & drop<br>Recommended: 1200×630px,
-                                JPG/PNG/WebP</div>
+                                JPG/PNG/WebP, Max 5MB</div>
                         </label>
                     </div>
                     @error('image')
                         <div class="error-message">{{ $message }}</div>
                     @enderror
+                    
+                    <!-- Image Name -->
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label for="image_name" class="form-label">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            Image Name (Optional)
+                        </label>
+                        <input type="text" id="image_name" name="image_name"
+                            class="form-control @error('image_name') error @enderror"
+                            value="{{ old('image_name') }}"
+                            placeholder="Enter custom name for the image...">
+                        @error('image_name')
+                            <div class="error-message">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    
                     <div id="imagePreview" style="display: none;">
                         <img id="previewImage" class="image-preview" alt="Image preview">
                     </div>
+                </div>
+
+                <!-- Image Keywords -->
+                <div class="form-group">
+                    <label for="image_keywords" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                        </svg>
+                        Image Keywords (Optional)
+                    </label>
+                    <input type="text" id="image_keywords" name="image_keywords"
+                        class="form-control @error('image_keywords') error @enderror"
+                        value="{{ old('image_keywords') }}"
+                        placeholder="Comma-separated keywords for the image...">
+                    <small class="text-muted">Leave blank to auto-generate from title</small>
+                    @error('image_keywords')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <!-- Event Keywords -->
+                <div class="form-group">
+                    <label for="event_keywords" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                        </svg>
+                        Event Keywords (Optional)
+                    </label>
+                    <input type="text" id="event_keywords" name="event_keywords"
+                        class="form-control @error('event_keywords') error @enderror"
+                        value="{{ old('event_keywords') }}"
+                        placeholder="Comma-separated keywords for SEO...">
+                    <small class="text-muted">Leave blank to auto-generate from title</small>
+                    @error('event_keywords')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <!-- Meta Description -->
+                <div class="form-group">
+                    <label for="meta_description" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Meta Description (Optional)
+                    </label>
+                    <textarea id="meta_description" name="meta_description" 
+                        class="form-control textarea @error('meta_description') error @enderror"
+                        placeholder="Brief description for search engines (max 160 characters)..."
+                        rows="3" maxlength="160">{{ old('meta_description') }}</textarea>
+                    <small class="text-muted">Leave blank to auto-generate from description</small>
+                    @error('meta_description')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <!-- Status -->
@@ -546,7 +680,6 @@
                             <label class="radio-item {{ old('status', 'draft') == $value ? 'selected' : '' }}">
                                 <input type="radio" name="status" value="{{ $value }}" class="radio-toggle"
                                     {{ old('status', 'draft') == $value ? 'checked' : '' }}>
-                                <div class="radio-input"></div>
                                 <span class="radio-label">{{ $label }}</span>
                             </label>
                         @endforeach
@@ -559,7 +692,7 @@
                 <!-- Buttons -->
                 <div class="btn-group">
                     <button type="button" class="btn btn-cancel"
-                        onclick="window.location.href='{{ route('events.index') }}'">
+                        onclick="window.location.href='{{ route('admin.events.index') }}'">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -615,11 +748,34 @@
                 } else {
                     submitBtn.disabled = true;
                     submitBtn.innerHTML = 'Creating...';
+                    submitBtn.classList.add('loading');
                 }
             });
 
             // Set min date to today for publish_date
-            document.getElementById('publish_date').min = new Date().toISOString().split('T')[0];
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('publish_date').min = today;
+            
+            // Set min datetime to now for start_date and end_date
+            const now = new Date();
+            const localDateTime = now.toISOString().slice(0, 16);
+            document.getElementById('start_date').min = localDateTime;
+            document.getElementById('end_date').min = localDateTime;
+            
+            // Validate end date is after start date
+            const startDateInput = document.getElementById('start_date');
+            const endDateInput = document.getElementById('end_date');
+            
+            startDateInput.addEventListener('change', function() {
+                endDateInput.min = this.value;
+            });
+            
+            endDateInput.addEventListener('change', function() {
+                if (startDateInput.value && this.value < startDateInput.value) {
+                    alert('End date must be after start date');
+                    this.value = '';
+                }
+            });
         });
 
         // Image preview function
@@ -629,6 +785,23 @@
             const fileLabel = document.getElementById('fileLabel');
 
             if (input.files && input.files[0]) {
+                const file = input.files[0];
+                
+                // Check file size (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB');
+                    input.value = '';
+                    return;
+                }
+                
+                // Check file type
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                if (!validTypes.includes(file.type)) {
+                    alert('Please upload a valid image file (JPG, PNG, GIF, WebP)');
+                    input.value = '';
+                    return;
+                }
+
                 const reader = new FileReader();
 
                 reader.onload = function(e) {
@@ -637,10 +810,18 @@
 
                     // Update file label
                     fileLabel.querySelector('.file-text').textContent = 'Change Image';
-                    fileLabel.querySelector('.file-subtext').textContent = input.files[0].name;
+                    fileLabel.querySelector('.file-subtext').innerHTML = 
+                        `${file.name}<br>${(file.size / 1024 / 1024).toFixed(2)} MB`;
+                        
+                    // Auto-fill image name if empty
+                    const imageNameInput = document.getElementById('image_name');
+                    if (!imageNameInput.value.trim()) {
+                        const fileName = file.name.replace(/\.[^/.]+$/, ""); // Remove extension
+                        imageNameInput.value = fileName;
+                    }
                 }
 
-                reader.readAsDataURL(input.files[0]);
+                reader.readAsDataURL(file);
             }
         }
     </script>

@@ -21,7 +21,8 @@ class DashboardController extends Controller
         $stats = [
             'publicationsCount' => Publication::count(),
             'newsCount' => News::count(),
-            'eventsCount' => Event::where('publish_date', '>=', $today)->count(),
+            'eventsCount' => Event::count(), // Ubah ini, count semua event
+            'upcomingEventsCount' => Event::where('publish_date', '>=', $today)->count(), // Event yang akan datang
             'videosCount' => Video::count(),
             'galleryCount' => Gallery::count(),
         ];
@@ -40,40 +41,48 @@ class DashboardController extends Controller
             $stats['videosCount']
         ];
         
-        // Chart data - PERBAIKAN DI SINI
+        // Chart data - DIPERBAIKI
         $stats['weeklyData'] = $this->getWeeklyChartData();
         $stats['monthlyData'] = $this->getMonthlyChartData();
         $stats['quarterlyData'] = $this->getQuarterlyChartData();
         $stats['yearlyData'] = $this->getYearlyChartData();
         
-        // Debug data untuk chart
+        // Debug data untuk chart - DIPERBAIKI
         $stats['chartData'] = [
             'week' => [
                 'labels' => $stats['weeklyData']['labels'],
                 'publications' => $stats['weeklyData']['publications'],
-                'news' => $stats['weeklyData']['news']
+                'news' => $stats['weeklyData']['news'],
+                'events' => $stats['weeklyData']['events'],
+                'videos' => $stats['weeklyData']['videos']
             ],
             'month' => [
                 'labels' => $stats['monthlyData']['labels'],
                 'publications' => $stats['monthlyData']['publications'],
-                'news' => $stats['monthlyData']['news']
+                'news' => $stats['monthlyData']['news'],
+                'events' => $stats['monthlyData']['events'],
+                'videos' => $stats['monthlyData']['videos']
             ],
             'quarter' => [
                 'labels' => $stats['quarterlyData']['labels'],
                 'publications' => $stats['quarterlyData']['publications'],
-                'news' => $stats['quarterlyData']['news']
+                'news' => $stats['quarterlyData']['news'],
+                'events' => $stats['quarterlyData']['events'],
+                'videos' => $stats['quarterlyData']['videos']
             ],
             'year' => [
                 'labels' => $stats['yearlyData']['labels'],
                 'publications' => $stats['yearlyData']['publications'],
-                'news' => $stats['yearlyData']['news']
+                'news' => $stats['yearlyData']['news'],
+                'events' => $stats['yearlyData']['events'],
+                'videos' => $stats['yearlyData']['videos']
             ]
         ];
         
         // Recent publications
         $recentPublications = Publication::latest()->take(5)->get();
         
-        // Activity log
+        // Activity log - DIPERBAIKI
         $activityLog = $this->getActivityLog();
         
         return view('auth.dashboard', compact('stats', 'recentPublications', 'activityLog'));
@@ -123,116 +132,122 @@ class DashboardController extends Controller
     private function getWeeklyChartData()
     {
         $startOfWeek = now()->startOfWeek();
-        $days = [];
+        $labels = [];
+        $publications = [];
+        $news = [];
+        $events = [];
+        $videos = [];
         
         for ($i = 0; $i < 7; $i++) {
             $day = $startOfWeek->copy()->addDays($i);
-            $days[$day->format('D')] = [
-                'publications' => Publication::whereDate('created_at', $day)->count(),
-                'news' => News::whereDate('created_at', $day)->count(),
-                'events' => Event::whereDate('created_at', $day)->count(),
-                'videos' => Video::whereDate('created_at', $day)->count(),
-            ];
+            $labels[] = $day->format('D');
+            $publications[] = Publication::whereDate('created_at', $day)->count();
+            $news[] = News::whereDate('created_at', $day)->count();
+            $events[] = Event::whereDate('created_at', $day)->count();
+            $videos[] = Video::whereDate('created_at', $day)->count();
         }
         
         return [
-            'labels' => array_keys($days),
-            'publications' => array_values(array_column($days, 'publications')), // PERUBAHAN: array_values()
-            'news' => array_values(array_column($days, 'news')),
-            'events' => array_values(array_column($days, 'events')),
-            'videos' => array_values(array_column($days, 'videos')),
+            'labels' => $labels,
+            'publications' => $publications,
+            'news' => $news,
+            'events' => $events,
+            'videos' => $videos,
         ];
     }
 
     private function getMonthlyChartData()
     {
         $startOfMonth = now()->startOfMonth();
-        $weeks = [];
+        $labels = [];
+        $publications = [];
+        $news = [];
+        $events = [];
+        $videos = [];
         
         for ($i = 0; $i < 4; $i++) {
             $weekStart = $startOfMonth->copy()->addWeeks($i);
             $weekEnd = $weekStart->copy()->addDays(6);
             
-            $weeks["Week " . ($i + 1)] = [
-                'publications' => Publication::whereBetween('created_at', [$weekStart, $weekEnd])->count(),
-                'news' => News::whereBetween('created_at', [$weekStart, $weekEnd])->count(),
-                'events' => Event::whereBetween('created_at', [$weekStart, $weekEnd])->count(),
-                'videos' => Video::whereBetween('created_at', [$weekStart, $weekEnd])->count(),
-            ];
+            $labels[] = 'Week ' . ($i + 1);
+            $publications[] = Publication::whereBetween('created_at', [$weekStart, $weekEnd])->count();
+            $news[] = News::whereBetween('created_at', [$weekStart, $weekEnd])->count();
+            $events[] = Event::whereBetween('created_at', [$weekStart, $weekEnd])->count();
+            $videos[] = Video::whereBetween('created_at', [$weekStart, $weekEnd])->count();
         }
         
         return [
-            'labels' => array_keys($weeks),
-            'publications' => array_values(array_column($weeks, 'publications')), // PERUBAHAN: array_values()
-            'news' => array_values(array_column($weeks, 'news')),
-            'events' => array_values(array_column($weeks, 'events')),
-            'videos' => array_values(array_column($weeks, 'videos')),
+            'labels' => $labels,
+            'publications' => $publications,
+            'news' => $news,
+            'events' => $events,
+            'videos' => $videos,
         ];
     }
+
     private function getQuarterlyChartData()
     {
         $quarters = [
-            'Jan-Mar' => [
-                'start' => now()->startOfYear(),
-                'end' => now()->startOfYear()->addMonths(2)->endOfMonth(),
-            ],
-            'Apr-Jun' => [
-                'start' => now()->startOfYear()->addMonths(3),
-                'end' => now()->startOfYear()->addMonths(5)->endOfMonth(),
-            ],
-            'Jul-Sep' => [
-                'start' => now()->startOfYear()->addMonths(6),
-                'end' => now()->startOfYear()->addMonths(8)->endOfMonth(),
-            ],
-            'Oct-Dec' => [
-                'start' => now()->startOfYear()->addMonths(9),
-                'end' => now()->startOfYear()->addMonths(11)->endOfMonth(),
-            ],
+            ['label' => 'Jan-Mar', 'start' => 1, 'end' => 3],
+            ['label' => 'Apr-Jun', 'start' => 4, 'end' => 6],
+            ['label' => 'Jul-Sep', 'start' => 7, 'end' => 9],
+            ['label' => 'Oct-Dec', 'start' => 10, 'end' => 12],
         ];
         
-        $data = [];
-        foreach ($quarters as $label => $dates) {
-            $data[$label] = [
-                'publications' => Publication::whereBetween('created_at', [$dates['start'], $dates['end']])->count(),
-                'news' => News::whereBetween('created_at', [$dates['start'], $dates['end']])->count(),
-                'events' => Event::whereBetween('created_at', [$dates['start'], $dates['end']])->count(),
-                'videos' => Video::whereBetween('created_at', [$dates['start'], $dates['end']])->count(),
-            ];
+        $currentYear = now()->year;
+        $labels = [];
+        $publications = [];
+        $news = [];
+        $events = [];
+        $videos = [];
+        
+        foreach ($quarters as $quarter) {
+            $startMonth = now()->setYear($currentYear)->setMonth($quarter['start'])->startOfMonth();
+            $endMonth = now()->setYear($currentYear)->setMonth($quarter['end'])->endOfMonth();
+            
+            $labels[] = $quarter['label'];
+            $publications[] = Publication::whereBetween('created_at', [$startMonth, $endMonth])->count();
+            $news[] = News::whereBetween('created_at', [$startMonth, $endMonth])->count();
+            $events[] = Event::whereBetween('created_at', [$startMonth, $endMonth])->count();
+            $videos[] = Video::whereBetween('created_at', [$startMonth, $endMonth])->count();
         }
         
         return [
-            'labels' => array_keys($data),
-            'publications' => array_column($data, 'publications'),
-            'news' => array_column($data, 'news'),
-            'events' => array_column($data, 'events'),
-            'videos' => array_column($data, 'videos'),
+            'labels' => $labels,
+            'publications' => $publications,
+            'news' => $news,
+            'events' => $events,
+            'videos' => $videos,
         ];
     }
 
     private function getYearlyChartData()
     {
-        $months = [];
+        $labels = [];
+        $publications = [];
+        $news = [];
+        $events = [];
+        $videos = [];
+        
         $currentYear = now()->year;
         
         for ($i = 1; $i <= 12; $i++) {
             $monthStart = now()->setYear($currentYear)->setMonth($i)->startOfMonth();
             $monthEnd = $monthStart->copy()->endOfMonth();
-            $monthName = $monthStart->format('M');
             
-            $months[$monthName] = [
-                'publications' => Publication::whereBetween('created_at', [$monthStart, $monthEnd])->count(),
-                'news' => News::whereBetween('created_at', [$monthStart, $monthEnd])->count(),
-                'events' => Event::whereBetween('created_at', [$monthStart, $monthEnd])->count(),
-                'videos' => Video::whereBetween('created_at', [$monthStart, $monthEnd])->count(),
-            ];
+            $labels[] = $monthStart->format('M');
+            $publications[] = Publication::whereBetween('created_at', [$monthStart, $monthEnd])->count();
+            $news[] = News::whereBetween('created_at', [$monthStart, $monthEnd])->count();
+            $events[] = Event::whereBetween('created_at', [$monthStart, $monthEnd])->count();
+            $videos[] = Video::whereBetween('created_at', [$monthStart, $monthEnd])->count();
         }
         
         return [
-            'labels' => array_keys($months),
-            'publications' => array_column($months, 'publications'),
-            'news' => array_column($months, 'news'),
-            'events' => array_column($months, 'events'),
-            'videos' => array_column($months, 'videos'),
+            'labels' => $labels,
+            'publications' => $publications,
+            'news' => $news,
+            'events' => $events,
+            'videos' => $videos,
         ];
     }
 
@@ -245,9 +260,11 @@ class DashboardController extends Controller
         foreach ($recentPublications as $publication) {
             $activities[] = [
                 'type' => 'publication',
+                'icon' => 'fas fa-file-alt',
                 'title' => 'New publication created',
                 'description' => $publication->title,
                 'time' => $publication->created_at->diffForHumans(),
+                'timestamp' => $publication->created_at
             ];
         }
         
@@ -256,26 +273,38 @@ class DashboardController extends Controller
         foreach ($recentNews as $news) {
             $activities[] = [
                 'type' => 'news',
+                'icon' => 'fas fa-newspaper',
                 'title' => 'News article published',
                 'description' => $news->title,
                 'time' => $news->created_at->diffForHumans(),
+                'timestamp' => $news->created_at
             ];
         }
         
-        // Get upcoming events
-        $upcomingEvents = Event::where('publish_date', '>=', now())->latest()->take(2)->get();
+        // Get upcoming events - DIPERBAIKI: handle null date
+        $upcomingEvents = Event::whereNotNull('publish_date')
+            ->where('publish_date', '>=', now())
+            ->latest('publish_date')
+            ->take(2)
+            ->get();
+            
         foreach ($upcomingEvents as $event) {
             $activities[] = [
                 'type' => 'event',
+                'icon' => 'fas fa-calendar-alt',
                 'title' => 'Upcoming event',
                 'description' => $event->title,
-                'time' => $event->date->diffForHumans(),
+                'time' => $event->date ? $event->date->diffForHumans() : 'Date not set',
+                'timestamp' => $event->date
             ];
         }
         
-        // Sort by time (most recent first)
+        // Sort by timestamp (most recent first)
         usort($activities, function($a, $b) {
-            return strtotime($b['time']) <=> strtotime($a['time']);
+            if (!$a['timestamp'] && !$b['timestamp']) return 0;
+            if (!$a['timestamp']) return 1;
+            if (!$b['timestamp']) return -1;
+            return $b['timestamp'] <=> $a['timestamp'];
         });
         
         // Return only 5 most recent activities

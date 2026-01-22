@@ -4,21 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Dashboard')</title>
-    <link rel="icon" type="image/x-icon" href="{{ asset('images/fav.png') }}">
+    
+    <!-- Favicon -->
+    @if ($favicon = \App\Models\SiteSetting::getValue('setting/favicon'))
+        <link rel="icon" type="image/x-icon" href="{{ asset($favicon) }}">
+    @else
+        <link rel="icon" type="image/x-icon" href="{{ asset('images/fav.png') }}">
+    @endif
+
+    <!-- Apple Touch Icon -->
+    @if ($appleIcon = \App\Models\SiteSetting::getValue('setting/apple_touch_icon'))
+        <link rel="apple-touch-icon" href="{{ asset($appleIcon) }}">
+    @else
+        <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    @endif
+
+    <!-- External CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/htmlmixed/htmlmixed.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
+        /* ===== CSS VARIABLES ===== */
         :root {
             --color-primary: #1D546C;
             --color-secondary: #1A3D64;
@@ -30,9 +41,18 @@
             --color-dark: #2D3748;
             --color-sidebar: #0C2B4E;
             --color-bg: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            --transition-default: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 280px;
+            --sidebar-width-md: 260px;
+            --header-height: 64px;
+            --shadow-default: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-sidebar: 4px 0 25px rgba(0, 0, 0, 0.15);
         }
 
-        * {
+        /* ===== BASE STYLES ===== */
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -44,19 +64,21 @@
             display: flex;
             min-height: 100vh;
             overflow-x: hidden;
+            line-height: 1.5;
+            color: var(--color-dark);
         }
 
-        /* ===== SIDEBAR ===== */
+        /* ===== SIDEBAR STYLES ===== */
         .sidebar {
-            width: 280px;
+            width: var(--sidebar-width);
             background: linear-gradient(180deg, var(--color-sidebar) 0%, #152A4A 100%);
             color: white;
             height: 100vh;
             position: fixed;
             left: 0;
             top: 0;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15);
+            transition: transform var(--transition-default);
+            box-shadow: var(--shadow-sidebar);
             z-index: 1000;
             overflow-y: auto;
             border-right: 1px solid rgba(255, 255, 255, 0.1);
@@ -64,6 +86,7 @@
             flex-direction: column;
         }
 
+        /* Sidebar Scrollbar */
         .sidebar::-webkit-scrollbar {
             width: 6px;
         }
@@ -77,6 +100,11 @@
             border-radius: 3px;
         }
 
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Sidebar Header */
         .sidebar-header {
             padding: 1.75rem 1.5rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -94,6 +122,11 @@
             width: 180px;
             height: auto;
             filter: brightness(0) invert(1);
+            transition: opacity 0.3s ease;
+        }
+
+        .logo-wrapper img:hover {
+            opacity: 0.9;
         }
 
         .admin-info {
@@ -114,6 +147,43 @@
             font-weight: 400;
         }
 
+        /* User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin: 0 1.5rem 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .user-details {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.125rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-role {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: capitalize;
+        }
+
+        /* Navigation */
         .nav {
             padding: 1.5rem 0;
             flex: 1;
@@ -142,14 +212,16 @@
             padding: 0.75rem 1.5rem;
             color: rgba(255, 255, 255, 0.85);
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all var(--transition-default);
             border-left: 4px solid transparent;
             font-weight: 500;
             position: relative;
             margin: 0.125rem 0;
+            outline: none;
         }
 
-        .nav-link:hover {
+        .nav-link:hover,
+        .nav-link:focus {
             background: rgba(255, 255, 255, 0.08);
             color: white;
             border-left-color: var(--color-accent);
@@ -163,7 +235,8 @@
             font-weight: 600;
         }
 
-        .nav-link i, .nav-link svg {
+        .nav-link i,
+        .nav-link svg {
             width: 20px;
             margin-right: 0.75rem;
             font-size: 1rem;
@@ -178,6 +251,7 @@
             margin: 1rem 1.5rem;
         }
 
+        /* Sidebar Footer */
         .sidebar-footer {
             padding: 1.25rem 1.5rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -189,7 +263,7 @@
             color: rgba(255, 255, 255, 0.4);
         }
 
-        /* Logout Button Styling */
+        /* Logout & Form Styles */
         .logout-form {
             width: 100%;
         }
@@ -204,19 +278,21 @@
             margin: 0;
             text-align: left;
             width: 100%;
+            display: flex;
+            align-items: center;
         }
 
         /* ===== MAIN CONTENT ===== */
         .main-content {
             flex: 1;
-            margin-left: 280px;
+            margin-left: var(--sidebar-width);
             padding: 2rem;
-            transition: margin-left 0.3s ease, padding 0.3s ease;
+            transition: margin-left var(--transition-default), padding var(--transition-default);
             min-height: 100vh;
             background: var(--color-bg);
         }
 
-        /* ===== MOBILE TOGGLE ===== */
+        /* ===== MOBILE CONTROLS ===== */
         .sidebar-toggle {
             display: none;
             position: fixed;
@@ -232,7 +308,7 @@
             font-size: 1.2rem;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(29, 84, 108, 0.3);
-            transition: all 0.3s ease;
+            transition: all var(--transition-default);
             align-items: center;
             justify-content: center;
         }
@@ -242,7 +318,11 @@
             box-shadow: 0 6px 20px rgba(29, 84, 108, 0.4);
         }
 
-        /* ===== MOBILE OVERLAY ===== */
+        .sidebar-toggle:active {
+            transform: translateY(0);
+        }
+
+        /* Mobile Overlay */
         .sidebar-overlay {
             display: none;
             position: fixed;
@@ -254,7 +334,7 @@
             backdrop-filter: blur(3px);
             z-index: 999;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity var(--transition-default);
         }
 
         .sidebar-overlay.active {
@@ -262,14 +342,45 @@
             opacity: 1;
         }
 
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .animate-slide-in {
+            animation: slideInLeft 0.3s ease-out;
+        }
+
         /* ===== RESPONSIVE DESIGN ===== */
         @media (max-width: 1200px) {
             .sidebar {
-                width: 260px;
+                width: var(--sidebar-width-md);
             }
             
             .main-content {
-                margin-left: 260px;
+                margin-left: var(--sidebar-width-md);
                 padding: 1.75rem;
             }
         }
@@ -277,7 +388,7 @@
         @media (max-width: 992px) {
             .sidebar {
                 transform: translateX(-100%);
-                width: 280px;
+                width: var(--sidebar-width);
                 box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
             }
 
@@ -308,8 +419,17 @@
                 padding: 0.75rem 1.25rem;
             }
 
+            .nav-link:hover {
+                padding-left: 1.5rem;
+            }
+
             .logo-wrapper img {
                 width: 150px;
+            }
+
+            .user-info {
+                padding: 0.75rem 1.25rem;
+                margin: 0 1.25rem 1rem;
             }
         }
 
@@ -336,46 +456,74 @@
             .admin-subtitle {
                 font-size: 0.75rem;
             }
+
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+
+            .user-details {
+                width: 100%;
+            }
         }
 
         /* ===== UTILITY CLASSES ===== */
-        .text-left {
-            text-align: left;
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .inline { display: inline; }
+        .block { display: block; }
+        .flex { display: flex; }
+        .hidden { display: none; }
+        .cursor-pointer { cursor: pointer; }
+        .transition-all { transition: all var(--transition-default); }
+        .opacity-0 { opacity: 0; }
+        .opacity-100 { opacity: 1; }
+
+        /* ===== PERMISSION BASED STYLES ===== */
+        .permission-hidden {
+            display: none !important;
         }
 
-        .w-full {
-            width: 100%;
+        /* Focus styles for accessibility */
+        :focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
         }
 
-        .inline {
-            display: inline;
+        /* Selection color */
+        ::selection {
+            background-color: rgba(29, 84, 108, 0.3);
+            color: white;
         }
 
-        .cursor-pointer {
-            cursor: pointer;
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
         }
 
-        /* ===== ANIMATIONS ===== */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
+        /* Print styles */
+        @media print {
+            .sidebar,
+            .sidebar-toggle,
+            .sidebar-overlay {
+                display: none !important;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            
+            .main-content {
+                margin-left: 0 !important;
+                padding: 0 !important;
             }
-        }
-
-        .animate-fade-in {
-            animation: fadeIn 0.3s ease-out;
         }
     </style>
 </head>
 
 <body>
     <!-- Mobile Toggle Button -->
-    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false">
         <i class="fas fa-bars"></i>
     </button>
 
@@ -393,50 +541,87 @@
             </div>
         </header>
 
-        <nav class="nav">
+        <br>
+        <!-- User Info Section -->
+        @auth
+            <div class="user-info">
+                <div class="user-details">
+                    <div class="user-name">{{ Auth::user()->name }}</div>
+                    <div class="user-role">{{ Auth::user()->role_display }}</div>
+                </div>
+            </div>
+        @endauth
+
+        <nav class="nav" aria-label="Main navigation">
+            <!-- Dashboard Section -->
             <div class="nav-section">
-                <div class="nav-section-title">Main Navigation</div>
+                <div class="nav-section-title">Dashboard</div>
                 <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
                     href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-tachometer-alt"></i>
                     Dashboard
                 </a>
+            </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">User Management</div>
+                        <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
+                            href="{{ route('users.index') }}">
+                            <i class="fas fa-users"></i>
+                            Users
+                        </a>
+                        <a class="nav-link {{ request()->routeIs('role-permissions.index') ? 'active' : '' }}"
+                            href="{{ route('role-permissions.index') }}">
+                            <i class="fas fa-user-tag"></i>
+                            Roles & Permissions
+                        </a>
+                </div>
+
+            <!-- Content Management Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Content Management</div>
+                    <a class="nav-link {{ request()->routeIs('admin.publications.*') ? 'active' : '' }}"
+                        href="{{ route('admin.publications.index') }}">
+                        <i class="fas fa-newspaper"></i>
+                        Publications
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('admin.news.*') ? 'active' : '' }}"
+                        href="{{ route('admin.news.index') }}">
+                        <i class="fas fa-calendar-alt"></i>
+                        News
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('admin.events.*') ? 'active' : '' }}"
+                        href="{{ route('admin.events.index') }}">
+                        <i class="fas fa-calendar-check"></i>
+                        Events
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('videos.*') ? 'active' : '' }}"
+                        href="{{ route('videos.index') }}">
+                        <i class="fas fa-video"></i>
+                        Videos
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}"
+                        href="{{ route('admin.gallery.index') }}">
+                        <i class="fas fa-images"></i>
+                        Gallery
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"
+                        href="{{ route('categories.index') }}">
+                        <i class="fas fa-tags"></i>
+                        Categories
+                    </a>
+            </div>
+
+            <div class="nav-divider"></div>
+
+            <!-- Page Management Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Page Management</div>
                 <a class="nav-link {{ request()->routeIs('admin.navbar-footer.edit') ? 'active' : '' }}"
                     href="{{ route('admin.navbar-footer.edit') }}">
                     <i class="fas fa-sliders-h"></i>
                     Navigation & Footer
                 </a>
-                <a class="nav-link {{ request()->routeIs('admin.publications.index') ? 'active' : '' }}"
-                    href="{{ route('admin.publications.index') }}">
-                    <i class="fas fa-newspaper"></i>
-                    Publications
-                </a>
-                <a class="nav-link {{ request()->routeIs('admin.news.index') ? 'active' : '' }}"
-                    href="{{ route('admin.news.index') }}">
-                    <i class="fas fa-calendar-alt"></i>
-                    News
-                </a>
-                <a class="nav-link {{ request()->routeIs('admin.events.index') ? 'active' : '' }}"
-                    href="{{ route('admin.events.index') }}">
-                    <i class="fas fa-calendar-check"></i>
-                    Events
-                </a>
-                <a class="nav-link {{ request()->routeIs('videos.index') ? 'active' : '' }}"
-                    href="{{ route('videos.index') }}">
-                    <i class="fas fa-video"></i>
-                    Videos
-                </a>
-                <a class="nav-link {{ request()->routeIs('admin.gallery.index') ? 'active' : '' }}"
-                    href="{{ route('admin.gallery.index') }}">
-                    <i class="fas fa-images"></i>
-                    Gallery
-                </a>
-            </div>
-
-            <div class="nav-divider"></div>
-
-            <div class="nav-section">
-                <div class="nav-section-title">Content Management</div>
                 <a class="nav-link {{ request()->routeIs('admin.home.edit') ? 'active' : '' }}"
                     href="{{ route('admin.home.edit') }}">
                     <i class="fas fa-home"></i>
@@ -452,19 +637,39 @@
                     <i class="fas fa-address-book"></i>
                     Contact
                 </a>
-                <a class="nav-link {{ request()->routeIs('admin.hero.index') ? 'active' : '' }}"
-                    href="{{ route('admin.hero.index') }}">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                    </svg>
-                    Manage Heroes
-                </a>
+                @can('heroes.view')
+                    <a class="nav-link {{ request()->routeIs('admin.hero.*') ? 'active' : '' }}"
+                        href="{{ route('admin.hero.index') }}">
+                        <i class="fas fa-image"></i>
+                        Hero Sections
+                    </a>
+                @endcan
             </div>
 
             <div class="nav-divider"></div>
 
-            <div class="nav-link">
+            <!-- System Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">System</div>
+                <a class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}"
+                    href="{{ route('settings.index') }}">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+
+                <!-- Impersonation Stop Button -->
+                @if (session()->has('impersonator_id'))
+                    <form action="{{ route('admin.users.stop-impersonating') }}" method="POST" class="logout-form">
+                        @csrf
+                        <button type="submit" class="nav-link logout-button w-full text-left"
+                            style="color: #ffb347;">
+                            <i class="fas fa-user-secret"></i>
+                            Stop Impersonating
+                        </button>
+                    </form>
+                @endif
+
+                <!-- Regular Logout -->
                 <form action="{{ route('logout') }}" method="POST" class="logout-form">
                     @csrf
                     <button type="submit" class="nav-link logout-button w-full text-left">
@@ -485,6 +690,13 @@
         @yield('content')
     </main>
 
+    <!-- External JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const sidebarToggle = document.getElementById('sidebarToggle');
@@ -492,32 +704,33 @@
             const sidebarOverlay = document.getElementById('sidebarOverlay');
             const mainContent = document.getElementById('mainContent');
             const navLinks = document.querySelectorAll('.nav-link');
-            const logoutButton = document.querySelector('.logout-button');
+            const logoutButtons = document.querySelectorAll('.logout-button');
+            const impersonateButton = document.querySelector('.logout-button[style*="color: #ffb347"]');
+
+            // Initialize sidebar state
+            let isSidebarOpen = false;
 
             // Toggle sidebar
             function toggleSidebar() {
-                const isActive = sidebar.classList.toggle('active');
-                sidebarOverlay.classList.toggle('active', isActive);
-                document.body.style.overflow = isActive ? 'hidden' : 'auto';
-                sidebarToggle.setAttribute('aria-expanded', isActive);
+                isSidebarOpen = !isSidebarOpen;
+                sidebar.classList.toggle('active', isSidebarOpen);
+                sidebarOverlay.classList.toggle('active', isSidebarOpen);
+                sidebarToggle.setAttribute('aria-expanded', isSidebarOpen);
+                document.body.style.overflow = isSidebarOpen ? 'hidden' : 'auto';
                 
                 // Update toggle icon
                 const icon = sidebarToggle.querySelector('i');
-                if (isActive) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-times');
-                } else {
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                }
+                icon.classList.toggle('fa-bars', !isSidebarOpen);
+                icon.classList.toggle('fa-times', isSidebarOpen);
             }
 
             // Close sidebar
             function closeSidebar() {
+                isSidebarOpen = false;
                 sidebar.classList.remove('active');
                 sidebarOverlay.classList.remove('active');
-                document.body.style.overflow = 'auto';
                 sidebarToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = 'auto';
                 
                 // Reset toggle icon
                 const icon = sidebarToggle.querySelector('i');
@@ -528,27 +741,56 @@
             // Set active navigation link
             function setActiveNavLink() {
                 const currentPath = window.location.pathname;
-                
+                let activeLink = null;
+                let maxMatchLength = 0;
+
                 navLinks.forEach(link => {
                     const href = link.getAttribute('href');
-                    if (href && currentPath.includes(href) && href !== '/') {
-                        navLinks.forEach(l => l.classList.remove('active'));
-                        link.classList.add('active');
+                    
+                    // Remove active class first
+                    link.classList.remove('active');
+                    
+                    // Check for exact match
+                    if (href === currentPath) {
+                        activeLink = link;
+                        maxMatchLength = href.length;
+                    }
+                    
+                    // Check for partial match (for nested routes)
+                    if (href && href !== '/' && currentPath.startsWith(href)) {
+                        if (href.length > maxMatchLength) {
+                            activeLink = link;
+                            maxMatchLength = href.length;
+                        }
                     }
                 });
-            }
 
-            // Initialize
-            setActiveNavLink();
-
-            // Add confirmation to logout
-            if (logoutButton) {
-                logoutButton.addEventListener('click', function(e) {
-                    if (!confirm('Are you sure you want to logout?')) {
-                        e.preventDefault();
+                // Apply active class to best match
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                    
+                    // Scroll to active link if sidebar is scrollable
+                    if (sidebar.scrollHeight > sidebar.clientHeight) {
+                        const sidebarRect = sidebar.getBoundingClientRect();
+                        const linkRect = activeLink.getBoundingClientRect();
+                        
+                        if (linkRect.top < sidebarRect.top || linkRect.bottom > sidebarRect.bottom) {
+                            activeLink.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
                     }
-                });
+                }
             }
+
+            // Add confirmation to logout buttons
+            logoutButtons.forEach(button => {
+                if (button !== impersonateButton) {
+                    button.addEventListener('click', function(e) {
+                        if (!confirm('Are you sure you want to logout?')) {
+                            e.preventDefault();
+                        }
+                    });
+                }
+            });
 
             // Event listeners
             sidebarToggle.addEventListener('click', toggleSidebar);
@@ -556,7 +798,7 @@
 
             // Close sidebar on escape key
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+                if (e.key === 'Escape' && isSidebarOpen) {
                     closeSidebar();
                 }
             });
@@ -564,7 +806,7 @@
             // Close sidebar when clicking outside on mobile
             document.addEventListener('click', function(e) {
                 if (window.innerWidth <= 992 && 
-                    sidebar.classList.contains('active') &&
+                    isSidebarOpen && 
                     !sidebar.contains(e.target) && 
                     !sidebarToggle.contains(e.target)) {
                     closeSidebar();
@@ -572,15 +814,48 @@
             });
 
             // Handle window resize
-            let resizeTimer;
+            let resizeTimeout;
             window.addEventListener('resize', function() {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function() {
                     if (window.innerWidth > 992) {
                         closeSidebar();
                     }
                 }, 250);
             });
+
+            // Initialize
+            setActiveNavLink();
+
+            // Add current user highlight in user management
+            if (window.location.pathname.includes('/admin/users')) {
+                const currentUserId = "{{ Auth::id() }}";
+                const userRows = document.querySelectorAll('tr[data-user-id]');
+                
+                userRows.forEach(row => {
+                    if (row.getAttribute('data-user-id') === currentUserId) {
+                        row.style.backgroundColor = 'rgba(29, 84, 108, 0.1)';
+                        row.classList.add('current-user');
+                    }
+                });
+            }
+
+            // Set active parent section
+            function highlightActiveSection() {
+                const activeLink = document.querySelector('.nav-link.active');
+                if (activeLink) {
+                    const parentSection = activeLink.closest('.nav-section');
+                    if (parentSection) {
+                        const sectionTitle = parentSection.querySelector('.nav-section-title');
+                        if (sectionTitle) {
+                            sectionTitle.style.color = 'rgba(255, 255, 255, 0.8)';
+                            sectionTitle.style.fontWeight = '700';
+                        }
+                    }
+                }
+            }
+
+            highlightActiveSection();
 
             // Prevent body scroll when sidebar is open on mobile
             sidebar.addEventListener('touchmove', function(e) {
@@ -589,9 +864,17 @@
                 }
             }, { passive: false });
 
-            // Add smooth content transition
-            mainContent.style.transition = 'margin-left 0.3s ease, opacity 0.3s ease';
+            // Smooth content transition
+            mainContent.style.transition = 'margin-left var(--transition-default), opacity var(--transition-default)';
         });
+
+        // Permission-based menu handling
+        window.toggleMenuByPermission = function(permission) {
+            const menuItems = document.querySelectorAll(`[data-permission="${permission}"]`);
+            menuItems.forEach(item => {
+                item.style.display = 'none';
+            });
+        }
     </script>
 </body>
 

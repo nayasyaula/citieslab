@@ -166,6 +166,7 @@
             display: flex;
             gap: 1rem;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .filter-select {
@@ -314,7 +315,7 @@
             gap: 0.375rem;
         }
 
-        .type-pdf {
+        .type-internal {
             background: rgba(34, 197, 94, 0.15);
             color: #16a34a;
             border: 1px solid rgba(34, 197, 94, 0.3);
@@ -349,9 +350,15 @@
             border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
+        .status-archived {
+            background: rgba(107, 114, 128, 0.15);
+            color: #6b7280;
+            border: 1px solid rgba(107, 114, 128, 0.3);
+        }
+
         /* Actions Cell */
         .actions-cell {
-            width: 180px;
+            width: 200px;
         }
 
         /* Action Buttons */
@@ -441,6 +448,30 @@
             color: white;
         }
 
+        .view-btn {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .view-btn:hover {
+            background: #10b981;
+            color: white;
+        }
+
+        /* Badge Text */
+        .badge-text {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            margin-top: 0.25rem;
+        }
+
         /* Empty State */
         .empty-state {
             text-align: center;
@@ -468,6 +499,54 @@
             margin-left: auto;
             margin-right: auto;
             line-height: 1.6;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .pagination-link {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .pagination-link:hover:not(.disabled) {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pagination-link.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pagination-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .pagination-info {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: 1rem;
         }
 
         /* Responsive */
@@ -524,6 +603,19 @@
             .filter-select {
                 width: 100%;
             }
+
+            .actions-cell {
+                width: 150px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                min-width: auto;
+            }
         }
 
         @media (max-width: 480px) {
@@ -546,15 +638,6 @@
             .publications-table td,
             .publications-table th {
                 padding: 1rem;
-            }
-
-            .action-buttons {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .action-btn {
-                width: 100%;
             }
         }
     </style>
@@ -599,7 +682,7 @@
             <div class="header-actions">
                 <div class="count-info">
                     <h3>All Publications</h3>
-                    <p>Total {{ $publications->count() }} publications</p>
+                    <p>Showing {{ $publications->count() }} of {{ $publications->total() }} publications</p>
                 </div>
                 <a href="{{ route('admin.publications.create') }}" class="add-new-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -620,22 +703,32 @@
                         <input type="text" 
                                name="search" 
                                class="search-input" 
-                               placeholder="Search publications by title..." 
+                               placeholder="Search by title, author, description, keywords..." 
                                value="{{ request('search') }}"
                                id="searchInput">
                     </div>
                     
                     <div class="filter-group">
-                        <select name="type" class="filter-select" id="typeFilter">
-                            <option value="">All Types</option>
-                            <option value="pdf" {{ request('type') == 'pdf' ? 'selected' : '' }}>PDF</option>
-                            <option value="external" {{ request('type') == 'external' ? 'selected' : '' }}>External Link</option>
+                        <select name="category_id" class="filter-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
                         </select>
                         
-                        <select name="published_status" class="filter-select" id="statusFilter">
+                        <select name="status" class="filter-select" id="statusFilter">
                             <option value="">All Status</option>
-                            <option value="published" {{ request('published_status') == 'published' ? 'selected' : '' }}>Published</option>
-                            <option value="draft" {{ request('published_status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                            <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published</option>
+                            <option value="archived" {{ request('status') == 'archived' ? 'selected' : '' }}>Archived</option>
+                        </select>
+
+                        <select name="type" class="filter-select" id="typeFilter">
+                            <option value="">All Types</option>
+                            <option value="internal" {{ request('type') == 'internal' ? 'selected' : '' }}>Internal (PDF)</option>
+                            <option value="external" {{ request('type') == 'external' ? 'selected' : '' }}>External (Link)</option>
                         </select>
                         
                         <button type="button" class="action-btn edit-btn" onclick="resetFilters()">
@@ -658,8 +751,9 @@
                                 <th>Image</th>
                                 <th>Publication Details</th>
                                 <th>Type</th>
+                                <th>Category</th>
                                 <th>Status</th>
-                                <th>Created</th>
+                                <th>Date</th>
                                 <th style="text-align: center;">Actions</th>
                             </tr>
                         </thead>
@@ -667,38 +761,25 @@
                             @foreach($publications as $publication)
                                 <tr data-title="{{ strtolower($publication->title) }}" 
                                     data-description="{{ strtolower($publication->description) }}"
-                                    data-type="{{ $publication->is_external ? 'external' : 'pdf' }}"
-                                    data-status="{{ $publication->is_published ? 'published' : 'draft' }}">
-                                    <td>{{ $loop->iteration }}</td>
+                                    data-author="{{ strtolower($publication->author ?? '') }}"
+                                    data-keywords="{{ strtolower($publication->news_keywords ?? '') }}"
+                                    data-type="{{ $publication->is_external ? 'external' : 'internal' }}"
+                                    data-category="{{ strtolower($publication->category?->name ?? '') }}"
+                                    data-status="{{ strtolower($publication->status ?? '') }}">
+                                    <td>{{ ($publications->currentPage() - 1) * $publications->perPage() + $loop->iteration }}</td>
                                     <td class="image-cell">
                                         @if ($publication->image_url)
                                             @php
-                                                // Clean up the URL - remove domain and 'storage/'
+                                                // Get image URL properly
                                                 $imagePath = $publication->image_url;
-
-                                                // Jika mengandung URL lengkap, ekstrak path-nya
-                                                if (
-                                                    str_contains($imagePath, 'http://') ||
-                                                    str_contains($imagePath, 'https://')
-                                                ) {
-                                                    // Hapus domain dan 'storage/'
-                                                    $imagePath = str_replace(url('/storage/'), '', $imagePath);
-                                                    $imagePath = str_replace('storage/', '', $imagePath);
-
-                                                    // Cek apakah file ada di storage
-                                                    $fileExists = Storage::disk('public')->exists($imagePath);
-
-                                                    if ($fileExists) {
-                                                        $imageUrl = Storage::url($imagePath);
-                                                    } else {
-                                                        // Coba ekstrak hanya filename jika path kompleks
-                                                        $filename = basename($imagePath);
-                                                        $newPath = 'publications/images/' . $filename;
-                                                        $fileExists = Storage::disk('public')->exists($newPath);
-                                                        $imageUrl = $fileExists ? Storage::url($newPath) : null;
-                                                    }
+                                                $imageUrl = null;
+                                                
+                                                // If it's already a full URL (from database), use it
+                                                if (filter_var($imagePath, FILTER_VALIDATE_URL)) {
+                                                    $imageUrl = $imagePath;
                                                 } else {
-                                                    // Jika sudah path relatif
+                                                    // Remove 'storage/' prefix if present
+                                                    $imagePath = str_replace('storage/', '', $imagePath);
                                                     $fileExists = Storage::disk('public')->exists($imagePath);
                                                     $imageUrl = $fileExists ? Storage::url($imagePath) : null;
                                                 }
@@ -736,35 +817,83 @@
                                     </td>
                                     <td class="title-cell">
                                         <div class="title-text">{{ $publication->title }}</div>
+                                        @if ($publication->author)
+                                            <div class="description-text" style="color: var(--primary-color); font-weight: 500;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: inline-block; margin-right: 4px;">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                </svg>
+                                                {{ $publication->author }}
+                                            </div>
+                                        @endif
                                         @if ($publication->description)
-                                            <div class="description-text">{{ Str::limit($publication->description, 100) }}</div>
+                                            <div class="description-text">{{ Str::limit($publication->description, 80) }}</div>
+                                        @endif
+                                        @if ($publication->badge_text)
+                                            <div class="badge-text">{{ $publication->badge_text }}</div>
                                         @endif
                                     </td>
                                     <td>
-                                        <span class="type-badge {{ $publication->is_external ? 'type-external' : 'type-pdf' }}">
+                                        <span class="type-badge {{ $publication->is_external ? 'type-external' : 'type-internal' }}">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="{{ $publication->is_external ? 'M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14' : 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' }}" />
                                             </svg>
-                                            {{ $publication->is_external ? 'External' : 'PDF' }}
+                                            {{ $publication->is_external ? 'External' : 'Internal' }}
                                         </span>
                                     </td>
                                     <td>
-                                        <span class="status-badge {{ $publication->is_published ? 'status-published' : 'status-draft' }}">
+                                        @if ($publication->category)
+                                            <span style="font-size: 0.875rem; color: var(--text-dark);">
+                                                {{ $publication->category->name }}
+                                            </span>
+                                        @else
+                                            <span style="font-size: 0.875rem; color: var(--text-muted);">Uncategorized</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-{{ $publication->status }}">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="{{ $publication->is_published ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12' }}" />
+                                                @switch($publication->status)
+                                                    @case('published')
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                                        @break
+                                                    @case('draft')
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                        @break
+                                                    @case('archived')
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                                                        @break
+                                                    @default
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                                @endswitch
                                             </svg>
-                                            {{ $publication->is_published ? 'Published' : 'Draft' }}
+                                            {{ ucfirst($publication->status) }}
                                         </span>
                                     </td>
                                     <td class="date-cell">
-                                        {{ $publication->created_at->format('M d, Y') }}
+                                        @if ($publication->publication_date)
+                                            {{ \Carbon\Carbon::parse($publication->publication_date)->format('M d, Y') }}
+                                        @else
+                                            {{ $publication->created_at->format('M d, Y') }}
+                                        @endif
                                     </td>
                                     <td class="actions-cell">
                                         <div class="action-buttons">
+                                            @if ($publication->status === 'published')
+                                                <a href="{{ route('publications.show', $publication->slug) }}" 
+                                                   target="_blank" 
+                                                   class="action-btn view-btn"
+                                                   title="View Public Page">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                                    </svg>
+                                                </a>
+                                            @endif
+
                                             <a href="{{ route('admin.publications.edit', $publication) }}" 
-                                               class="action-btn edit-btn">
+                                               class="action-btn edit-btn"
+                                               title="Edit Publication">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -778,12 +907,11 @@
                                                   style="display: inline;">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="action-btn delete-btn">
+                                                <button type="submit" class="action-btn delete-btn" title="Delete Publication">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                             d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                     </svg>
-                                                    Delete
                                                 </button>
                                             </form>
                                         </div>
@@ -807,12 +935,53 @@
                 @endif
             </div>
 
-            <!-- Pagination Info -->
-            @if($publications->count() > 0)
-                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
-                    <p style="color: var(--text-muted); font-size: 0.875rem;">
-                        Showing {{ $publications->count() }} of {{ $publications->total() }} publications
-                    </p>
+            <!-- Pagination -->
+            @if($publications->hasPages())
+                <div class="pagination">
+                    {{-- Previous Page Link --}}
+                    @if ($publications->onFirstPage())
+                        <span class="pagination-link disabled">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </span>
+                    @else
+                        <a href="{{ $publications->previousPageUrl() }}" class="pagination-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </a>
+                    @endif
+
+                    {{-- Pagination Elements --}}
+                    @foreach ($publications->getUrlRange(1, $publications->lastPage()) as $page => $url)
+                        @if ($page == $publications->currentPage())
+                            <span class="pagination-link active">{{ $page }}</span>
+                        @elseif ($page == 1 || $page == $publications->lastPage() || ($page >= $publications->currentPage() - 2 && $page <= $publications->currentPage() + 2))
+                            <a href="{{ $url }}" class="pagination-link">{{ $page }}</a>
+                        @elseif ($page == $publications->currentPage() - 3 || $page == $publications->currentPage() + 3)
+                            <span class="pagination-link disabled">...</span>
+                        @endif
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($publications->hasMorePages())
+                        <a href="{{ $publications->nextPageUrl() }}" class="pagination-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    @else
+                        <span class="pagination-link disabled">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </span>
+                    @endif
+                </div>
+                
+                <div class="pagination-info">
+                    Showing {{ $publications->firstItem() }} to {{ $publications->lastItem() }} of {{ $publications->total() }} publications
                 </div>
             @endif
         </div>
@@ -827,30 +996,41 @@
         // Search and Filter functionality
         document.addEventListener('DOMContentLoaded', function() {
             const searchInput = document.getElementById('searchInput');
-            const typeFilter = document.getElementById('typeFilter');
+            const categoryFilter = document.getElementById('categoryFilter');
             const statusFilter = document.getElementById('statusFilter');
+            const typeFilter = document.getElementById('typeFilter');
             const publicationRows = document.querySelectorAll('#publicationsTableBody tr');
-            const emptyState = document.querySelector('.empty-state');
 
             function filterPublicationRows() {
                 const searchTerm = searchInput.value.toLowerCase();
-                const typeValue = typeFilter.value;
+                const categoryValue = categoryFilter.value;
                 const statusValue = statusFilter.value;
+                const typeValue = typeFilter.value;
                 let visibleRows = 0;
 
                 publicationRows.forEach(row => {
                     const title = row.getAttribute('data-title');
                     const description = row.getAttribute('data-description');
+                    const author = row.getAttribute('data-author');
+                    const keywords = row.getAttribute('data-keywords');
+                    const category = row.getAttribute('data-category');
                     const type = row.getAttribute('data-type');
                     const status = row.getAttribute('data-status');
                     
+                    // Search term matching
                     const matchesSearch = searchTerm === '' || 
                         title.includes(searchTerm) || 
-                        (description && description.includes(searchTerm));
+                        (description && description.includes(searchTerm)) ||
+                        (author && author.includes(searchTerm)) ||
+                        (keywords && keywords.includes(searchTerm));
+                    
+                    const matchesCategory = categoryValue === '' || 
+                        (categoryValue && row.querySelector('td:nth-child(5)')?.textContent?.toLowerCase().includes(categoryValue));
+                    
                     const matchesType = typeValue === '' || type === typeValue;
                     const matchesStatus = statusValue === '' || status === statusValue;
                     
-                    if (matchesSearch && matchesType && matchesStatus) {
+                    if (matchesSearch && matchesCategory && matchesType && matchesStatus) {
                         row.style.display = '';
                         visibleRows++;
                     } else {
@@ -872,7 +1052,7 @@
                 // Update counter in header
                 const countInfo = document.querySelector('.count-info p');
                 if (countInfo && publicationRows.length > 0) {
-                    if (searchTerm || typeValue || statusValue) {
+                    if (searchTerm || categoryValue || statusValue || typeValue) {
                         countInfo.textContent = `Showing ${visibleRows} of ${publicationRows.length} publications`;
                     } else {
                         countInfo.textContent = `Total ${publicationRows.length} publications`;
@@ -883,8 +1063,9 @@
             // Reset filters function
             window.resetFilters = function() {
                 searchInput.value = '';
-                typeFilter.value = '';
+                categoryFilter.value = '';
                 statusFilter.value = '';
+                typeFilter.value = '';
                 filterPublicationRows();
                 
                 // Clear URL parameters
@@ -894,11 +1075,11 @@
             };
 
             // Event listeners for filters
-            searchInput.addEventListener('input', function() {
+            searchInput.addEventListener('input', debounce(function() {
                 filterPublicationRows();
-            });
+            }, 300));
 
-            typeFilter.addEventListener('change', function() {
+            categoryFilter.addEventListener('change', function() {
                 filterPublicationRows();
                 // Submit form for server-side filtering
                 this.closest('form').submit();
@@ -910,44 +1091,45 @@
                 this.closest('form').submit();
             });
 
+            typeFilter.addEventListener('change', function() {
+                filterPublicationRows();
+                // Submit form for server-side filtering
+                this.closest('form').submit();
+            });
+
             // Initialize filter
             filterPublicationRows();
 
-            // Loading state for edit buttons
+            // Loading state for action buttons
             const editButtons = document.querySelectorAll('.edit-btn');
             editButtons.forEach(button => {
                 button.addEventListener('click', function(e) {
-                    const originalHTML = this.innerHTML;
-                    
-                    this.innerHTML = `
-                        <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                        </svg>
-                        Loading...
-                    `;
-                    this.disabled = true;
-                });
-            });
-
-            // Loading state for delete buttons
-            const deleteForms = document.querySelectorAll('form[onsubmit^="return confirmDelete"]');
-            deleteForms.forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    const button = this.querySelector('.delete-btn');
-                    if (button) {
-                        const originalHTML = button.innerHTML;
+                    if (!this.classList.contains('disabled')) {
+                        this.classList.add('disabled');
+                        const originalHTML = this.innerHTML;
                         
-                        button.innerHTML = `
+                        this.innerHTML = `
                             <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
                         `;
-                        button.disabled = true;
                     }
                 });
             });
+
+            // Debounce function for search input
+            function debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
         });
 
         // Add spinning animation style
@@ -959,6 +1141,16 @@
             }
             .animate-spin {
                 animation: spin 1s linear infinite;
+            }
+            
+            .action-btn.disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+            
+            .action-btn.disabled:hover {
+                background: inherit !important;
+                color: inherit !important;
             }
         `;
         document.head.appendChild(style);

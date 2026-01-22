@@ -5,6 +5,7 @@ use App\Http\Controllers\HeroController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
@@ -12,6 +13,10 @@ use App\Http\Controllers\NavbarFooterController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\NuaController;
 use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\RolePermissionController;
+use App\Http\Controllers\SiteSettingController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VideoController;
 use Illuminate\Support\Facades\Route;
 
@@ -84,7 +89,7 @@ Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->
     |--------------------------------------------------------------------------
     */
     Route::prefix('admin/publications')->name('admin.publications.')->group(function () {
-        Route::get('/', [PublicationController::class, 'adminIndex'])->name('index');
+        Route::get('/', [PublicationController::class, 'index'])->name('index');
         Route::get('/create', [PublicationController::class, 'create'])->name('create');
         Route::post('/', [PublicationController::class, 'store'])->name('store');
         Route::get('/{publication}/edit', [PublicationController::class, 'edit'])->name('edit');
@@ -106,14 +111,16 @@ Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->
         Route::delete('/{news}', [NewsController::class, 'destroy'])->name('destroy');
     });
 
-    Route::prefix('admin/events')->name('admin.events.')->group(function () {
-        Route::get('/', [EventController::class, 'index'])->name('index');
-        Route::get('/create', [EventController::class, 'create'])->name('create');
-        Route::post('/', [EventController::class, 'store'])->name('store');
-        Route::get('/{event}/edit', [EventController::class, 'edit'])->name('edit');
-        Route::put('/{event}', [EventController::class, 'update'])->name('update');
-        Route::delete('/{event}', [EventController::class, 'destroy'])->name('destroy');
-    });
+    Route::get('/events', [EventController::class, 'index'])->name('admin.events.index');
+    Route::get('/events/create', [EventController::class, 'create'])->name('admin.events.create');
+    Route::post('/events', [EventController::class, 'store'])->name('admin.events.store');
+    Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('admin.events.edit');
+    Route::put('/events/{event}', [EventController::class, 'update'])->name('admin.events.update');
+    Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('admin.events.destroy');
+    
+    // AJAX routes
+    Route::post('/events/{event}/rename-image', [EventController::class, 'renameImage'])->name('admin.events.rename-image');
+    Route::post('/events/{event}/update-status', [EventController::class, 'updateStatus'])->name('admin.events.update-status');
 
     // Videos Routes
     Route::resource('videos', VideoController::class);
@@ -183,6 +190,36 @@ Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->
             Route::put('/{page}/update', [HeroController::class, 'update'])->name('update');
         });
     });
+
+     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+    Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+    Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
+    Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+     Route::resource('users', UserController::class);
+    Route::post('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])
+        ->name('users.toggle-status');
+    Route::post('users/{user}/impersonate', [UserController::class, 'impersonate'])
+        ->name('users.impersonate')
+        ->middleware('permission:users.impersonate');
+    Route::post('stop-impersonating', [UserController::class, 'stopImpersonating'])
+        ->name('users.stop-impersonating');
+
+    // Role Management
+    Route::get('/role-permissions', [RolePermissionController::class, 'index'])->name('role-permissions.index');
+    Route::get('/role-permissions/{role}/edit', [RolePermissionController::class, 'edit'])->name('role-permissions.edit');
+    Route::post('/role-permissions/{role}', [RolePermissionController::class, 'update'])->name('role-permissions.update');
+    Route::post('/role-permissions', [RolePermissionController::class, 'store'])->name('role-permissions.store');
+    Route::post('/role-permissions/{role}/update', [RolePermissionController::class, 'updateRole'])->name('role-permissions.update-role');
+    Route::delete('/role-permissions/{role}', [RolePermissionController::class, 'destroy'])->name('role-permissions.destroy');
+    Route::get('/role-permissions/{role}', [RolePermissionController::class, 'show'])->name('role-permissions.show');
+
+    // Site Settings
+    Route::get('/settings', [SiteSettingController::class, 'index'])->name('settings.index');
+    Route::post('/settings', [SiteSettingController::class, 'update'])->name('settings.update');
+    Route::post('/settings/favicon', [SiteSettingController::class, 'uploadFavicon'])->name('settings.favicon');
 });
 
 /*
@@ -198,8 +235,8 @@ Route::get('/contact', [ContactController::class, 'show'])->name('contact.show')
 // News & Events
 Route::get('/news', [NewsController::class, 'indexPublic'])->name('news');
 Route::get('/news/{id}', [NewsController::class, 'showPublic'])->name('news.show');
-Route::get('/events', [EventController::class, 'indexPublic'])->name('events.index');
-Route::get('/events/{event_id}', [EventController::class, 'showPublic'])->name('events.detail');
+// Route::get('/events', [EventController::class, 'indexPublic'])->name('events');
+Route::get('/events/{slug}', [EventController::class, 'showPublic'])->name('events.show');
 Route::get('/videos', [VideoController::class, 'index'])->name('videos.index');
 
 // Publications

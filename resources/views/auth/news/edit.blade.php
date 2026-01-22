@@ -73,20 +73,6 @@
             margin-top: 0.5rem;
         }
 
-        .edit-indicator {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(29, 84, 108, 0.2);
-        }
-
         /* ===== STATUS BADGES ===== */
         .status-badge {
             display: inline-flex;
@@ -96,7 +82,6 @@
             border-radius: 20px;
             font-size: 0.875rem;
             font-weight: 600;
-            margin-top: 0;
         }
 
         .status-published {
@@ -115,38 +100,6 @@
             background: rgba(107, 114, 128, 0.15);
             color: var(--color-medium);
             border: 2px solid rgba(107, 114, 128, 0.3);
-        }
-
-        /* ===== VERSION INFO ===== */
-        .version-info {
-            background: var(--color-light);
-            padding: 1.25rem;
-            border-radius: 12px;
-            margin: 1.5rem 0;
-            border-left: 4px solid var(--color-primary);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        .version-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.75rem;
-            font-size: 0.9rem;
-            padding: 0.25rem 0;
-        }
-
-        .version-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .version-label {
-            color: var(--color-medium);
-            font-weight: 500;
-        }
-
-        .version-value {
-            color: var(--color-dark);
-            font-weight: 600;
         }
 
         /* ===== ALERT STYLES ===== */
@@ -173,28 +126,14 @@
             color: var(--color-danger);
         }
 
-        .alert-icon {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-        }
-
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* ===== FORM ELEMENTS ===== */
         .form-group {
             margin-bottom: 2rem;
-            position: relative;
         }
 
         .form-label {
@@ -211,7 +150,6 @@
             width: 20px;
             height: 20px;
             color: var(--color-primary);
-            flex-shrink: 0;
         }
 
         .required::after {
@@ -230,27 +168,17 @@
             transition: all 0.3s ease;
             background: var(--color-background);
             font-family: inherit;
-            color: var(--color-dark);
         }
 
         .form-control:focus {
             outline: none;
             border-color: var(--color-primary);
             box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.1);
-            background: var(--color-background);
-        }
-
-        .form-control::placeholder {
-            color: #A0AEC0;
         }
 
         .form-control.error {
             border-color: var(--color-danger);
             background: rgba(229, 62, 62, 0.02);
-        }
-
-        .form-control.error:focus {
-            box-shadow: 0 0 0 4px rgba(229, 62, 62, 0.1);
         }
 
         .form-text {
@@ -260,49 +188,17 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            line-height: 1.5;
         }
 
         .form-text svg {
             width: 16px;
             height: 16px;
-            flex-shrink: 0;
         }
 
         .textarea {
             min-height: 150px;
             resize: vertical;
             line-height: 1.6;
-            padding: 1rem 1.25rem;
-        }
-
-        /* ===== ERROR MESSAGES ===== */
-        .error-message {
-            color: var(--color-danger);
-            font-size: 0.875rem;
-            margin-top: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .error-message svg {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-5px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         /* ===== RADIO BUTTONS ===== */
@@ -330,11 +226,10 @@
         .radio-item:hover {
             border-color: var(--color-primary);
             background: rgba(29, 84, 108, 0.05);
-            transform: translateY(-2px);
         }
 
         .radio-item.selected {
-            background: linear-gradient(135deg, rgba(29, 84, 108, 0.1) 0%, rgba(42, 157, 143, 0.1) 100%);
+            background: rgba(29, 84, 108, 0.1);
             border-color: var(--color-primary);
             color: var(--color-primary);
         }
@@ -381,84 +276,35 @@
             font-weight: 600;
         }
 
-        /* ===== EDITOR STYLES ===== */
-        .editor-container {
-            border: 2px solid var(--color-border);
-            border-radius: 12px;
-            overflow: hidden;
-            background: var(--color-background);
-            transition: border-color 0.3s ease;
+        /* ===== SELECT STYLING ===== */
+        .select-wrapper {
+            position: relative;
         }
 
-        .editor-container:focus-within {
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.1);
-        }
-
-        .editor-toolbar {
-            display: flex;
-            gap: 0.5rem;
-            padding: 0.75rem 1rem;
-            background: var(--color-light);
-            border-bottom: 1px solid var(--color-border);
-            flex-wrap: wrap;
-        }
-
-        .editor-button {
-            padding: 0.5rem 0.75rem;
-            border: 1px solid var(--color-border);
-            background: var(--color-background);
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
+        .select-wrapper::after {
+            content: '⌄';
+            position: absolute;
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
             color: var(--color-medium);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 32px;
-            height: 32px;
-        }
-
-        .editor-button:hover {
-            background: var(--color-primary);
-            color: white;
-            border-color: var(--color-primary);
-            transform: translateY(-1px);
-        }
-
-        .editor-content {
-            min-height: 300px;
-            max-height: 500px;
-            overflow-y: auto;
-            padding: 1.25rem;
-            font-size: 1rem;
-            line-height: 1.6;
-            color: var(--color-dark);
-            outline: none;
-        }
-
-        .editor-content:empty:before {
-            content: attr(placeholder);
-            color: #A0AEC0;
             pointer-events: none;
+            font-size: 1.25rem;
         }
 
-        /* ===== IMAGE UPLOAD ===== */
+        select.form-control {
+            appearance: none;
+            cursor: pointer;
+            padding-right: 2.5rem;
+        }
+
+        /* ===== CURRENT IMAGE STYLES ===== */
         .current-image-container {
             background: var(--color-light);
             border-radius: 12px;
             padding: 1.5rem;
             margin: 1rem 0;
             border: 2px solid var(--color-border);
-            transition: all 0.3s ease;
-        }
-
-        .current-image-container.removing {
-            opacity: 0.5;
-            pointer-events: none;
-            background: rgba(229, 62, 62, 0.05);
         }
 
         .current-image-title {
@@ -468,7 +314,6 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 1rem;
         }
 
         .current-image-title svg {
@@ -490,18 +335,12 @@
             overflow: hidden;
             border: 3px solid white;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            flex-shrink: 0;
         }
 
         .current-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .current-image:hover img {
-            transform: scale(1.05);
         }
 
         .image-info {
@@ -520,33 +359,6 @@
             color: var(--color-medium);
             font-size: 0.875rem;
             margin-bottom: 1rem;
-        }
-
-        .remove-image-btn {
-            background: rgba(229, 62, 62, 0.1);
-            color: var(--color-danger);
-            border: 2px solid var(--color-danger);
-            padding: 0.75rem 1.25rem;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            font-weight: 600;
-        }
-
-        .remove-image-btn:hover:not(:disabled) {
-            background: var(--color-danger);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
-        }
-
-        .remove-image-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
         }
 
         /* ===== FILE UPLOAD ===== */
@@ -579,13 +391,6 @@
         .file-label:hover {
             border-color: var(--color-primary);
             background: rgba(29, 84, 108, 0.05);
-            transform: translateY(-2px);
-        }
-
-        .file-label.dragover {
-            border-color: var(--color-accent);
-            background: rgba(42, 157, 143, 0.1);
-            border-style: solid;
         }
 
         .file-icon {
@@ -597,11 +402,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.3s ease;
-        }
-
-        .file-label:hover .file-icon {
-            transform: scale(1.05);
         }
 
         .file-icon svg {
@@ -626,21 +426,12 @@
         /* ===== IMAGE PREVIEW ===== */
         .preview-container {
             margin-top: 1rem;
-            animation: fadeIn 0.3s ease;
         }
 
         .preview-title {
             font-weight: 600;
             color: var(--color-medium);
             margin-bottom: 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .preview-title svg {
-            width: 18px;
-            height: 18px;
         }
 
         .image-preview {
@@ -650,11 +441,6 @@
             object-fit: cover;
             border: 3px solid white;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .image-preview:hover {
-            transform: scale(1.02);
         }
 
         /* ===== BUTTONS ===== */
@@ -693,10 +479,6 @@
             box-shadow: 0 6px 20px rgba(29, 84, 108, 0.4);
         }
 
-        .btn-submit:active {
-            transform: translateY(0);
-        }
-
         .btn-cancel {
             background: white;
             color: var(--color-medium);
@@ -714,38 +496,6 @@
             height: 20px;
         }
 
-        /* ===== LOADING STATE ===== */
-        .btn.loading {
-            position: relative;
-            color: transparent;
-        }
-
-        .btn.loading::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 0.8s linear infinite;
-        }
-
-        .btn-cancel.loading::after {
-            border: 2px solid rgba(113, 128, 150, 0.3);
-            border-top-color: var(--color-medium);
-        }
-
-        @keyframes spin {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
         /* ===== RESPONSIVE DESIGN ===== */
         @media (max-width: 768px) {
             .container {
@@ -755,15 +505,6 @@
 
             .section-card {
                 padding: 1.75rem;
-            }
-
-            .section-title-wrapper {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .edit-indicator {
-                margin-left: 0;
             }
 
             .radio-group {
@@ -791,83 +532,6 @@
             .btn {
                 width: 100%;
             }
-
-            .editor-content {
-                min-height: 250px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .section-card {
-                padding: 1.5rem;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .form-label {
-                font-size: 1rem;
-            }
-
-            .form-control {
-                padding: 0.875rem 1rem;
-            }
-
-            .file-label {
-                padding: 1.5rem;
-            }
-
-            .file-icon {
-                width: 48px;
-                height: 48px;
-            }
-
-            .image-preview {
-                width: 100%;
-                height: 200px;
-            }
-        }
-
-        /* ===== UTILITY CLASSES ===== */
-        .hidden {
-            display: none !important;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mt-1 {
-            margin-top: 0.5rem;
-        }
-
-        .mt-2 {
-            margin-top: 1rem;
-        }
-
-        .mt-3 {
-            margin-top: 1.5rem;
-        }
-
-        .mt-4 {
-            margin-top: 2rem;
-        }
-
-        .mb-1 {
-            margin-bottom: 0.5rem;
-        }
-
-        .mb-2 {
-            margin-bottom: 1rem;
-        }
-
-        .mb-3 {
-            margin-bottom: 1.5rem;
-        }
-
-        .mb-4 {
-            margin-bottom: 2rem;
         }
     </style>
 
@@ -887,18 +551,31 @@
 
             <!-- Success Alert -->
             @if (session('success'))
-                <div class="alert alert-success" style="margin-bottom: 2rem;">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="alert-icon" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
+                <div class="alert alert-success">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
                     {{ session('success') }}
                 </div>
             @endif
 
+            <!-- Error Messages -->
+            @if ($errors->any())
+                <div class="alert alert-error">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <strong>Please fix the following errors:</strong>
+                    <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <!-- Form -->
-            <form action="{{ route('admin.news.update', $news) }}" method="POST" enctype="multipart/form-data"
-                id="newsForm">
+            <form action="{{ route('admin.news.update', $news) }}" method="POST" enctype="multipart/form-data" id="newsForm">
                 @csrf
                 @method('PUT')
 
@@ -924,17 +601,47 @@
                     @enderror
                 </div>
 
+                <!-- Category Field -->
+                <div class="form-group">
+                    <label for="category_id" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                        Category
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="category_id" name="category_id" class="form-control @error('category_id') error @enderror">
+                            <option value="">Select Category (Optional)</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" {{ old('category_id', $news->category_id) == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @error('category_id')
+                        <div class="error-message">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
                 <!-- Description Field -->
                 <div class="form-group">
                     <label for="description" class="form-label required">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h7" />
+                                d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                         </svg>
-                        Short Description
+                        Article Content
                     </label>
                     <textarea id="description" name="description" class="form-control textarea @error('description') error @enderror"
-                        placeholder="Provide a brief summary of the article..." rows="3" required>{{ old('description', $news->description) }}</textarea>
+                        placeholder="Write your article content here..." rows="8" required>{{ old('description', $news->description) }}</textarea>
                     @error('description')
                         <div class="error-message">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -944,6 +651,198 @@
                             {{ $message }}
                         </div>
                     @enderror
+                </div>
+
+                <!-- Publish Date Field -->
+                <div class="form-group">
+                    <label for="publish_date" class="form-label required">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Publish Date
+                    </label>
+                    <input type="date" id="publish_date" name="publish_date"
+                        class="form-control @error('publish_date') error @enderror"
+                        value="{{ old('publish_date', $news->publish_date->format('Y-m-d')) }}" required>
+                    @error('publish_date')
+                        <div class="error-message">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
+                <!-- Image Upload Field -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Featured Image
+                    </label>
+
+                    <!-- Current Image -->
+                    @if ($news->image_url)
+                        <div class="current-image-container">
+                            <div class="current-image-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                Current Image
+                            </div>
+                            <div class="current-image-wrapper">
+                                <div class="current-image">
+                                    <img src="{{ Storage::url($news->image_url) }}" alt="{{ $news->title }}">
+                                </div>
+                                <div class="image-info">
+                                    <div class="image-name">{{ $news->image_name ?? 'Current featured image' }}</div>
+                                    <div class="image-size">
+                                        {{ basename($news->image_url) }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+                    <!-- New Image Upload -->
+                    <div class="file-input-container">
+                        <input type="file" id="image" name="image" class="file-input" accept="image/*"
+                            onchange="previewImage(this)">
+                        <label for="image" class="file-label" id="fileLabel">
+                            <div class="file-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                </svg>
+                            </div>
+                            <div class="file-text">
+                                {{ $news->image_url ? 'Change Image' : 'Upload Featured Image' }}
+                            </div>
+                            <div class="file-subtext">Click to browse or drag & drop<br>Recommended: 1200×630px, JPG/PNG/WebP, Max 5MB</div>
+                        </label>
+                    </div>
+                    @error('image')
+                        <div class="error-message">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{ $message }}
+                        </div>
+                    @enderror
+                    
+                    <!-- Image Name Field -->
+                    <div style="margin-top: 1rem;">
+                        <label for="image_name" class="form-label">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            Image Name (Optional)
+                        </label>
+                        <input type="text" id="image_name" name="image_name"
+                            class="form-control @error('image_name') error @enderror"
+                            value="{{ old('image_name', $news->image_name) }}"
+                            placeholder="Enter custom name for the image...">
+                        @error('image_name')
+                            <div class="error-message">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    
+                    <div id="imagePreview" class="preview-container" style="display: none;">
+                        <p class="preview-title">New Image Preview:</p>
+                        <img id="previewImage" class="image-preview" alt="Image preview">
+                    </div>
+                </div>
+
+                <!-- Image Keywords Field -->
+                <div class="form-group">
+                    <label for="image_keywords" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                        </svg>
+                        Image Keywords (Optional)
+                    </label>
+                    <input type="text" id="image_keywords" name="image_keywords"
+                        class="form-control @error('image_keywords') error @enderror"
+                        value="{{ old('image_keywords', $news->image_keywords) }}"
+                        placeholder="Comma-separated keywords for the image...">
+                    @error('image_keywords')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                    <p class="form-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Leave blank to auto-generate from title
+                    </p>
+                </div>
+
+                <!-- News Keywords Field -->
+                <div class="form-group">
+                    <label for="news_keywords" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                        </svg>
+                        Article Keywords (Optional)
+                    </label>
+                    <input type="text" id="news_keywords" name="news_keywords"
+                        class="form-control @error('news_keywords') error @enderror"
+                        value="{{ old('news_keywords', $news->news_keywords) }}"
+                        placeholder="Comma-separated keywords for SEO...">
+                    @error('news_keywords')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                    <p class="form-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Leave blank to auto-generate from title
+                    </p>
+                </div>
+
+                <!-- Meta Description Field -->
+                <div class="form-group">
+                    <label for="meta_description" class="form-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Meta Description (Optional)
+                    </label>
+                    <textarea id="meta_description" name="meta_description" 
+                        class="form-control textarea @error('meta_description') error @enderror"
+                        placeholder="Brief description for search engines (max 160 characters)..."
+                        rows="3" maxlength="160">{{ old('meta_description', $news->meta_description) }}</textarea>
+                    @error('meta_description')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
+                    <p class="form-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Leave blank to auto-generate from content
+                    </p>
                 </div>
 
                 <!-- Status Field -->
@@ -974,127 +873,6 @@
                             {{ $message }}
                         </div>
                     @enderror
-                    <p class="form-text">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Draft: Save for later | Published: Live on site | Archived: Hide from public view
-                    </p>
-                </div>
-
-                <!-- Publish Date Field -->
-                <div class="form-group">
-                    <label for="publish_date" class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        Publish Date
-                    </label>
-                    <input type="date" id="publish_date" name="publish_date"
-                        class="form-control @error('publish_date') error @enderror"
-                        value="{{ old('publish_date', $news->publish_date->format('Y-m-d')) }}" required>
-                    @error('publish_date')
-                        <div class="error-message">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            {{ $message }}
-                        </div>
-                    @enderror
-                    <p class="form-text">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Choose when this article should be published (if status is "Published")
-                    </p>
-                </div>
-
-                <!-- Image Upload Field -->
-                <div class="form-group">
-                    <label class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        Featured Image
-                    </label>
-
-                    <!-- Current Image -->
-                    @if ($news->image_url)
-                        <div class="current-image-container" id="currentImageContainer">
-                            <div class="current-image-title">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                </svg>
-                                Current Image
-                            </div>
-                            <div class="current-image-wrapper">
-                                <div class="current-image">
-                                    <img src="{{ Storage::url($news->image_url) }}" alt="{{ $news->title }}">
-                                </div>
-                                <div class="image-info">
-                                    <div class="image-name">Current featured image</div>
-                                    <div class="image-size">
-                                        {{ basename($news->image_url) }}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-
-                    <!-- New Image Upload -->
-                    <div class="file-input-container">
-                        <input type="file" id="image" name="image" class="file-input" accept="image/*"
-                            onchange="previewImage(this)">
-                        <label for="image_url" class="file-label" id="fileLabel">
-                            <div class="file-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                                </svg>
-                            </div>
-                            <div class="file-text">
-                                {{ $news->image_url ? 'Change Image' : 'Upload Featured Image' }}
-                            </div>
-                            <div class="file-subtext">
-                                Click to browse or drag & drop<br>
-                                Recommended: 1200×630px, JPG/PNG/WebP
-                            </div>
-                        </label>
-                    </div>
-                    @error('image_url')
-                        <div class="error-message">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            {{ $message }}
-                        </div>
-                    @enderror
-                    <div id="imagePreview" class="preview-container" style="display: none;">
-                        <p class="preview-title">New Image Preview:</p>
-                        <img id="previewImage" class="image-preview" alt="Image preview">
-                    </div>
-                    <p class="form-text">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        {{ $news->image_url ? 'Upload a new image to replace the current one' : 'Optional: A featured image makes your article more engaging' }}
-                    </p>
                 </div>
 
                 <!-- Buttons -->
@@ -1117,217 +895,200 @@
                     </button>
                 </div>
             </form>
-
         </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize base functionality from create page
-            const createScripts = {
-                initRadioButtons: function() {
-                    document.querySelectorAll('.radio-item').forEach(item => {
-                        item.addEventListener('click', function() {
-                            document.querySelectorAll('.radio-item').forEach(r => r
-                                .classList.remove('selected'));
-                            this.classList.add('selected');
-                            const radio = this.querySelector('.radio-toggle');
-                            if (radio) radio.checked = true;
-                        });
-                    });
-                },
+            // Radio button selection
+            document.querySelectorAll('.radio-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.radio-item').forEach(r => r.classList.remove('selected'));
+                    this.classList.add('selected');
+                    const radio = this.querySelector('.radio-toggle');
+                    if (radio) radio.checked = true;
+                });
+            });
 
-                initEditor: function() {
-                    const editor = document.getElementById('content');
-                    const contentInput = document.getElementById('contentInput');
+            // Character counter for meta description
+            const metaInput = document.getElementById('meta_description');
+            const metaCounter = document.createElement('div');
+            metaCounter.className = 'form-text';
+            metaCounter.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="14" height="14">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="metaCharCount">0</span>/160 characters
+            `;
+            metaInput.parentNode.insertBefore(metaCounter, metaInput.nextElementSibling);
 
-                    // Initialize editor content
-                    editor.innerHTML = contentInput.value;
+            function updateMetaCharCount() {
+                const charCount = metaInput.value.length;
+                const charCountElement = document.getElementById('metaCharCount');
+                charCountElement.textContent = charCount;
+                
+                if (charCount > 160) {
+                    charCountElement.style.color = 'var(--color-danger)';
+                } else if (charCount > 140) {
+                    charCountElement.style.color = 'var(--color-warning)';
+                } else {
+                    charCountElement.style.color = 'inherit';
+                }
+            }
 
-                    editor.addEventListener('input', function() {
-                        contentInput.value = this.innerHTML;
-                    });
+            updateMetaCharCount();
+            metaInput.addEventListener('input', updateMetaCharCount);
 
-                    // Editor toolbar buttons
-                    const editorButtons = document.querySelectorAll('.editor-button');
-                    editorButtons.forEach(button => {
-                        button.addEventListener('click', function(e) {
-                            e.preventDefault();
-                            const command = this.dataset.command;
+            // Form validation
+            const form = document.getElementById('newsForm');
+            const submitBtn = document.getElementById('submitBtn');
 
-                            if (command === 'createLink') {
-                                const url = prompt('Enter the URL:');
-                                if (url) {
-                                    document.execCommand(command, false, url);
-                                }
-                            } else {
-                                document.execCommand(command, false, null);
-                            }
-                            editor.focus();
-                            contentInput.value = editor.innerHTML;
-                        });
-                    });
-                },
+            form.addEventListener('submit', function(e) {
+                // Validate required fields
+                const requiredFields = form.querySelectorAll('[required]');
+                let isValid = true;
 
-                initFileUpload: function() {
-                    const fileLabel = document.getElementById('fileLabel');
-                    const fileInput = document.getElementById('image_url');
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.classList.add('error');
+                        isValid = false;
 
-                    ['dragenter', 'dragover'].forEach(event => {
-                        fileLabel.addEventListener(event, function(e) {
-                            e.preventDefault();
-                            this.classList.add('dragover');
-                        });
-                    });
-
-                    ['dragleave', 'drop'].forEach(event => {
-                        fileLabel.addEventListener(event, function(e) {
-                            e.preventDefault();
-                            this.classList.remove('dragover');
-                        });
-                    });
-
-                    fileLabel.addEventListener('drop', function(e) {
-                        e.preventDefault();
-                        const files = e.dataTransfer.files;
-                        if (files.length > 0) {
-                            fileInput.files = files;
-                            window.previewImage(fileInput);
+                        if (!field.nextElementSibling?.classList.contains('error-message')) {
+                            const errorDiv = document.createElement('div');
+                            errorDiv.className = 'error-message';
+                            errorDiv.innerHTML = `
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                This field is required
+                            `;
+                            field.parentNode.insertBefore(errorDiv, field.nextSibling);
                         }
-                    });
-                },
-
-                initFormValidation: function() {
-                    const form = document.getElementById('newsForm');
-                    const submitBtn = document.getElementById('submitBtn');
-
-                    form.addEventListener('submit', function(e) {
-                        const contentInput = document.getElementById('contentInput');
-                        const editor = document.getElementById('content');
-                        contentInput.value = editor.innerHTML;
-
-                        const requiredFields = form.querySelectorAll('[required]');
-                        let isValid = true;
-
-                        requiredFields.forEach(field => {
-                            if (!field.value.trim()) {
-                                field.classList.add('error');
-                                isValid = false;
-
-                                if (!field.nextElementSibling?.classList.contains(
-                                        'error-message')) {
-                                    const errorDiv = document.createElement('div');
-                                    errorDiv.className = 'error-message';
-                                    errorDiv.innerHTML = `
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    This field is required
-                                `;
-                                    field.parentNode.insertBefore(errorDiv, field
-                                        .nextSibling);
-                                }
-                            } else {
-                                field.classList.remove('error');
-                                const errorMsg = field.nextElementSibling;
-                                if (errorMsg && errorMsg.classList.contains(
-                                        'error-message')) {
-                                    errorMsg.remove();
-                                }
-                            }
-                        });
-
-                        if (!isValid) {
-                            e.preventDefault();
-                            const firstError = form.querySelector('.error');
-                            if (firstError) {
-                                firstError.scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'center'
-                                });
-                            }
-                        } else {
-                            submitBtn.classList.add('loading');
-                            submitBtn.disabled = true;
+                    } else {
+                        field.classList.remove('error');
+                        const errorMsg = field.nextElementSibling;
+                        if (errorMsg && errorMsg.classList.contains('error-message')) {
+                            errorMsg.remove();
                         }
-                    });
-
-                    form.querySelectorAll('[required]').forEach(field => {
-                        field.addEventListener('input', function() {
-                            if (this.value.trim()) {
-                                this.classList.remove('error');
-                                const errorMsg = this.nextElementSibling;
-                                if (errorMsg && errorMsg.classList.contains(
-                                        'error-message')) {
-                                    errorMsg.remove();
-                                }
-                            }
-                        });
-                    });
-                },
-            };
-
-            // Initialize create page scripts
-            createScripts.initRadioButtons();
-            createScripts.initEditor();
-            createScripts.initFileUpload();
-            createScripts.initFormValidation();
-
-            // EDIT PAGE SPECIFIC FUNCTIONALITY
-
-            // Remove Image Button
-            const removeImageBtn = document.getElementById('removeImageBtn');
-            const removeImageInput = document.getElementById('removeImage');
-            const currentImageContainer = document.getElementById('currentImageContainer');
-
-            if (removeImageBtn) {
-                removeImageBtn.addEventListener('click', function() {
-                    if (confirm('Are you sure you want to remove the current image?')) {
-                        removeImageInput.value = '1';
-                        currentImageContainer.style.opacity = '0.5';
-                        currentImageContainer.style.pointerEvents = 'none';
-                        this.innerHTML = `
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                        </svg>
-                        Image will be removed
-                    `;
-                        this.disabled = true;
-                        this.style.cursor = 'not-allowed';
                     }
                 });
-            }
-            const modalCancel = document.getElementById('modalCancel');
-            const modalConfirm = document.getElementById('modalConfirm');
 
+                // Validate image file if uploaded
+                const imageInput = document.getElementById('image');
+                if (imageInput.files.length > 0) {
+                    const file = imageInput.files[0];
+                    const maxSize = 5 * 1024 * 1024; // 5MB
+                    
+                    if (file.size > maxSize) {
+                        alert('Image size must be less than 5MB');
+                        isValid = false;
+                    }
+                }
 
-            if (modalCancel) {
-                modalCancel.addEventListener('click', function() {
-                    document.body.style.overflow = '';
+                // Validate meta description length
+                if (metaInput.value.length > 160) {
+                    alert('Meta description must be 160 characters or less');
+                    metaInput.focus();
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    e.preventDefault();
+                    const firstError = form.querySelector('.error');
+                    if (firstError) {
+                        firstError.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }
+                } else {
+                    submitBtn.classList.add('loading');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Updating...';
+                }
+            });
+
+            // Real-time validation
+            form.querySelectorAll('[required]').forEach(field => {
+                field.addEventListener('input', function() {
+                    if (this.value.trim()) {
+                        this.classList.remove('error');
+                        const errorMsg = this.nextElementSibling;
+                        if (errorMsg && errorMsg.classList.contains('error-message')) {
+                            errorMsg.remove();
+                        }
+                    }
                 });
-            }
+            });
 
-            if (modalConfirm) {
-                modalConfirm.addEventListener('click', function(e) {
-                    this.innerHTML = 'Deleting...';
-                    this.disabled = true;
-                    // Form will submit normally
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('publish_date').min = today;
+            
+            // Validate publish date
+            const publishDateInput = document.getElementById('publish_date');
+            publishDateInput.addEventListener('change', function() {
+                if (this.value < today) {
+                    alert('Publish date cannot be in the past');
+                    this.value = today;
+                }
+            });
+
+            // Auto-fill image name from filename
+            const imageInput = document.getElementById('image');
+            const imageNameInput = document.getElementById('image_name');
+            
+            imageInput.addEventListener('change', function() {
+                if (this.files.length > 0 && !imageNameInput.value.trim()) {
+                    const fileName = this.files[0].name.replace(/\.[^/.]+$/, "");
+                    imageNameInput.value = fileName;
+                }
+            });
+
+            // Drag and drop for file upload
+            const fileLabel = document.getElementById('fileLabel');
+
+            ['dragenter', 'dragover'].forEach(event => {
+                fileLabel.addEventListener(event, function(e) {
+                    e.preventDefault();
+                    this.classList.add('dragover');
                 });
-            }
+            });
+
+            ['dragleave', 'drop'].forEach(event => {
+                fileLabel.addEventListener(event, function(e) {
+                    e.preventDefault();
+                    this.classList.remove('dragover');
+                });
+            });
+
+            fileLabel.addEventListener('drop', function(e) {
+                e.preventDefault();
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    imageInput.files = files;
+                    previewImage(imageInput);
+                }
+            });
 
             // Warn user about unsaved changes
             let formChanged = false;
-            const form = document.getElementById('newsForm');
-
-            // Track form changes
-            const formInputs = form.querySelectorAll('input, textarea, select, [contenteditable]');
+            const formInputs = form.querySelectorAll('input, textarea, select');
+            
             formInputs.forEach(input => {
-                if (input.hasAttribute('contenteditable')) {
-                    input.addEventListener('input', () => formChanged = true);
-                } else {
-                    input.addEventListener('input', () => formChanged = true);
-                    input.addEventListener('change', () => formChanged = true);
-                }
+                const originalValue = input.value;
+                
+                input.addEventListener('input', () => {
+                    if (input.value !== originalValue) {
+                        formChanged = true;
+                    }
+                });
+                
+                input.addEventListener('change', () => {
+                    if (input.value !== originalValue) {
+                        formChanged = true;
+                    }
+                });
             });
 
             window.addEventListener('beforeunload', function(e) {
@@ -1337,49 +1098,54 @@
                 }
             });
 
-            // Reset formChanged on submit
             form.addEventListener('submit', function() {
                 formChanged = false;
             });
         });
 
         // Image preview function
-        window.previewImage = function(input) {
+        function previewImage(input) {
             const preview = document.getElementById('previewImage');
             const previewContainer = document.getElementById('imagePreview');
             const fileLabel = document.getElementById('fileLabel');
 
             if (input.files && input.files[0]) {
+                const file = input.files[0];
+                
+                // Check file size
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB');
+                    input.value = '';
+                    return;
+                }
+                
+                // Check file type
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                if (!validTypes.includes(file.type)) {
+                    alert('Please upload a valid image file (JPG, PNG, GIF, WebP)');
+                    input.value = '';
+                    return;
+                }
+
                 const reader = new FileReader();
 
                 reader.onload = function(e) {
                     preview.src = e.target.result;
                     previewContainer.style.display = 'block';
 
-                    // Update file label
                     fileLabel.querySelector('.file-text').textContent = 'Change Image';
-                    fileLabel.querySelector('.file-subtext').textContent = input.files[0].name;
-                    fileLabel.querySelector('.file-icon').innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                `;
+                    fileLabel.querySelector('.file-subtext').innerHTML = 
+                        `${file.name}<br>${(file.size / 1024 / 1024).toFixed(2)} MB`;
+                        
+                    const imageNameInput = document.getElementById('image_name');
+                    if (!imageNameInput.value.trim()) {
+                        const fileName = file.name.replace(/\.[^/.]+$/, "");
+                        imageNameInput.value = fileName;
+                    }
                 }
 
-                reader.readAsDataURL(input.files[0]);
+                reader.readAsDataURL(file);
             }
-        };
-
-        // Set minimum date to today for publish date
-        // document.getElementById('publish_date').min = new Date().toISOString().split('T')[0];
-        document.getElementById('publish_date').addEventListener('change', function() {
-            if (this.value) {
-                const today = new Date().toISOString().split('T')[0];
-                if (this.value < today) {
-                    alert('Publish date cannot be in the past. Please select today or a future date.');
-                    this.value = today;
-                }
-            }
-        });
+        }
     </script>
 @endsection

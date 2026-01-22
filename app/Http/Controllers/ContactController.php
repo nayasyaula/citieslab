@@ -5,31 +5,20 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Contact;
 use App\Models\Hero;
-use App\Models\Navigation;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class ContactController extends Controller
 {
-    /**
-     * Show the form for editing contact page.
-     */
     public function edit()
     {
-        // Get contact data from database or config
         $contactData = Contact::first();
 
         return view('auth.contact', compact('contactData'));
     }
 
-    /**
-     * Update the contact page.
-     */
     public function update(Request $request)
     {
         $validated = $request->validate([
-            'hero_title' => 'required|string|max:255',
-            'hero_background' => 'nullable|image|max:5120',
             'address_line1' => 'required|string|max:255',
             'address_line2' => 'required|string|max:255',
             'email_primary' => 'required|email|max:255',
@@ -40,17 +29,24 @@ class ContactController extends Controller
             'social_media.*.name' => 'required|string|max:100',
             'social_media.*.handle' => 'required|string|max:100',
             'social_media.*.url' => 'required|url|max:500',
+            'map_embed_url' => 'nullable|url',
+            'latitude' => 'nullable|string',
+            'longitude' => 'nullable|string',
         ]);
 
+        // Get or create contact data
         $contactData = Contact::first();
-
-        // Handle file upload
-        if ($request->hasFile('hero_background')) {
-            $path = $request->file('hero_background')->store('contact/hero', 'public');
-            $validated['hero_background'] = $path;
+        if (!$contactData) {
+            $contactData = new Contact();
         }
 
-        $contactData->update($validated);
+        // Convert social media array to JSON for storage
+        if (isset($validated['social_media'])) {
+            $validated['social_media'] = json_encode($validated['social_media']);
+        }
+
+        $contactData->fill($validated);
+        $contactData->save();
 
         return back()->with('success', 'Contact page updated successfully!');
     }
@@ -60,6 +56,6 @@ class ContactController extends Controller
 
         $contactData = Contact::first();
 
-        return view('contact', compact('contactHero','contactData'));
+        return view('contact', compact('contactHero', 'contactData'));
     }
 }

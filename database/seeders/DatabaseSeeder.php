@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             NavigationSeeder::class,
+            CategorySeeder::class,
             FooterSeeder::class,
             HomeSeeder::class,
             AboutSeeder::class,
@@ -20,6 +21,7 @@ class DatabaseSeeder extends Seeder
             NewsSeeder::class,
             EventSeeder::class,
             VideoSeeder::class,
+            PermissionSeeder::class,
         ]);
     }
 }
