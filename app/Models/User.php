@@ -3,14 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends Authenticatable
 {
     use HasFactory, Notifiable, SoftDeletes;
+
+    // Tambahkan konstanta ROLES di sini
+    const ROLES = [
+        'super_admin' => 'Super Admin',
+        'admin' => 'Admin',
+        'editor' => 'Editor',
+        'author' => 'Author',
+    ];
 
     /**
      * The attributes that are mass assignable.
@@ -23,7 +30,6 @@ class User extends Authenticatable
         'password',
         'role',
         'is_active',
-        'email_verified_at',
     ];
 
     /**
@@ -48,16 +54,47 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the role constants
+     * Cek apakah user adalah super admin.
      */
-    const ROLE_SUPER_ADMIN = 'super_admin';
-    const ROLE_ADMIN = 'admin';
-    const ROLE_EDITOR = 'editor';
-    const ROLE_AUTHOR = 'author';
-    const ROLE_USER = 'user';
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'super_admin';
+    }
 
     /**
-     * Scope a query to only include active users.
+     * Cek apakah user adalah admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin' || $this->isSuperAdmin();
+    }
+
+    /**
+     * Cek apakah user adalah editor.
+     */
+    public function isEditor(): bool
+    {
+        return $this->role === 'editor' || $this->isAdmin();
+    }
+
+    /**
+     * Cek apakah user adalah author.
+     */
+    public function isAuthor(): bool
+    {
+        return $this->role === 'author' || $this->isEditor();
+    }
+
+    /**
+     * Scope untuk filter berdasarkan role.
+     */
+    public function scopeRole($query, $role)
+    {
+        return $query->where('role', $role);
+    }
+
+    /**
+     * Scope untuk user yang aktif.
      */
     public function scopeActive($query)
     {
@@ -65,124 +102,36 @@ class User extends Authenticatable
     }
 
     /**
-     * Scope a query to only include users with a specific role.
+     * Scope untuk user yang tidak aktif.
      */
-    public function scopeByRole($query, $role)
+    public function scopeInactive($query)
     {
-        return $query->where('role', $role);
+        return $query->where('is_active', false);
     }
 
     /**
-     * Check if user has a specific role
+     * Mendapatkan nama role yang lebih readable.
      */
-    public function hasRole($role): bool
+    public function getRoleNameAttribute()
     {
-        return $this->role === $role;
+        return self::ROLES[$this->role] ?? $this->role;
     }
 
     /**
-     * Check if user has any of the given roles
+     * Mendapatkan daftar roles untuk dropdown.
      */
+    public static function getRoles()
+    {
+        return self::ROLES;
+    }
+
     public function hasAnyRole(array $roles): bool
     {
         return in_array($this->role, $roles);
     }
 
-    /**
-     * Check if user is active
-     */
-    public function isActive(): bool
+    public function hasRole($role): bool
     {
-        return $this->is_active;
-    }
-
-    /**
-     * Check if user has a specific permission
-     */
-    public function hasPermission($permissionSlug): bool
-    {
-        // Super admin has all permissions
-        if ($this->hasRole('super_admin')) {
-            return true;
-        }
-
-        // Check if user's role has the permission
-        $role = Role::where('slug', $this->role)->first();
-        
-        return $role ? $role->hasPermission($permissionSlug) : false;
-    }
-
-    /**
-     * Check if user has any of the given permissions
-     */
-    public function hasAnyPermission(array $permissionSlugs): bool
-    {
-        // Super admin has all permissions
-        if ($this->hasRole('super_admin')) {
-            return true;
-        }
-
-        // Check if user's role has any of the permissions
-        $role = Role::where('slug', $this->role)->first();
-        
-        return $role ? $role->hasAnyPermission($permissionSlugs) : false;
-    }
-
-    /**
-     * Check if user has all of the given permissions
-     */
-    public function hasAllPermissions(array $permissionSlugs): bool
-    {
-        // Super admin has all permissions
-        if ($this->hasRole('super_admin')) {
-            return true;
-        }
-
-        foreach ($permissionSlugs as $permission) {
-            if (!$this->hasPermission($permission)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * Get user's permissions
-     */
-    public function getPermissionsAttribute()
-    {
-        $role = Role::where('slug', $this->role)->first();
-        return $role ? $role->permissions : collect();
-    }
-
-    /**
-     * Get user's role model
-     */
-    public function getRoleAttribute()
-    {
-        return Role::where('slug', $this->attributes['role'])->first();
-    }
-
-    /**
-     * Get all available roles
-     */
-    public static function getRoles(): array
-    {
-        return [
-            self::ROLE_SUPER_ADMIN => 'Super Admin',
-            self::ROLE_ADMIN => 'Admin',
-            self::ROLE_EDITOR => 'Editor',
-            self::ROLE_AUTHOR => 'Author',
-            self::ROLE_USER => 'User',
-        ];
-    }
-
-    /**
-     * Format role name for display
-     */
-    public function getFormattedRoleAttribute(): string
-    {
-        return ucfirst(str_replace('_', ' ', $this->role));
+        return $this->role === $role;
     }
 }

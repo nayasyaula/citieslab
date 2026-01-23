@@ -94,7 +94,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -197,7 +197,7 @@
         }
 
         .news-table thead {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .news-table th {
@@ -353,7 +353,7 @@
         }
 
         .add-new-btn {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             padding: 0.75rem 1.5rem;
             border-radius: 10px;

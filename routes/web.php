@@ -76,8 +76,8 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
     Route::get('/about/edit', [AboutController::class, 'edit'])->name('admin.about.edit');
-Route::post('/about/introduction', [AboutController::class, 'updateIntroduction'])->name('admin.about.update-introduction');
-Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->name('admin.about.update-foundation');
+    Route::post('/about/introduction', [AboutController::class, 'updateIntroduction'])->name('admin.about.update-introduction');
+    Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->name('admin.about.update-foundation');
     // Activities CRUD
     Route::get('/activities/{id}', [AboutController::class, 'getActivity'])->name('admin.activities.show');
     Route::post('/activities', [AboutController::class, 'storeActivity'])->name('admin.activities.store');
@@ -111,13 +111,13 @@ Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->
         Route::delete('/{news}', [NewsController::class, 'destroy'])->name('destroy');
     });
 
-    Route::get('/events', [EventController::class, 'index'])->name('admin.events.index');
+    Route::get('/admin/events', [EventController::class, 'index'])->name('admin.events.index');
     Route::get('/events/create', [EventController::class, 'create'])->name('admin.events.create');
     Route::post('/events', [EventController::class, 'store'])->name('admin.events.store');
     Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('admin.events.edit');
     Route::put('/events/{event}', [EventController::class, 'update'])->name('admin.events.update');
     Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('admin.events.destroy');
-    
+
     // AJAX routes
     Route::post('/events/{event}/rename-image', [EventController::class, 'renameImage'])->name('admin.events.rename-image');
     Route::post('/events/{event}/update-status', [EventController::class, 'updateStatus'])->name('admin.events.update-status');
@@ -166,15 +166,7 @@ Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->
 
     Route::put('/footer/update', [NavbarFooterController::class, 'updateFooter'])->name('admin.footer.update');
 
-    Route::get('/navbar-footer', [NavbarFooterController::class, 'edit'])->name('admin.navbar-footer.edit');    /*
-    |--------------------------------------------------------------------------
-    | NUA URL Management
-    |--------------------------------------------------------------------------
-    */
-    Route::prefix('admin/nua')->name('admin.nua.')->group(function () {
-        Route::get('/edit', [NuaController::class, 'edit'])->name('edit');
-        Route::put('/update', [NuaController::class, 'update'])->name('update');
-    });
+    Route::get('/navbar-footer', [NavbarFooterController::class, 'edit'])->name('admin.navbar-footer.edit');  
 
     Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -191,30 +183,16 @@ Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->
         });
     });
 
-     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
     Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
     Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
     Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
-     Route::resource('users', UserController::class);
+    Route::resource('users', UserController::class);
     Route::post('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])
         ->name('users.toggle-status');
-    Route::post('users/{user}/impersonate', [UserController::class, 'impersonate'])
-        ->name('users.impersonate')
-        ->middleware('permission:users.impersonate');
-    Route::post('stop-impersonating', [UserController::class, 'stopImpersonating'])
-        ->name('users.stop-impersonating');
-
-    // Role Management
-    Route::get('/role-permissions', [RolePermissionController::class, 'index'])->name('role-permissions.index');
-    Route::get('/role-permissions/{role}/edit', [RolePermissionController::class, 'edit'])->name('role-permissions.edit');
-    Route::post('/role-permissions/{role}', [RolePermissionController::class, 'update'])->name('role-permissions.update');
-    Route::post('/role-permissions', [RolePermissionController::class, 'store'])->name('role-permissions.store');
-    Route::post('/role-permissions/{role}/update', [RolePermissionController::class, 'updateRole'])->name('role-permissions.update-role');
-    Route::delete('/role-permissions/{role}', [RolePermissionController::class, 'destroy'])->name('role-permissions.destroy');
-    Route::get('/role-permissions/{role}', [RolePermissionController::class, 'show'])->name('role-permissions.show');
 
     // Site Settings
     Route::get('/settings', [SiteSettingController::class, 'index'])->name('settings.index');
@@ -235,18 +213,15 @@ Route::get('/contact', [ContactController::class, 'show'])->name('contact.show')
 // News & Events
 Route::get('/news', [NewsController::class, 'indexPublic'])->name('news');
 Route::get('/news/{id}', [NewsController::class, 'showPublic'])->name('news.show');
-// Route::get('/events', [EventController::class, 'indexPublic'])->name('events');
+Route::get('/events', [EventController::class, 'indexPublic'])->name('events');
 Route::get('/events/{slug}', [EventController::class, 'showPublic'])->name('events.show');
 Route::get('/videos', [VideoController::class, 'index'])->name('videos.index');
 
 // Publications
-Route::get('/publications', [PublicationController::class, 'index'])->name('publications.index');
+Route::get('/publications', [PublicationController::class, 'indexPublic'])->name('publications.index');
 Route::get('/publications/{id}/preview', [PublicationController::class, 'preview'])->name('publications.preview');
 Route::get('/publications/{id}/download', [PublicationController::class, 'download'])->name('publications.download');
 Route::get('/publications/{id}/{slug?}', [PublicationController::class, 'show'])->name('publications.show');
-
-// API Routes
-Route::get('/api/nua/url', [NuaController::class, 'getUrl']);
 
 // routes/web.php (temporary route)
 Route::get('/fix-publication-urls', function () {

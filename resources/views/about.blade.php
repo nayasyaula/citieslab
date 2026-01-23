@@ -49,10 +49,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom,
-                    rgba(12, 43, 78, 0.9) 0%,
-                    rgba(12, 43, 78, 0.85) 50%,
-                    rgba(12, 43, 78, 0.95) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             z-index: 2;
         }
 
@@ -79,10 +76,7 @@
         .hero-divider {
             width: 100px;
             height: 4px;
-            background: linear-gradient(90deg,
-                    var(--color-accent) 0%,
-                    rgba(255, 255, 255, 0.8) 50%,
-                    var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             margin: 0 auto 2.5rem;
             border-radius: 2px;
             position: relative;
@@ -259,7 +253,7 @@
             left: 0;
             width: 80px;
             height: 4px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 2px;
         }
 
@@ -301,10 +295,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(to bottom,
-                    var(--color-primary) 0%,
-                    var(--color-accent) 50%,
-                    var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             background-size: 100% 200%;
             animation: gradientFlowVertical 3s ease infinite;
         }
@@ -390,7 +381,7 @@
             flex-shrink: 0;
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -485,10 +476,7 @@
             left: 0;
             width: 100%;
             height: 5px;
-            background: linear-gradient(90deg,
-                    var(--color-primary) 0%,
-                    var(--color-accent) 50%,
-                    var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             background-size: 200% 100%;
             animation: gradientFlow 3s ease infinite;
         }
@@ -621,8 +609,8 @@
         <!-- Background Image -->
         <div class="hero-bg"
             @if ($aboutHero && $aboutHero->hasImage()) style="background-image: url('{{ $aboutHero->image_url }}');"
-             @else
-                 style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);" @endif>
+            @else
+                 style="background: linear-gradient(135deg, var(--color-secondary) 100%);" @endif>
         </div>
 
         <!-- Floating Elements Animation -->

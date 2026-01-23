@@ -41,7 +41,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -240,7 +240,7 @@
             width: 56px;
             height: 56px;
             margin: 0 auto 1.25rem;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 14px;
             display: flex;
             align-items: center;
@@ -316,7 +316,7 @@
         }
 
         .btn-submit {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             box-shadow: 0 4px 15px rgba(29, 84, 108, 0.3);
         }

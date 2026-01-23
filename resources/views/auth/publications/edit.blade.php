@@ -46,7 +46,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -242,7 +242,7 @@
             width: 56px;
             height: 56px;
             margin: 0 auto 1.25rem;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 14px;
             display: flex;
             align-items: center;
@@ -453,7 +453,7 @@
         }
 
         .btn-submit {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
         }
@@ -675,38 +675,6 @@
                             </div>
                         @enderror
                     </div>
-
-                    <div class="form-group">
-                        <label class="form-label optional" for="badge_text">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                            </svg>
-                            Badge Text
-                        </label>
-                        <input type="text" class="form-control" id="badge_text" name="badge_text"
-                            value="{{ old('badge_text', $publication->badge_text) }}"
-                            placeholder="e.g., Featured, New, Research">
-                        <p class="form-text">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            Optional. Leave empty to remove badge
-                        </p>
-                        @error('badge_text')
-                            <div class="error-message">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.5 16.5c-.77.833.192 2.5 1.732 2.5z" />
-                                </svg>
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
                 </div>
 
                 <!-- Description -->
@@ -738,48 +706,6 @@
                             {{ $message }}
                         </div>
                     @enderror
-                </div>
-
-                <!-- Additional Publication Details -->
-                <div class="grid-3">
-                    <div class="form-group">
-                        <label class="form-label optional" for="author">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                            </svg>
-                            Author(s)
-                        </label>
-                        <input type="text" class="form-control" id="author" name="author"
-                            value="{{ old('author', $publication->author) }}" placeholder="e.g., John Doe, Jane Smith">
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label optional" for="publisher">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                            </svg>
-                            Publisher
-                        </label>
-                        <input type="text" class="form-control" id="publisher" name="publisher"
-                            value="{{ old('publisher', $publication->publisher) }}" placeholder="e.g., Springer, Elsevier">
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label optional" for="publication_date">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            Publication Date
-                        </label>
-                        <input type="date" class="form-control" id="publication_date" name="publication_date"
-                            value="{{ old('publication_date', $publication->publication_date ? $publication->publication_date->format('Y-m-d') : '') }}">
-                    </div>
                 </div>
 
                 <!-- Category and Status -->

@@ -16,8 +16,6 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('description');
-            $table->string('author')->nullable();
-            $table->string('publisher')->nullable();
             $table->date('publication_date')->nullable();
             $table->integer('pages')->nullable();
             $table->string('pdf_file')->nullable();

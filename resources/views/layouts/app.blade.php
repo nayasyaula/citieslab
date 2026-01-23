@@ -191,7 +191,7 @@
         /* Hero section untuk demo */
         .hero-section {
             height: 80vh;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -202,7 +202,7 @@
 
         /* Enhanced styling untuk footer */
         .footer-gradient {
-            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .footer-content {

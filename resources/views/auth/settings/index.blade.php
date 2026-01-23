@@ -49,7 +49,7 @@
             font-weight: 800;
             color: var(--primary-color);
             margin: 0 0 0.75rem;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -188,7 +188,7 @@
         }
 
         .live-preview-badge {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             padding: 0.25rem 0.75rem;
             border-radius: var(--radius-sm);
@@ -477,7 +477,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             box-shadow: var(--shadow-md);
         }

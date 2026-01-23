@@ -55,10 +55,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom,
-                    rgba(12, 43, 78, 0.9) 0%,
-                    rgba(12, 43, 78, 0.85) 50%,
-                    rgba(12, 43, 78, 0.95) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             z-index: 2;
         }
 
@@ -85,10 +82,7 @@
         .hero-divider {
             width: 100px;
             height: 4px;
-            background: linear-gradient(90deg,
-                    var(--color-accent) 0%,
-                    rgba(255, 255, 255, 0.8) 50%,
-                    var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             margin: 0 auto 2.5rem;
             border-radius: 2px;
             position: relative;
@@ -271,7 +265,7 @@
             transform: translateX(-50%);
             width: 80px;
             height: 4px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 2px;
         }
 
@@ -378,69 +372,6 @@
         .event-card:hover .card-image img,
         .video-card:hover .card-image img {
             transform: scale(1.1);
-        }
-
-        .card-badge {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            color: white;
-            padding: 0.5rem 1.25rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            z-index: 2;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-        }
-
-        .badge-research {
-            background: linear-gradient(135deg, var(--color-primary) 0%, #2A9D8F 100%);
-        }
-
-        .badge-announcement {
-            background: linear-gradient(135deg, #4299E1 0%, #3182CE 100%);
-        }
-
-        .badge-workshop {
-            background: linear-gradient(135deg, #ED8936 0%, #DD6B20 100%);
-        }
-
-        .badge-conference {
-            background: linear-gradient(135deg, #9F7AEA 0%, #805AD5 100%);
-        }
-
-        .badge-community {
-            background: linear-gradient(135deg, #38A169 0%, #2F855A 100%);
-        }
-
-        .news-card:hover .card-badge,
-        .event-card:hover .card-badge,
-        .video-card:hover .card-badge {
-            transform: scale(1.05);
-        }
-
-        .date-badge {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: rgba(255, 255, 255, 0.95);
-            color: var(--color-dark);
-            padding: 0.75rem 1rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            z-index: 2;
-            backdrop-filter: blur(10px);
-            border: 1px solid #E2E8F0;
-            transition: all 0.3s ease;
-        }
-
-        .event-card:hover .date-badge {
-            background: rgba(29, 84, 108, 0.95);
-            color: white;
-            transform: scale(1.05);
         }
 
         .play-button {
@@ -759,11 +690,6 @@
             cursor: not-allowed;
         }
 
-        .badge-upcoming {
-            background: linear-gradient(135deg, #38A169 0%, #68D391 100%);
-            color: white;
-        }
-
         .status-upcoming {
             color: #38A169;
             font-size: 0.85rem;
@@ -891,11 +817,6 @@
                                             <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
                                                 alt="{{ $item->title }}" loading="lazy">
                                         @endif
-                                        @if ($item->badge_text)
-                                            <div class="card-badge badge-{{ $item->badge_type ?? 'research' }}">
-                                                {{ $item->badge_text }}
-                                            </div>
-                                        @endif
                                     </div>
                                     <div class="card-content">
                                         <h3 class="card-title">{{ $item->title }}</h3>
@@ -932,7 +853,7 @@
                                         $item->publish_date && \Carbon\Carbon::parse($item->publish_date)->isFuture();
                                 @endphp
 
-                                <a href="{{ route('events.detail', $item->id) }}" class="event-card"
+                                <a href="{{ route('events.show', $item->id) }}" class="event-card"
                                     style="animation-delay: {{ 0.9 + $loop->index * 0.2 }}s;">
                                     <div class="card-image">
                                         @if ($item->image_url)
@@ -941,22 +862,6 @@
                                         @else
                                             <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
                                                 alt="{{ $item->title }}" loading="lazy">
-                                        @endif
-
-                                        @if ($item->publish_date)
-                                            <div class="date-badge">
-                                                {{ \Carbon\Carbon::parse($item->publish_date)->format('M d') }}
-                                            </div>
-                                        @endif
-
-                                        @if ($isUpcoming)
-                                            <div class="card-badge badge-upcoming">
-                                                UPCOMING
-                                            </div>
-                                        @elseif($item->badge_text)
-                                            <div class="card-badge badge-{{ $item->badge_type ?? 'workshop' }}">
-                                                {{ $item->badge_text }}
-                                            </div>
                                         @endif
                                     </div>
                                     <div class="card-content">

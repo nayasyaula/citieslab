@@ -69,7 +69,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-primary) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -326,7 +326,7 @@
         }
 
         .add-new-btn {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-primary) 100%);
             color: white;
             padding: 0.75rem 1.5rem;
             border-radius: 10px;

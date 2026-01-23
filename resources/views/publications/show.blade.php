@@ -15,7 +15,7 @@
         /* Hero Section for Publication Detail */
         .publication-detail-hero {
             position: relative;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             min-height: 400px;
             display: flex;
             align-items: center;
@@ -363,14 +363,14 @@
         }
 
         .btn-download {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
         }
 
         .btn-download:hover {
             transform: translateY(-3px);
             box-shadow: 0 15px 30px rgba(29, 84, 108, 0.25);
-            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .btn-view {
@@ -433,7 +433,7 @@
 
         /* External Link Section */
         .external-link-section {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             border-radius: 16px;
             padding: 2.5rem;

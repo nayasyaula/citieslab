@@ -1,115 +1,420 @@
 @extends('auth.layouts.app')
 
-@section('title', 'User Management - CITIESLAB')
-
 @section('content')
+<div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">User Management</h1>
+        <div>
+            <a href="{{ route('users.create') }}" class="add-new-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Add New User
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div class="alert-container">
+        @if(session('success'))
+        <div class="alert alert-success">
+            <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="alert-content">
+                <div class="alert-title">Success!</div>
+                <div class="alert-message">{{ session('success') }}</div>
+            </div>
+        </div>
+        @endif
+
+        @if(session('error'))
+        <div class="alert alert-error">
+            <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <div class="alert-content">
+                <div class="alert-title">Error!</div>
+                <div class="alert-message">{{ session('error') }}</div>
+            </div>
+        </div>
+        @endif
+
+        @if($errors->any())
+        <div class="alert alert-error">
+            <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <div class="alert-content">
+                <div class="alert-title">Please fix the following errors:</div>
+                <div class="alert-message">
+                    <ul>
+                        @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
+        @endif
+    </div>
+
+    <!-- Main Card -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2 class="section-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                </svg>
+                Users List
+            </h2>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-title">Total Users</div>
+                    <div class="stat-value">{{ $users->count() }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Active</div>
+                    <div class="stat-value active">{{ $users->where('is_active', true)->count() }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Inactive</div>
+                    <div class="stat-value inactive">{{ $users->where('is_active', false)->count() }}</div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="filter-section">
+            <div class="search-box">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+                <input type="text" class="search-input" placeholder="Search users by name or email..." id="searchInput">
+            </div>
+
+            <div class="filter-group">
+                <select class="filter-select" id="roleFilter">
+                    <option value="">All Roles</option>
+                    @foreach(\App\Models\User::ROLES as $key => $label)
+                    <option value="{{ $key }}">{{ $label }}</option>
+                    @endforeach
+                </select>
+
+                <select class="filter-select" id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button class="filter-btn" id="applyFilters">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                    </svg>
+                    Apply Filters
+                </button>
+                <button class="filter-btn" id="clearFilters">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Clear
+                </button>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container">
+            @if($users->isEmpty())
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                    </svg>
+                </div>
+                <h3 class="empty-title">No Users Found</h3>
+                <p class="empty-text">Get started by creating your first user.</p>
+                <a href="{{ route('users.create') }}" class="add-new-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    Add New User
+                </a>
+            </div>
+            @else
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($users as $user)
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-details">
+                                    <div class="user-name">
+                                        {{ $user->name }}
+                                        @if($user->id === auth()->id())
+                                        <span class="badge-text">You</span>
+                                        @endif
+                                    </div>
+                                    <div class="user-email">{{ $user->email }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="role-badge role-{{ $user->role }}">
+                                {{ $user->role }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-{{ $user->is_active ? 'active' : 'inactive' }}">
+                                {{ $user->is_active ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <a href="{{ route('users.edit', $user->id) }}" class="action-btn edit-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                                    </svg>
+                                    Edit
+                                </a>
+                                
+                                @if($user->id !== auth()->id())                                
+                                <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="action-btn delete-btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                                        </svg>
+                                        Delete
+                                    </button>
+                                </form>
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            @endif
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for interactive features -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle Status functionality
+    document.querySelectorAll('.toggle-status-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const userId = this.dataset.id;
+            const currentStatus = this.dataset.status;
+            
+            if (confirm(`Are you sure you want to ${currentStatus === 'active' ? 'deactivate' : 'activate'} this user?`)) {
+                fetch(`/auth/users/${userId}/toggle-status`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert(data.message || 'Failed to update status');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('An error occurred while updating status');
+                });
+            }
+        });
+    });
+
+    // Filter functionality
+    const applyFiltersBtn = document.getElementById('applyFilters');
+    const clearFiltersBtn = document.getElementById('clearFilters');
+    const searchInput = document.getElementById('searchInput');
+    const roleFilter = document.getElementById('roleFilter');
+    const statusFilter = document.getElementById('statusFilter');
+
+    function applyFilters() {
+        const params = new URLSearchParams();
+        
+        if (searchInput.value) {
+            params.set('search', searchInput.value);
+        }
+        
+        if (roleFilter.value) {
+            params.set('role', roleFilter.value);
+        }
+        
+        if (statusFilter.value) {
+            params.set('status', statusFilter.value);
+        }
+        
+        window.location.href = window.location.pathname + '?' + params.toString();
+    }
+
+    function clearFilters() {
+        searchInput.value = '';
+        roleFilter.value = '';
+        statusFilter.value = '';
+        window.location.href = window.location.pathname;
+    }
+
+    if (applyFiltersBtn) {
+        applyFiltersBtn.addEventListener('click', applyFilters);
+    }
+
+    if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', clearFilters);
+    }
+
+    // Allow Enter key in search input to apply filters
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                applyFilters();
+            }
+        });
+    }
+
+    // Check for existing filter values in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.has('search')) {
+        searchInput.value = urlParams.get('search');
+    }
+    
+    if (urlParams.has('role')) {
+        roleFilter.value = urlParams.get('role');
+    }
+    
+    if (urlParams.has('status')) {
+        statusFilter.value = urlParams.get('status');
+    }
+});
+</script>
+
+<!-- Include your existing style here -->
     <style>
+        /* ===== CSS VARIABLES ===== */
         :root {
             --primary-color: #1D546C;
             --secondary-color: #1A3D64;
             --accent-color: #2A9D8F;
-            --success-color: #22543D;
-            --success-bg: #C6F6D5;
-            --danger-color: #742A2A;
-            --danger-bg: #FED7D7;
-            --warning-color: #744210;
-            --warning-bg: #FEEBC8;
-            --info-color: #2A4365;
-            --info-bg: #BEE3F8;
-            --edit-color: #3182CE;
-            --edit-hover: #2C6CB0;
-            --delete-color: #F56565;
-            --delete-hover: #E53E3E;
-            --restore-color: #38A169;
-            --restore-hover: #2F855A;
-            --text-dark: #2D3748;
-            --text-muted: #718096;
-            --border-color: #E2E8F0;
-            --hover-bg: #F7FAFC;
-            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --success-color: #16a34a;
+            --success-bg: rgba(56, 161, 105, 0.15);
+            --danger-color: #dc2626;
+            --danger-bg: rgba(239, 68, 68, 0.15);
+            --warning-color: #d97706;
+            --warning-bg: rgba(245, 158, 11, 0.15);
+            --info-color: #2563eb;
+            --info-bg: rgba(59, 130, 246, 0.15);
+            --text-dark: #2d3748;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.3s ease;
         }
 
+        /* ===== BASE STYLES ===== */
         .container {
-            max-width: 1600px;
+            max-width: 1400px;
             margin: 2rem auto;
-            padding: 0 1.5rem;
+            padding: 0 1rem;
         }
 
-        /* Page Header */
+        /* ===== PAGE HEADER ===== */
         .page-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-color);
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .page-title {
-            font-size: 2.25rem;
-            font-weight: 800;
+            font-size: 2rem;
+            font-weight: 700;
             color: var(--primary-color);
             margin: 0;
-            position: relative;
-            padding-left: 1rem;
         }
 
-        .page-title::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 4px;
-            height: 70%;
-            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
-            border-radius: 2px;
-        }
-
-        /* Alert Messages */
+        /* ===== ALERT MESSAGES ===== */
         .alert-container {
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
         }
 
         .alert {
-            padding: 1.25rem 1.5rem;
-            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-md);
             margin-bottom: 1rem;
             display: flex;
-            align-items: center;
-            gap: 1rem;
-            animation: slideIn 0.4s ease-out;
-            box-shadow: var(--shadow-md);
-            border-left: 5px solid transparent;
+            align-items: flex-start;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid transparent;
         }
 
         .alert-success {
-            background: linear-gradient(135deg, rgba(56, 161, 105, 0.12) 0%, rgba(56, 161, 105, 0.08) 100%);
-            border: 2px solid rgba(56, 161, 105, 0.2);
-            border-left-color: #16a34a;
-            color: #166534;
+            background-color: var(--success-bg);
+            border: 1px solid var(--success-color);
+            border-left-color: var(--success-color);
+            color: var(--success-color);
         }
 
         .alert-error {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(239, 68, 68, 0.08) 100%);
-            border: 2px solid rgba(239, 68, 68, 0.2);
-            border-left-color: #dc2626;
-            color: #991b1b;
+            background-color: var(--danger-bg);
+            border: 1px solid var(--danger-color);
+            border-left-color: var(--danger-color);
+            color: var(--danger-color);
         }
 
         .alert-info {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0.08) 100%);
-            border: 2px solid rgba(59, 130, 246, 0.2);
-            border-left-color: #2563eb;
-            color: #1e40af;
+            background-color: var(--info-bg);
+            border: 1px solid var(--info-color);
+            border-left-color: var(--info-color);
+            color: var(--info-color);
         }
 
         .alert-icon {
-            width: 24px;
-            height: 24px;
+            width: 20px;
+            height: 20px;
             flex-shrink: 0;
+            margin-top: 0.125rem;
         }
 
         .alert-content {
@@ -119,41 +424,45 @@
         .alert-title {
             font-weight: 600;
             margin-bottom: 0.25rem;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
         .alert-message {
-            font-size: 0.95rem;
-            opacity: 0.9;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .alert-message ul {
+            margin: 0;
+            padding-left: 1.25rem;
+        }
+
+        .alert-message li {
+            margin-bottom: 0.25rem;
         }
 
         @keyframes slideIn {
             from {
                 opacity: 0;
-                transform: translateY(-20px) scale(0.95);
+                transform: translateY(-10px);
             }
+
             to {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform: translateY(0);
             }
         }
 
-        /* Main Card */
+        /* ===== MAIN CARD ===== */
         .section-card {
             background: white;
-            border-radius: 18px;
+            border-radius: var(--radius-lg);
             padding: 2.5rem;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
             box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(226, 232, 240, 0.6);
+            border: 1px solid var(--border-color);
             position: relative;
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .section-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
         }
 
         .section-card::before {
@@ -161,15 +470,15 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 6px;
+            width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-            border-radius: 6px 0 0 6px;
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            border-radius: 5px 0 0 5px;
         }
 
         .section-header {
-            margin-bottom: 2.5rem;
-            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
             border-bottom: 2px solid var(--border-color);
         }
 
@@ -179,202 +488,191 @@
             color: var(--text-dark);
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
             margin: 0;
         }
 
         .section-title svg {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             color: var(--primary-color);
-            background: rgba(29, 84, 108, 0.1);
-            padding: 6px;
-            border-radius: 10px;
         }
 
-        /* Header Actions */
+        /* ===== HEADER ACTIONS ===== */
         .header-actions {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2.5rem;
-            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
-            padding: 1.75rem;
-            border-radius: 14px;
+            margin-bottom: 2rem;
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+            gap: 1.5rem;
         }
 
         .stats-container {
             display: flex;
-            align-items: center;
-            gap: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
         }
 
         .stat-card {
             background: white;
-            padding: 1.25rem 1.75rem;
-            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--radius-md);
             border: 1px solid var(--border-color);
             box-shadow: var(--shadow-sm);
-            min-width: 180px;
+            min-width: 150px;
+            flex: 1;
         }
 
         .stat-title {
-            font-size: 0.875rem;
-            color: var(--text-muted);
+            font-size: 0.75rem;
+            color: var(--text-light);
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 0.5rem;
         }
 
         .stat-value {
-            font-size: 2rem;
+            font-size: 1.75rem;
             font-weight: 700;
             color: var(--primary-color);
             line-height: 1;
         }
 
         .stat-value.active {
-            color: #16a34a;
+            color: var(--success-color);
         }
 
         .stat-value.inactive {
-            color: #dc2626;
+            color: var(--danger-color);
         }
 
         .stat-value.trashed {
-            color: #6b7280;
+            color: var(--text-light);
         }
 
         .add-new-btn {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
-            padding: 0.875rem 2rem;
-            border-radius: 12px;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius-md);
             font-weight: 600;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            gap: 0.5rem;
+            transition: var(--transition);
             border: none;
             cursor: pointer;
-            font-size: 1rem;
-            box-shadow: 0 4px 20px rgba(29, 84, 108, 0.3);
+            font-size: 0.875rem;
+            white-space: nowrap;
         }
 
         .add-new-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(29, 84, 108, 0.4);
-        }
-
-        .add-new-btn:active {
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 84, 108, 0.3);
         }
 
         .add-new-btn svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
         }
 
-        /* Search and Filter Section */
+        /* ===== SEARCH AND FILTERS ===== */
         .filter-section {
             display: flex;
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
             flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
             align-items: center;
         }
 
         .search-box {
             flex: 1;
-            min-width: 350px;
+            min-width: 250px;
             position: relative;
         }
 
         .search-input {
             width: 100%;
-            padding: 1rem 1.25rem 1rem 3.5rem;
-            border: 2px solid var(--border-color);
-            border-radius: 14px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            padding: 0.875rem 1rem 0.875rem 2.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            transition: var(--transition);
             background: white;
             color: var(--text-dark);
-            box-shadow: var(--shadow-sm);
         }
 
         .search-input:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.15);
-        }
-
-        .search-input::placeholder {
-            color: #94A3B8;
+            box-shadow: 0 0 0 3px rgba(29, 84, 108, 0.1);
         }
 
         .search-icon {
             position: absolute;
-            left: 1.25rem;
+            left: 1rem;
             top: 50%;
             transform: translateY(-50%);
-            color: #64748B;
-            width: 20px;
-            height: 20px;
+            color: var(--text-light);
+            width: 18px;
+            height: 18px;
         }
 
         .filter-group {
             display: flex;
-            gap: 1rem;
-            align-items: center;
             flex-wrap: wrap;
+            gap: 0.75rem;
         }
 
         .filter-select {
-            padding: 1rem 1.25rem;
-            border: 2px solid var(--border-color);
-            border-radius: 14px;
-            font-size: 0.95rem;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
             background: white;
             color: var(--text-dark);
-            min-width: 180px;
+            min-width: 140px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23718096'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 1rem center;
+            background-position: right 0.75rem center;
             background-size: 1rem;
+            padding-right: 2.5rem;
         }
 
         .filter-select:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 4px rgba(29, 84, 108, 0.15);
+            box-shadow: 0 0 0 3px rgba(29, 84, 108, 0.1);
         }
 
         .filter-actions {
             display: flex;
-            gap: 0.75rem;
-            margin-left: auto;
+            gap: 0.5rem;
         }
 
         .filter-btn {
-            padding: 1rem 1.5rem;
-            border-radius: 14px;
-            border: 2px solid var(--border-color);
+            padding: 0.875rem 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
             background: white;
             color: var(--text-dark);
             font-weight: 500;
+            font-size: 0.875rem;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: var(--transition);
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            box-shadow: var(--shadow-sm);
+            white-space: nowrap;
         }
 
         .filter-btn:hover {
@@ -389,16 +687,16 @@
         }
 
         .filter-btn svg {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
         }
 
-        /* Table Container */
+        /* ===== TABLE CONTAINER ===== */
         .table-container {
             background: white;
-            border-radius: 18px;
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: var(--shadow-lg);
+            box-shadow: var(--shadow-md);
             border: 1px solid var(--border-color);
         }
 
@@ -406,38 +704,27 @@
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            font-size: 0.95rem;
+            font-size: 0.875rem;
         }
 
         .users-table thead {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .users-table th {
-            padding: 1.5rem 1.75rem;
+            padding: 1.25rem 1.5rem;
             text-align: left;
             color: white;
             font-weight: 600;
-            font-size: 0.875rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             border: none;
-            position: relative;
-        }
-
-        .users-table th:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: 25%;
-            height: 50%;
-            width: 1px;
-            background: rgba(255, 255, 255, 0.2);
         }
 
         .users-table tbody tr {
             border-bottom: 1px solid var(--border-color);
-            transition: all 0.2s ease;
+            transition: background-color 0.2s ease;
         }
 
         .users-table tbody tr:last-child {
@@ -445,53 +732,21 @@
         }
 
         .users-table tbody tr:hover {
-            background: linear-gradient(135deg, rgba(29, 84, 108, 0.04) 0%, rgba(42, 157, 143, 0.04) 100%);
-            transform: translateX(4px);
-        }
-
-        .users-table tbody tr.deleted {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(239, 68, 68, 0.02) 100%);
-            opacity: 0.8;
-        }
-
-        .users-table tbody tr.deleted:hover {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(239, 68, 68, 0.04) 100%);
+            background-color: rgba(29, 84, 108, 0.02);
         }
 
         .users-table td {
-            padding: 1.75rem 1.75rem;
-            color: #475569;
+            padding: 1.25rem 1.5rem;
+            color: var(--text-medium);
             vertical-align: middle;
             border: none;
-            position: relative;
         }
 
-        /* User Info Cell */
+        /* ===== USER INFO ===== */
         .user-info {
             display: flex;
             align-items: center;
-            gap: 1.25rem;
-        }
-
-        .user-avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(29, 84, 108, 0.3);
-        }
-
-        .user-avatar.small {
-            width: 40px;
-            height: 40px;
-            font-size: 1rem;
+            gap: 1rem;
         }
 
         .user-details {
@@ -500,33 +755,33 @@
         }
 
         .user-name {
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-dark);
-            margin-bottom: 0.375rem;
-            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
         .user-email {
-            font-size: 0.875rem;
-            color: var(--text-muted);
+            font-size: 0.75rem;
+            color: var(--text-light);
             word-break: break-all;
         }
 
-        /* Role Badges */
-        .role-badge {
+        /* ===== BADGES ===== */
+        .role-badge,
+        .status-badge {
             display: inline-flex;
             align-items: center;
-            padding: 0.5rem 1rem;
-            border-radius: 12px;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
             font-size: 0.75rem;
-            font-weight: 700;
-            gap: 0.375rem;
+            font-weight: 600;
+            gap: 0.25rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            box-shadow: var(--shadow-sm);
         }
 
         .role-super_admin {
@@ -554,233 +809,192 @@
             color: white;
         }
 
-        /* Status Badges */
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.5rem 1rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            gap: 0.375rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            box-shadow: var(--shadow-sm);
-        }
-
         .status-active {
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.08) 100%);
-            color: #16a34a;
+            background-color: var(--success-bg);
+            color: var(--success-color);
             border: 1px solid rgba(34, 197, 94, 0.3);
         }
 
         .status-inactive {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.08) 100%);
-            color: #dc2626;
+            background-color: var(--danger-bg);
+            color: var(--danger-color);
             border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
-        .status-deleted {
-            background: linear-gradient(135deg, rgba(107, 114, 128, 0.15) 0%, rgba(107, 114, 128, 0.08) 100%);
-            color: #6b7280;
-            border: 1px solid rgba(107, 114, 128, 0.3);
+        .badge-text {
+            background: rgba(245, 158, 11, 0.15);
+            color: #d97706;
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.625rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
-        /* Date Cell */
+        /* ===== DATE CELLS ===== */
         .date-cell {
-            font-size: 0.875rem;
+            font-size: 0.75rem;
             color: var(--text-dark);
         }
 
         .date-label {
             display: block;
             margin-bottom: 0.25rem;
-            color: var(--text-muted);
-            font-size: 0.75rem;
+            color: var(--text-light);
+            font-size: 0.625rem;
             font-weight: 500;
         }
 
-        /* Actions Cell */
+        /* ===== ACTION BUTTONS ===== */
         .actions-cell {
-            width: 220px;
+            min-width: 220px;
         }
 
         .action-buttons {
             display: flex;
-            gap: 0.5rem;
             flex-wrap: wrap;
+            gap: 0.375rem;
         }
 
         .action-btn {
-            padding: 0.625rem 1.25rem;
-            border-radius: 10px;
-            font-size: 0.875rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: var(--transition);
             border: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.375rem;
             text-decoration: none;
-            min-width: 90px;
+            min-width: 80px;
             justify-content: center;
-            box-shadow: var(--shadow-sm);
         }
 
-        .edit-btn {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
-            color: #2563eb;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-        }
-
-        .edit-btn:hover {
-            background: #2563eb;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        .action-btn svg {
+            width: 14px;
+            height: 14px;
         }
 
         .view-btn {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            background-color: rgba(16, 185, 129, 0.1);
             color: #10b981;
             border: 1px solid rgba(16, 185, 129, 0.2);
         }
 
         .view-btn:hover {
-            background: #10b981;
+            background-color: #10b981;
             color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .edit-btn {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .edit-btn:hover {
+            background-color: #3b82f6;
+            color: white;
         }
 
         .delete-btn {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
-            color: #dc2626;
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
             border: 1px solid rgba(239, 68, 68, 0.2);
         }
 
         .delete-btn:hover {
-            background: #dc2626;
+            background-color: #ef4444;
             color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
         }
 
         .restore-btn {
-            background: linear-gradient(135deg, rgba(56, 161, 105, 0.1) 0%, rgba(56, 161, 105, 0.05) 100%);
-            color: #059669;
+            background-color: rgba(56, 161, 105, 0.1);
+            color: #38a169;
             border: 1px solid rgba(56, 161, 105, 0.2);
         }
 
         .restore-btn:hover {
-            background: #059669;
+            background-color: #38a169;
             color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
         }
 
         .force-delete-btn {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+            background-color: rgba(124, 58, 237, 0.1);
             color: #7c3aed;
             border: 1px solid rgba(124, 58, 237, 0.2);
         }
 
         .force-delete-btn:hover {
-            background: #7c3aed;
+            background-color: #7c3aed;
             color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
         }
 
-        .toggle-status-btn {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
-            color: #d97706;
-            border: 1px solid rgba(245, 158, 11, 0.2);
-        }
-
-        .toggle-status-btn:hover {
-            background: #d97706;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3);
-        }
-
-        .action-btn svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Empty State */
+        /* ===== EMPTY STATE ===== */
         .empty-state {
             text-align: center;
-            padding: 5rem 2rem;
-            color: var(--text-muted);
+            padding: 3rem 1.5rem;
+            color: var(--text-light);
         }
 
         .empty-icon {
-            font-size: 4.5rem;
-            margin-bottom: 2rem;
+            font-size: 3rem;
+            margin-bottom: 1rem;
             opacity: 0.5;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
         .empty-title {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
             color: var(--text-dark);
         }
 
         .empty-text {
-            font-size: 1.125rem;
-            margin-bottom: 2rem;
-            max-width: 450px;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            max-width: 350px;
             margin-left: auto;
             margin-right: auto;
-            line-height: 1.6;
-            opacity: 0.8;
+            line-height: 1.5;
         }
 
-        .empty-action {
-            margin-top: 1.5rem;
-        }
-
-        /* Pagination */
+        /* ===== PAGINATION ===== */
         .pagination-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 3rem;
-            padding-top: 2.5rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
             border-top: 1px solid var(--border-color);
             flex-wrap: wrap;
-            gap: 1.5rem;
+            gap: 1rem;
         }
 
         .pagination-info {
-            font-size: 0.875rem;
-            color: var(--text-muted);
+            font-size: 0.75rem;
+            color: var(--text-light);
             font-weight: 500;
         }
 
         .pagination {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.25rem;
         }
 
         .pagination-link {
-            padding: 0.625rem 1rem;
-            border-radius: 10px;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
             text-decoration: none;
             color: var(--text-dark);
             border: 1px solid var(--border-color);
-            transition: all 0.2s ease;
-            font-size: 0.875rem;
-            min-width: 40px;
+            transition: var(--transition);
+            font-size: 0.75rem;
+            min-width: 36px;
             text-align: center;
             font-weight: 500;
             display: flex;
@@ -789,18 +1003,16 @@
         }
 
         .pagination-link:hover:not(.disabled) {
-            background: var(--primary-color);
+            background-color: var(--primary-color);
             color: white;
             border-color: var(--primary-color);
-            transform: translateY(-1px);
         }
 
         .pagination-link.active {
-            background: var(--primary-color);
+            background-color: var(--primary-color);
             color: white;
             border-color: var(--primary-color);
             font-weight: 600;
-            box-shadow: 0 4px 12px rgba(29, 84, 108, 0.3);
         }
 
         .pagination-link.disabled {
@@ -809,98 +1021,26 @@
             pointer-events: none;
         }
 
-        .pagination-ellipsis {
-            padding: 0.625rem 0.5rem;
-            color: var(--text-muted);
+        .pagination-link svg {
+            width: 14px;
+            height: 14px;
         }
 
-        /* Modal Styles */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 1rem;
-            animation: fadeIn 0.3s ease;
+        /* ===== FORM STYLES ===== */
+        .inline {
+            display: inline;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .modal {
-            background: white;
-            border-radius: 18px;
-            padding: 2.5rem;
-            max-width: 500px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: slideUp 0.3s ease;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .modal-header {
-            margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 2px solid var(--border-color);
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
+        form.inline {
+            display: inline-block;
             margin: 0;
+            padding: 0;
         }
 
-        .modal-body {
-            margin-bottom: 2.5rem;
-        }
-
-        .modal-footer {
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-        }
-
-        /* Responsive */
+        /* ===== RESPONSIVE DESIGN ===== */
         @media (max-width: 1280px) {
             .container {
-                padding: 0 1rem;
-            }
-            
-            .header-actions {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 1.5rem;
-            }
-            
-            .stats-container {
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-            
-            .stat-card {
-                min-width: 140px;
-                flex: 1;
+                max-width: 95%;
             }
         }
 
@@ -908,77 +1048,34 @@
             .table-container {
                 overflow-x: auto;
             }
-            
+
             .users-table {
-                min-width: 1100px;
+                min-width: 1000px;
+            }
+
+            .stats-container {
+                width: 100%;
+            }
+
+            .stat-card {
+                min-width: calc(25% - 1.125rem);
             }
         }
 
         @media (max-width: 768px) {
             .container {
-                margin: 1rem auto;
-                padding: 0 1rem;
+                margin: 1.5rem auto;
+                padding: 0 0.75rem;
             }
 
             .section-card {
-                padding: 1.75rem;
+                padding: 1.5rem;
             }
 
             .page-header {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 1.5rem;
-            }
-
-            .page-title {
-                font-size: 1.75rem;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .filter-section {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .search-box,
-            .filter-select {
-                width: 100%;
-                min-width: auto;
-            }
-
-            .filter-actions {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .actions-cell {
-                width: 180px;
-            }
-
-            .action-buttons {
-                flex-direction: column;
-            }
-
-            .action-btn {
-                width: 100%;
-                min-width: auto;
-            }
-
-            .modal {
-                padding: 1.75rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 0.75rem;
-            }
-
-            .section-card {
-                padding: 1.25rem;
+                gap: 0.75rem;
             }
 
             .page-title {
@@ -989,477 +1086,99 @@
                 font-size: 1.25rem;
             }
 
-            .users-table td,
-            .users-table th {
-                padding: 1.25rem 1rem;
-            }
-
-            .user-info {
+            .header-actions {
+                flex-direction: column;
+                align-items: stretch;
                 gap: 1rem;
             }
 
-            .user-avatar {
-                width: 48px;
-                height: 48px;
+            .add-new-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: auto;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-select {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .filter-actions {
+                width: 100%;
+                justify-content: stretch;
+            }
+
+            .filter-btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .pagination-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+
+            .section-card {
+                padding: 1.25rem;
+            }
+
+            .page-title {
+                font-size: 1.25rem;
+            }
+
+            .section-title {
+                font-size: 1rem;
+            }
+
+            .users-table td,
+            .users-table th {
+                padding: 1rem;
+            }
+
+            .user-info {
+                gap: 0.75rem;
             }
 
             .stat-card {
-                min-width: 120px;
-                padding: 1rem;
+                min-width: calc(50% - 0.75rem);
             }
 
             .stat-value {
                 font-size: 1.5rem;
             }
+
+            .actions-cell {
+                min-width: auto;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                min-width: auto;
+            }
         }
     </style>
-
-    <div class="container">
-        <!-- Page Header -->
-        <div class="page-header">
-            <h1 class="page-title">User Management</h1>
-            <div class="header-breadcrumb">
-                <span class="text-gray-600">Admin Dashboard</span>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-primary-color">Users</span>
-            </div>
-        </div>
-
-        <!-- Alert Messages -->
-        <div class="alert-container">
-            @if(session('success'))
-                <div class="alert alert-success">
-                    <svg class="alert-icon" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                    </svg>
-                    <div class="alert-content">
-                        <div class="alert-title">Success!</div>
-                        <div class="alert-message">{{ session('success') }}</div>
-                    </div>
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div class="alert alert-error">
-                    <svg class="alert-icon" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
-                    </svg>
-                    <div class="alert-content">
-                        <div class="alert-title">Error!</div>
-                        <div class="alert-message">{{ session('error') }}</div>
-                    </div>
-                </div>
-            @endif
-
-            @if($errors->any())
-                <div class="alert alert-error">
-                    <svg class="alert-icon" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
-                    </svg>
-                    <div class="alert-content">
-                        <div class="alert-title">Please fix the following errors:</div>
-                        <ul class="alert-message">
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
-            @endif
-        </div>
-
-        <!-- Main Card -->
-        <div class="section-card">
-            <!-- Stats Header -->
-            <div class="header-actions">
-                <div class="stats-container">
-                    <div class="stat-card">
-                        <div class="stat-title">Total Users</div>
-                        <div class="stat-value">{{ $totalUsers }}</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-title">Active Users</div>
-                        <div class="stat-value active">{{ $activeUsers }}</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-title">Inactive Users</div>
-                        <div class="stat-value inactive">{{ $inactiveUsers }}</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-title">Deleted Users</div>
-                        <div class="stat-value trashed">{{ $deletedUsers }}</div>
-                    </div>
-                </div>
-                <a href="{{ route('users.create') }}" class="add-new-btn">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                    </svg>
-                    Add New User
-                </a>
-            </div>
-
-            <!-- Search and Filters -->
-            <form action="{{ route('users.index') }}" method="GET" class="filter-section">
-                <div class="search-box">
-                    <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                    <input 
-                        type="text" 
-                        name="search" 
-                        value="{{ request('search') }}" 
-                        placeholder="Search by name or email..." 
-                        class="search-input"
-                    >
-                </div>
-
-                <div class="filter-group">
-                    <select name="role" class="filter-select" onchange="this.form.submit()">
-                        <option value="all" {{ request('role') == 'all' ? 'selected' : '' }}>All Roles</option>
-                        @foreach($roles as $key => $label)
-                            <option value="{{ $key }}" {{ request('role') == $key ? 'selected' : '' }}>
-                                {{ $label }}
-                            </option>
-                        @endforeach
-                    </select>
-
-                    <select name="status" class="filter-select" onchange="this.form.submit()">
-                        <option value="all" {{ request('status') == 'all' ? 'selected' : '' }}>All Status</option>
-                        <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active Only</option>
-                        <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive Only</option>
-                        <option value="trashed" {{ request('status') == 'trashed' ? 'selected' : '' }}>Deleted Users</option>
-                    </select>
-
-                    <select name="sort_by" class="filter-select" onchange="this.form.submit()">
-                        <option value="created_at" {{ request('sort_by') == 'created_at' ? 'selected' : '' }}>Sort by Date</option>
-                        <option value="name" {{ request('sort_by') == 'name' ? 'selected' : '' }}>Sort by Name</option>
-                        <option value="email" {{ request('sort_by') == 'email' ? 'selected' : '' }}>Sort by Email</option>
-                    </select>
-
-                    <select name="sort_dir" class="filter-select" onchange="this.form.submit()">
-                        <option value="desc" {{ request('sort_dir') == 'desc' ? 'selected' : '' }}>Descending</option>
-                        <option value="asc" {{ request('sort_dir') == 'asc' ? 'selected' : '' }}>Ascending</option>
-                    </select>
-                </div>
-
-                <div class="filter-actions">
-                    <button type="submit" class="filter-btn active">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                        </svg>
-                        Apply Filters
-                    </button>
-                    <a href="{{ route('users.index') }}" class="filter-btn">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
-                        Clear Filters
-                    </a>
-                </div>
-            </form>
-
-            <!-- Users Table -->
-            <div class="table-container">
-                @if($users->count() > 0)
-                    <table class="users-table">
-                        <thead>
-                            <tr>
-                                <th>User</th>
-                                <th>Role</th>
-                                <th>Status</th>
-                                <th>Registered</th>
-                                <th>Last Updated</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($users as $user)
-                                <tr class="{{ $user->trashed() ? 'deleted' : '' }}">
-                                    <td>
-                                        <div class="user-info">
-                                            <div class="user-avatar">
-                                                {{ strtoupper(substr($user->name, 0, 1)) }}
-                                            </div>
-                                            <div class="user-details">
-                                                <div class="user-name">
-                                                    {{ $user->name }}
-                                                    @if($user->id === auth()->id())
-                                                        <span class="badge-text">You</span>
-                                                    @endif
-                                                </div>
-                                                <div class="user-email">{{ $user->email }}</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span class="role-badge role-{{ $user->role }}">
-                                            {{ $user->formatted_role }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        @if($user->trashed())
-                                            <span class="status-badge status-deleted">
-                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="12" height="12">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                </svg>
-                                                Deleted
-                                            </span>
-                                        @elseif($user->is_active)
-                                            <span class="status-badge status-active">
-                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="12" height="12">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                                </svg>
-                                                Active
-                                            </span>
-                                        @else
-                                            <span class="status-badge status-inactive">
-                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="12" height="12">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                                Inactive
-                                            </span>
-                                        @endif
-                                    </td>
-                                    <td class="date-cell">
-                                        <span class="date-label">Created</span>
-                                        {{ $user->created_at->format('M d, Y') }}
-                                    </td>
-                                    <td class="date-cell">
-                                        <span class="date-label">Updated</span>
-                                        {{ $user->updated_at->format('M d, Y') }}
-                                    </td>
-                                    <td class="actions-cell">
-                                        <div class="action-buttons">
-                                            @if($user->trashed())
-                                                <!-- Restore Button -->
-                                                <form action="{{ route('users.restore', $user->id) }}" method="POST" class="inline">
-                                                    @csrf
-                                                    @method('POST')
-                                                    <button type="submit" class="action-btn restore-btn" onclick="return confirm('Restore this user?')">
-                                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                                                        </svg>
-                                                        Restore
-                                                    </button>
-                                                </form>
-                                                
-                                                <!-- Permanent Delete Button -->
-                                                @if(auth()->user()->hasRole('super_admin') && $user->id !== auth()->id())
-                                                    <form action="{{ route('users.force-delete', $user->id) }}" method="POST" class="inline">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="action-btn force-delete-btn" onclick="return confirm('Permanently delete this user? This action cannot be undone.')">
-                                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                            </svg>
-                                                            Delete Permanently
-                                                        </button>
-                                                    </form>
-                                                @endif
-                                            @else
-                                                <!-- View Button -->
-                                                <a href="{{ route('users.show', $user) }}" class="action-btn view-btn">
-                                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                                    </svg>
-                                                    View
-                                                </a>
-                                                
-                                                <!-- Edit Button -->
-                                                <a href="{{ route('users.edit', $user) }}" class="action-btn edit-btn">
-                                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                                    </svg>
-                                                    Edit
-                                                </a>
-                                                
-                                                <!-- Toggle Status Button -->
-                                                @if($user->id !== auth()->id())
-                                                    <form action="{{ route('users.toggle-status', $user) }}" method="POST" class="inline">
-                                                        @csrf
-                                                        @method('POST')
-                                                        <button type="submit" class="action-btn toggle-status-btn">
-                                                            @if($user->is_active)
-                                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L6.59 6.59m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                                                                </svg>
-                                                                Deactivate
-                                                            @else
-                                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                                                </svg>
-                                                                Activate
-                                                            @endif
-                                                        </button>
-                                                    </form>
-                                                @endif
-                                                
-                                                <!-- Delete Button -->
-                                                @if($user->id !== auth()->id())
-                                                    <form action="{{ route('users.destroy', $user) }}" method="POST" class="inline">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="action-btn delete-btn" onclick="return confirm('Are you sure you want to delete this user?')">
-                                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                            </svg>
-                                                            Delete
-                                                        </button>
-                                                    </form>
-                                                @endif
-                                            @endif
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                @else
-                    <div class="empty-state">
-                        <div class="empty-icon">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5 3.75V21m-4.5-7.5V21m-9-11.25V21" />
-                            </svg>
-                        </div>
-                        <h3 class="empty-title">No Users Found</h3>
-                        <p class="empty-text">
-                            @if(request()->hasAny(['search', 'role', 'status']))
-                                Try adjusting your search or filter to find what you're looking for.
-                            @else
-                                No users have been created yet. Start by adding your first user!
-                            @endif
-                        </p>
-                        <div class="empty-action">
-                            <a href="{{ route('users.create') }}" class="add-new-btn">
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                                </svg>
-                                Add First User
-                            </a>
-                        </div>
-                    </div>
-                @endif
-            </div>
-
-            <!-- Pagination -->
-            @if($users->hasPages())
-                <div class="pagination-container">
-                    <div class="pagination-info">
-                        Showing {{ $users->firstItem() }} to {{ $users->lastItem() }} of {{ $users->total() }} users
-                    </div>
-                    
-                    <div class="pagination">
-                        <!-- Previous Page Link -->
-                        @if($users->onFirstPage())
-                            <span class="pagination-link disabled">
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                                </svg>
-                            </span>
-                        @else
-                            <a href="{{ $users->previousPageUrl() }}" class="pagination-link">
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                                </svg>
-                            </a>
-                        @endif
-
-                        <!-- Pagination Elements -->
-                        @foreach($users->getUrlRange(1, $users->lastPage()) as $page => $url)
-                            @if($page == $users->currentPage())
-                                <span class="pagination-link active">{{ $page }}</span>
-                            @else
-                                <a href="{{ $url }}" class="pagination-link">{{ $page }}</a>
-                            @endif
-                        @endforeach
-
-                        <!-- Next Page Link -->
-                        @if($users->hasMorePages())
-                            <a href="{{ $users->nextPageUrl() }}" class="pagination-link">
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </a>
-                        @else
-                            <span class="pagination-link disabled">
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </span>
-                        @endif
-                    </div>
-                </div>
-            @endif
-        </div>
-    </div>
-
-    <!-- JavaScript for SweetAlert Confirmations -->
-    @push('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // SweetAlert for delete confirmations
-            const deleteForms = document.querySelectorAll('form[action*="destroy"]');
-            deleteForms.forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const form = this;
-                    
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This user will be moved to trash. You can restore it later.",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#1D546C',
-                        cancelButtonColor: '#6B7280',
-                        confirmButtonText: 'Yes, delete it!',
-                        cancelButtonText: 'Cancel',
-                        reverseButtons: true
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            form.submit();
-                        }
-                    });
-                });
-            });
-
-            // SweetAlert for force delete confirmations
-            const forceDeleteForms = document.querySelectorAll('form[action*="force-delete"]');
-            forceDeleteForms.forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const form = this;
-                    
-                    Swal.fire({
-                        title: 'Permanent Delete!',
-                        text: "This action cannot be undone. The user will be permanently deleted.",
-                        icon: 'error',
-                        showCancelButton: true,
-                        confirmButtonColor: '#DC2626',
-                        cancelButtonColor: '#6B7280',
-                        confirmButtonText: 'Yes, delete permanently',
-                        cancelButtonText: 'Cancel',
-                        reverseButtons: true
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            form.submit();
-                        }
-                    });
-                });
-            });
-
-            // Live search with debounce
-            const searchInput = document.querySelector('input[name="search"]');
-            let searchTimeout;
-            
-            searchInput.addEventListener('input', function(e) {
-                clearTimeout(searchTimeout);
-                searchTimeout = setTimeout(() => {
-                    this.form.submit();
-                }, 500);
-            });
-        });
-    </script>
-    @endpush
 @endsection

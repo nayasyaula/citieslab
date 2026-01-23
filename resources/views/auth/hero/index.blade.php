@@ -106,7 +106,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -147,7 +147,7 @@
         }
 
         .hero-table thead {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .hero-table th {
@@ -231,7 +231,7 @@
         }
 
         .page-badge {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             padding: 0.25rem 0.75rem;
             border-radius: 20px;

@@ -10,7 +10,7 @@
             --color-secondary: #1A3D64;
             --color-dark: #0C2B4E;
             --color-accent: #2A9D8F;
-            --color-gradient: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            --color-gradient: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         /* Hero Section - Updated with animations */
@@ -61,10 +61,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, 
-                rgba(12, 43, 78, 0.85) 0%,
-                rgba(12, 43, 78, 0.82) 50%,
-                rgba(12, 43, 78, 0.95) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             z-index: 2;
         }
 
@@ -91,10 +88,7 @@
         .hero-divider {
             width: 120px;
             height: 4px;
-            background: linear-gradient(90deg, 
-                var(--color-accent) 0%, 
-                rgba(255, 255, 255, 0.8) 50%,
-                var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             margin: 0 auto 2.5rem;
             border-radius: 2px;
             position: relative;
@@ -274,7 +268,7 @@
             transform: translateX(-50%);
             width: 100px;
             height: 5px;
-            background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 3px;
             transition: width 0.3s ease;
         }

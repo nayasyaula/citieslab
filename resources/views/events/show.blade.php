@@ -18,7 +18,7 @@
         /* Hero Section */
         .event-detail-hero {
             position: relative;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             min-height: 400px;
             display: flex;
             align-items: center;
@@ -168,11 +168,11 @@
             left: 0;
             right: 0;
             height: 8px;
-            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .event-badge {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             padding: 0.5rem 1.5rem;
             border-radius: 25px;
@@ -318,7 +318,7 @@
         .meta-icon {
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -406,7 +406,7 @@
         .status-icon {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -468,7 +468,7 @@
 
         /* Registration Card */
         .registration-card {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             border-radius: 16px;
             padding: 2.5rem;

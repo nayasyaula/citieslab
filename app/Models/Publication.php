@@ -28,8 +28,6 @@ class Publication extends Model
         'external_url',
         'status', // changed from is_published
         'download_count',
-        'author',
-        'publisher',
         'publication_date',
         'pages',
     ];

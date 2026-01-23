@@ -15,7 +15,7 @@
         /* Hero Section */
         .news-detail-hero {
             position: relative;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             min-height: 400px;
             display: flex;
             align-items: center;
@@ -151,7 +151,7 @@
 
         /* News Header */
         .news-header {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             padding: 4rem 3rem;
             position: relative;
@@ -920,7 +920,7 @@
                                         onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjcwIiB2aWV3Qm94PSIwIDAgMTAwIDcwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNzAiIGZpbGw9IiNmMmYyZjIiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+TmV3cyBDb3ZlcjwvdGV4dD48L3N2Zz4=';">
                                 @else
                                     <div
-                                        style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                        style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--color-secondary) 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
                                         {{ $related->badge_text ?? 'NEWS' }}
                                     </div>
                                 @endif

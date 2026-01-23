@@ -10,7 +10,7 @@
             --color-secondary: #1A3D64;
             --color-dark: #0C2B4E;
             --color-accent: #2A9D8F;
-            --color-gradient: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            --color-gradient: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         /* Fix untuk gambar tidak blur */
@@ -83,9 +83,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg,
-                    rgba(12, 43, 78, 0.7) 0%,
-                    rgba(29, 84, 108, 0.5) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             z-index: 1;
         }
 
@@ -177,10 +175,7 @@
         .hero-divider {
             width: 150px;
             height: 5px;
-            background: linear-gradient(90deg,
-                    transparent 0%,
-                    var(--color-accent) 50%,
-                    transparent 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             margin: 0 auto 4rem;
             border-radius: 2px;
             position: relative;
@@ -414,7 +409,7 @@
             text-align: center;
             margin-bottom: 1rem;
             position: relative;
-            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;

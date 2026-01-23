@@ -24,16 +24,16 @@ class NewsController extends Controller
             ->latest('publish_date')
             ->paginate(12);
 
-        $recentEvents = Event::published()
+        $events = Event::published()
             ->latest('publish_date')
             ->limit(3)
             ->get();
 
-        $recentVideos = Video::latest()
+        $videos = Video::latest()
             ->limit(4)
             ->get();
 
-        return view('news.index', compact('newsHero', 'news', 'recentEvents', 'recentVideos'));
+        return view('news.index', compact('newsHero', 'news', 'events', 'videos'));
     }
 
     /**

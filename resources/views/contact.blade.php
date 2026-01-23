@@ -52,10 +52,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom,
-                    rgba(12, 43, 78, 0.9) 0%,
-                    rgba(12, 43, 78, 0.85) 50%,
-                    rgba(12, 43, 78, 0.95) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             z-index: 2;
         }
 
@@ -82,10 +79,7 @@
         .hero-divider {
             width: 100px;
             height: 4px;
-            background: linear-gradient(90deg,
-                    var(--color-accent) 0%,
-                    rgba(255, 255, 255, 0.8) 50%,
-                    var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             margin: 0 auto 2.5rem;
             border-radius: 2px;
             position: relative;
@@ -263,7 +257,7 @@
             transform: translateX(-50%);
             width: 80px;
             height: 4px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 2px;
         }
 
@@ -315,7 +309,7 @@
             left: 0;
             width: 100%;
             height: 5px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             transition: all 0.3s ease;
         }
 
@@ -326,13 +320,13 @@
 
         .contact-card:hover::before {
             height: 8px;
-            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .card-icon {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -350,7 +344,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, var(--color-accent) 0%, transparent 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             opacity: 0;
             transition: opacity 0.3s ease;
         }
@@ -526,7 +520,7 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             transition: all 0.3s ease;
         }
 
@@ -538,7 +532,7 @@
 
         .social-card:hover::before {
             height: 6px;
-            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .social-icon1 {
@@ -563,7 +557,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, var(--color-primary) 0%, transparent 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             opacity: 0;
             transition: opacity 0.3s ease;
         }

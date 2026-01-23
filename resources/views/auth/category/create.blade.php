@@ -82,7 +82,7 @@
         left: 0;
         width: 5px;
         height: 100%;
-        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         border-radius: 5px 0 0 5px;
     }
 
@@ -283,7 +283,7 @@
     }
 
     .btn-submit {
-        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         color: white;
         box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
     }

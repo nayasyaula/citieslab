@@ -47,7 +47,7 @@
     }
 
     .edit-indicator {
-        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         color: white;
         padding: 0.5rem 1rem;
         border-radius: 20px;
@@ -176,7 +176,7 @@
     }
 
     .btn-submit {
-        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         color: white;
     }
 

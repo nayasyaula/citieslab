@@ -44,7 +44,7 @@
             left: 0;
             width: 6px;
             height: 100%;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 6px 0 0 6px;
         }
 
@@ -74,7 +74,7 @@
         }
 
         .section-badge {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             padding: 0.375rem 1rem;
             border-radius: 20px;
@@ -362,7 +362,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
         }
 

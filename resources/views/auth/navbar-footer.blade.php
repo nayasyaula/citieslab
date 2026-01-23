@@ -68,7 +68,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -110,7 +110,7 @@
         }
 
         .navigation-table thead {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .navigation-table th {
@@ -227,7 +227,7 @@
 
         /* Add New Button */
         .add-new-btn {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             border: none;
             padding: 0.875rem 1.5rem;
@@ -446,7 +446,7 @@
         }
 
         .modal-btn-save {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             box-shadow: 0 4px 15px rgba(29, 84, 108, 0.3);
         }
@@ -972,7 +972,7 @@
                         Cancel
                     </a>
                     <button type="submit"
-                        class="px-6 py-3 bg-primary-color text-white rounded-lg font-medium hover:bg-secondary-color transition">
+                        class="px-6 py-3 bg-secondary-color text-white rounded-lg font-medium transition">
                         Save Footer Changes
                     </button>
                 </div>
@@ -1528,7 +1528,7 @@ window.testRouteNew = function() {
 
         /* Section Badge Styles - Ditambahkan */
         .section-badge {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             padding: 0.25rem 1rem;
             border-radius: 20px;
@@ -1571,7 +1571,7 @@ window.testRouteNew = function() {
             width: 48px;
             height: 48px;
             margin: 0 auto 1rem;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 12px;
             display: flex;
             align-items: center;

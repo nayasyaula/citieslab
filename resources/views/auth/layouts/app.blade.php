@@ -28,6 +28,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/persist@3.x.x/dist/cdn.min.js"></script>
+
     <style>
         /* ===== CSS VARIABLES ===== */
         :root {
@@ -145,42 +149,6 @@
             font-size: 0.8rem;
             color: rgba(255, 255, 255, 0.6);
             font-weight: 400;
-        }
-
-        /* User Info */
-        .user-info {
-            display: flex;
-            align-items: center;
-            padding: 0.75rem 1.5rem;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            margin: 0 1.5rem 1rem;
-            transition: background-color 0.3s ease;
-        }
-
-        .user-info:hover {
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .user-details {
-            flex: 1;
-            overflow: hidden;
-        }
-
-        .user-name {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: white;
-            margin-bottom: 0.125rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .user-role {
-            font-size: 0.7rem;
-            color: rgba(255, 255, 255, 0.6);
-            text-transform: capitalize;
         }
 
         /* Navigation */
@@ -426,11 +394,6 @@
             .logo-wrapper img {
                 width: 150px;
             }
-
-            .user-info {
-                padding: 0.75rem 1.25rem;
-                margin: 0 1.25rem 1rem;
-            }
         }
 
         @media (max-width: 480px) {
@@ -455,16 +418,6 @@
 
             .admin-subtitle {
                 font-size: 0.75rem;
-            }
-
-            .user-info {
-                flex-direction: column;
-                text-align: center;
-                padding: 1rem;
-            }
-
-            .user-details {
-                width: 100%;
             }
         }
 
@@ -541,19 +494,8 @@
             </div>
         </header>
 
-        <br>
-        <!-- User Info Section -->
-        @auth
-            <div class="user-info">
-                <div class="user-details">
-                    <div class="user-name">{{ Auth::user()->name }}</div>
-                    <div class="user-role">{{ Auth::user()->role_display }}</div>
-                </div>
-            </div>
-        @endauth
-
         <nav class="nav" aria-label="Main navigation">
-            <!-- Dashboard Section -->
+            <!-- Dashboard Section - TAMPILKAN UNTUK SEMUA ROLE -->
             <div class="nav-section">
                 <div class="nav-section-title">Dashboard</div>
                 <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
@@ -563,121 +505,164 @@
                 </a>
             </div>
 
+            <!-- User Management Section - HANYA SUPER ADMIN & ADMIN -->
+            @if(auth()->user()->hasAnyRole(['super_admin', 'admin']))
                 <div class="nav-section">
                     <div class="nav-section-title">User Management</div>
-                        <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
-                            href="{{ route('users.index') }}">
-                            <i class="fas fa-users"></i>
-                            Users
-                        </a>
-                        <a class="nav-link {{ request()->routeIs('role-permissions.index') ? 'active' : '' }}"
-                            href="{{ route('role-permissions.index') }}">
-                            <i class="fas fa-user-tag"></i>
-                            Roles & Permissions
-                        </a>
+                    
+                    <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
+                        href="{{ route('users.index') }}">
+                        <i class="fas fa-users"></i>
+                        Users
+                    </a>
                 </div>
+            @endif
 
-            <!-- Content Management Section -->
-            <div class="nav-section">
-                <div class="nav-section-title">Content Management</div>
+            <!-- Content Management Section - UNTUK SUPER ADMIN, ADMIN, AUTHOR -->
+            @if(auth()->user()->hasAnyRole(['super_admin', 'admin', 'author']))
+                <div class="nav-section">
+                    <div class="nav-section-title">Content Management</div>
+                    
+                    <!-- Publications -->
                     <a class="nav-link {{ request()->routeIs('admin.publications.*') ? 'active' : '' }}"
                         href="{{ route('admin.publications.index') }}">
                         <i class="fas fa-newspaper"></i>
                         Publications
                     </a>
+                    
+                    <!-- News -->
                     <a class="nav-link {{ request()->routeIs('admin.news.*') ? 'active' : '' }}"
                         href="{{ route('admin.news.index') }}">
                         <i class="fas fa-calendar-alt"></i>
                         News
                     </a>
+                    
+                    <!-- Events -->
                     <a class="nav-link {{ request()->routeIs('admin.events.*') ? 'active' : '' }}"
                         href="{{ route('admin.events.index') }}">
                         <i class="fas fa-calendar-check"></i>
                         Events
                     </a>
+                    
+                    <!-- Videos -->
                     <a class="nav-link {{ request()->routeIs('videos.*') ? 'active' : '' }}"
                         href="{{ route('videos.index') }}">
                         <i class="fas fa-video"></i>
                         Videos
                     </a>
+                    
+                    <!-- Gallery -->
                     <a class="nav-link {{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}"
                         href="{{ route('admin.gallery.index') }}">
                         <i class="fas fa-images"></i>
                         Gallery
                     </a>
+                    
+                    <!-- Categories -->
                     <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"
                         href="{{ route('categories.index') }}">
                         <i class="fas fa-tags"></i>
                         Categories
                     </a>
-            </div>
+                </div>
+            @endif
 
-            <div class="nav-divider"></div>
+            @if(auth()->user()->hasAnyRole(['super_admin', 'admin', 'author', 'editor']))
+                <div class="nav-divider"></div>
+            @endif
 
-            <!-- Page Management Section -->
-            <div class="nav-section">
-                <div class="nav-section-title">Page Management</div>
-                <a class="nav-link {{ request()->routeIs('admin.navbar-footer.edit') ? 'active' : '' }}"
-                    href="{{ route('admin.navbar-footer.edit') }}">
-                    <i class="fas fa-sliders-h"></i>
-                    Navigation & Footer
-                </a>
-                <a class="nav-link {{ request()->routeIs('admin.home.edit') ? 'active' : '' }}"
-                    href="{{ route('admin.home.edit') }}">
-                    <i class="fas fa-home"></i>
-                    Home Page
-                </a>
-                <a class="nav-link {{ request()->routeIs('admin.about.edit') ? 'active' : '' }}"
-                    href="{{ route('admin.about.edit') }}">
-                    <i class="fas fa-info-circle"></i>
-                    About Us
-                </a>
-                <a class="nav-link {{ request()->routeIs('admin.contact.edit') ? 'active' : '' }}"
-                    href="{{ route('admin.contact.edit') }}">
-                    <i class="fas fa-address-book"></i>
-                    Contact
-                </a>
-                @can('heroes.view')
+            <!-- Page Management Section - UNTUK SUPER ADMIN, ADMIN, EDITOR -->
+            @if(auth()->user()->hasAnyRole(['super_admin', 'admin', 'editor']))
+                <div class="nav-section">
+                    <div class="nav-section-title">Page Management</div>
+                    
+                    <!-- Navigation & Footer -->
+                    <a class="nav-link {{ request()->routeIs('admin.navbar-footer.edit') ? 'active' : '' }}"
+                        href="{{ route('admin.navbar-footer.edit') }}">
+                        <i class="fas fa-sliders-h"></i>
+                        Navigation & Footer
+                    </a>
+                    
+                    <!-- Home Page -->
+                    <a class="nav-link {{ request()->routeIs('admin.home.edit') ? 'active' : '' }}"
+                        href="{{ route('admin.home.edit') }}">
+                        <i class="fas fa-home"></i>
+                        Home Page
+                    </a>
+                    
+                    <!-- About Us -->
+                    <a class="nav-link {{ request()->routeIs('admin.about.edit') ? 'active' : '' }}"
+                        href="{{ route('admin.about.edit') }}">
+                        <i class="fas fa-info-circle"></i>
+                        About Us
+                    </a>
+                    
+                    <!-- Contact -->
+                    <a class="nav-link {{ request()->routeIs('admin.contact.edit') ? 'active' : '' }}"
+                        href="{{ route('admin.contact.edit') }}">
+                        <i class="fas fa-address-book"></i>
+                        Contact
+                    </a>
+                    
+                    <!-- Hero Sections -->
                     <a class="nav-link {{ request()->routeIs('admin.hero.*') ? 'active' : '' }}"
                         href="{{ route('admin.hero.index') }}">
                         <i class="fas fa-image"></i>
                         Hero Sections
                     </a>
-                @endcan
-            </div>
+                </div>
+            @endif
 
-            <div class="nav-divider"></div>
+            @if(auth()->user()->hasAnyRole(['super_admin', 'admin', 'editor']))
+                <div class="nav-divider"></div>
+            @endif
 
-            <!-- System Section -->
-            <div class="nav-section">
-                <div class="nav-section-title">System</div>
-                <a class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}"
-                    href="{{ route('settings.index') }}">
-                    <i class="fas fa-cog"></i>
-                    Settings
-                </a>
+            <!-- System Section - UNTUK SUPER ADMIN, ADMIN, EDITOR -->
+            @if(auth()->user()->hasAnyRole(['super_admin', 'admin', 'editor']))
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    
+                    <!-- Settings -->
+                    <a class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}"
+                        href="{{ route('settings.index') }}">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
 
-                <!-- Impersonation Stop Button -->
-                @if (session()->has('impersonator_id'))
-                    <form action="{{ route('admin.users.stop-impersonating') }}" method="POST" class="logout-form">
+                    <!-- Impersonation Stop Button -->
+                    @if (session()->has('impersonator_id'))
+                        <form action="{{ route('admin.users.stop-impersonating') }}" method="POST" class="logout-form">
+                            @csrf
+                            <button type="submit" class="nav-link logout-button w-full text-left"
+                                style="color: #ffb347;">
+                                <i class="fas fa-user-secret"></i>
+                                Stop Impersonating
+                            </button>
+                        </form>
+                    @endif
+
+                    <!-- Regular Logout -->
+                    <form action="{{ route('logout') }}" method="POST" class="logout-form">
                         @csrf
-                        <button type="submit" class="nav-link logout-button w-full text-left"
-                            style="color: #ffb347;">
-                            <i class="fas fa-user-secret"></i>
-                            Stop Impersonating
+                        <button type="submit" class="nav-link logout-button w-full text-left">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
                         </button>
                     </form>
-                @endif
-
-                <!-- Regular Logout -->
-                <form action="{{ route('logout') }}" method="POST" class="logout-form">
-                    @csrf
-                    <button type="submit" class="nav-link logout-button w-full text-left">
-                        <i class="fas fa-sign-out-alt"></i>
-                        Logout
-                    </button>
-                </form>
-            </div>
+                </div>
+            @else
+                <!-- Jika user bukan super_admin, admin, atau editor, hanya tampilkan logout -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Account</div>
+                    <form action="{{ route('logout') }}" method="POST" class="logout-form">
+                        @csrf
+                        <button type="submit" class="nav-link logout-button w-full text-left">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            @endif
         </nav>
 
         <footer class="sidebar-footer">
@@ -866,16 +851,21 @@
 
             // Smooth content transition
             mainContent.style.transition = 'margin-left var(--transition-default), opacity var(--transition-default)';
+
+            // Hide empty sections
+            hideEmptySections();
         });
 
-        // Permission-based menu handling
-        window.toggleMenuByPermission = function(permission) {
-            const menuItems = document.querySelectorAll(`[data-permission="${permission}"]`);
-            menuItems.forEach(item => {
-                item.style.display = 'none';
+        // Function to hide empty sections
+        function hideEmptySections() {
+            const sections = document.querySelectorAll('.nav-section');
+            sections.forEach(section => {
+                const links = section.querySelectorAll('.nav-link:not(.logout-button)');
+                if (links.length === 0) {
+                    section.style.display = 'none';
+                }
             });
         }
     </script>
 </body>
-
 </html>

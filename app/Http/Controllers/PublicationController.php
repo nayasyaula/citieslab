@@ -24,7 +24,6 @@ class PublicationController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%")
-                    ->orWhere('author', 'like', "%{$search}%")
                     ->orWhere('news_keywords', 'like', "%{$search}%");
             });
         }
@@ -71,8 +70,6 @@ class PublicationController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'author' => 'nullable|string|max:255',
-            'publisher' => 'nullable|string|max:255',
             'publication_date' => 'nullable|date',
             'pages' => 'nullable|integer|min:1',
             'category_id' => 'nullable|exists:categories,id',
@@ -169,7 +166,6 @@ class PublicationController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'author' => 'nullable|string|max:255',
             'publisher' => 'nullable|string|max:255',
             'publication_date' => 'nullable|date',
             'pages' => 'nullable|integer|min:1',
@@ -399,12 +395,4 @@ class PublicationController extends Controller
         return redirect()->back()->with('success', 'Publication unpublished successfully.');
     }
 
-    public function __construct()
-    {
-        $this->middleware('permission:publications.view')->only(['index', 'show']);
-        $this->middleware('permission:publications.create')->only(['create', 'store']);
-        $this->middleware('permission:publications.edit')->only(['edit', 'update']);
-        $this->middleware('permission:publications.delete')->only(['destroy']);
-        $this->middleware('permission:publications.publish')->only(['publish', 'unpublish']);
-    }
 }

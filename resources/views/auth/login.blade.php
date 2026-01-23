@@ -14,7 +14,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #1D546C 0%, #1A3D64 50%, #2A9D8F 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -95,7 +95,7 @@
             font-size: 2.2rem;
             font-weight: 800;
             letter-spacing: -0.5px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -184,7 +184,7 @@
         .login-btn {
             width: 100%;
             padding: 1rem;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             border: none;
             border-radius: 12px;

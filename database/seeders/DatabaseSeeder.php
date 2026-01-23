@@ -21,7 +21,6 @@ class DatabaseSeeder extends Seeder
             NewsSeeder::class,
             EventSeeder::class,
             VideoSeeder::class,
-            PermissionSeeder::class,
         ]);
     }
 }

@@ -65,7 +65,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -258,7 +258,7 @@
         }
 
         .add-social-btn {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             border: none;
             padding: 0.75rem 1.5rem;
@@ -386,7 +386,7 @@
         }
 
         .btn-submit {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
         }

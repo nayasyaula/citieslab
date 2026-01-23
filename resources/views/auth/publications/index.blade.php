@@ -97,7 +97,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -201,7 +201,7 @@
         }
 
         .publications-table thead {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
         }
 
         .publications-table th {
@@ -386,7 +386,7 @@
         }
 
         .add-new-btn {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
             color: white;
             padding: 0.75rem 1.5rem;
             border-radius: 10px;
@@ -446,30 +446,6 @@
         .delete-btn:hover {
             background: #ef4444;
             color: white;
-        }
-
-        .view-btn {
-            background: rgba(16, 185, 129, 0.1);
-            color: #10b981;
-            border: 1px solid rgba(16, 185, 129, 0.2);
-        }
-
-        .view-btn:hover {
-            background: #10b981;
-            color: white;
-        }
-
-        /* Badge Text */
-        .badge-text {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.25rem 0.625rem;
-            border-radius: 12px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-            color: white;
-            margin-top: 0.25rem;
         }
 
         /* Empty State */
@@ -828,9 +804,6 @@
                                         @if ($publication->description)
                                             <div class="description-text">{{ Str::limit($publication->description, 80) }}</div>
                                         @endif
-                                        @if ($publication->badge_text)
-                                            <div class="badge-text">{{ $publication->badge_text }}</div>
-                                        @endif
                                     </td>
                                     <td>
                                         <span class="type-badge {{ $publication->is_external ? 'type-external' : 'type-internal' }}">
@@ -879,18 +852,6 @@
                                     </td>
                                     <td class="actions-cell">
                                         <div class="action-buttons">
-                                            @if ($publication->status === 'published')
-                                                <a href="{{ route('publications.show', $publication->slug) }}" 
-                                                   target="_blank" 
-                                                   class="action-btn view-btn"
-                                                   title="View Public Page">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                                    </svg>
-                                                </a>
-                                            @endif
-
                                             <a href="{{ route('admin.publications.edit', $publication) }}" 
                                                class="action-btn edit-btn"
                                                title="Edit Publication">
