@@ -840,7 +840,7 @@
                 <!-- Events Section -->
                 <div class="mb-12">
                     <div class="section-header">
-                        <h2 class="section-title">UPCOMING EVENTS</h2>
+                        <h2 class="section-title">EVENTS</h2>
                         <p class="section-description">Join our workshops, conferences, and community activities</p>
                     </div>
 
@@ -850,15 +850,40 @@
                             @foreach ($events as $item)
                                 @php
                                     $isUpcoming =
-                                        $item->publish_date && \Carbon\Carbon::parse($item->publish_date)->isFuture();
+                                        $item->start_date && \Carbon\Carbon::parse($item->start_date)->isFuture();
+                                    $statusClass = $isUpcoming ? 'status-upcoming' : 'status-past';
+                                    $statusText = $isUpcoming ? 'Upcoming' : 'Past Event';
                                 @endphp
 
-                                <a href="{{ route('events.show', $item->id) }}" class="event-card"
+                                <a href="{{ route('events.show', $item->slug) }}" class="event-card"
                                     style="animation-delay: {{ 0.9 + $loop->index * 0.2 }}s;">
                                     <div class="card-image">
                                         @if ($item->image_url)
-                                            <img src="{{ Storage::url($item->image_url) }}" alt="{{ $item->title }}"
-                                                loading="lazy">
+                                            @php
+                                                $imageUrl = null;
+                                                $imagePath = $item->image_url;
+
+                                                // Handle image path
+                                                if (
+                                                    str_contains($imagePath, 'http://') ||
+                                                    str_contains($imagePath, 'https://')
+                                                ) {
+                                                    $imagePath = str_replace(url('/storage/'), '', $imagePath);
+                                                    $imagePath = str_replace('storage/', '', $imagePath);
+                                                    $fileExists = Storage::disk('public')->exists($imagePath);
+                                                    $imageUrl = $fileExists ? Storage::url($imagePath) : null;
+                                                } else {
+                                                    $fileExists = Storage::disk('public')->exists($imagePath);
+                                                    $imageUrl = $fileExists ? Storage::url($imagePath) : null;
+                                                }
+                                            @endphp
+
+                                            @if ($imageUrl)
+                                                <img src="{{ $imageUrl }}" alt="{{ $item->title }}" loading="lazy">
+                                            @else
+                                                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                                    alt="{{ $item->title }}" loading="lazy">
+                                            @endif
                                         @else
                                             <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
                                                 alt="{{ $item->title }}" loading="lazy">
@@ -866,17 +891,15 @@
                                     </div>
                                     <div class="card-content">
                                         <h3 class="card-title">{{ $item->title }}</h3>
-                                        <p>{{ $item->subtitle }}</p>
-
-                                        <div class="event-status">
-                                            @if ($isUpcoming)
-                                                <span class="status-upcoming">● Upcoming</span>
-                                            @elseif($item->publish_date && \Carbon\Carbon::parse($item->publish_date)->isPast())
-                                                <span class="status-past">● Past Event</span>
-                                            @endif
-                                        </div>
+                                        <span class="{{ $statusClass }}">{{ $statusText }}</span>
 
                                         <div class="card-meta">
+                                            @if ($item->start_date)
+                                                <span
+                                                    style="display: block; margin-top: 5px; color: #718096; font-size: 0.875rem;">
+                                                    {{ \Carbon\Carbon::parse($item->start_date)->format('M d, Y') }}
+                                                </span>
+                                            @endif
                                             <span class="read-more">View Details →</span>
                                         </div>
                                     </div>
@@ -886,9 +909,9 @@
                     @else
                         <div class="empty-state">
                             <div class="empty-icon">📅</div>
-                            <h3 class="empty-title">No Upcoming Events</h3>
-                            <p class="section-description">Stay tuned for upcoming workshops, conferences, and activities.
-                            </p>
+                            <h3 class="empty-title">No Events Available</h3>
+                            <p class="section-description">Check back later for upcoming workshops, conferences, and
+                                activities.</p>
                         </div>
                     @endif
                 </div>
@@ -942,7 +965,7 @@
                                         </div>
                                     </div>
                                     <div class="card-content">
-                                        <h3 class="card-title">{{ $item->title }}  - {{ $item->description }}</h3>
+                                        <h3 class="card-title">{{ $item->title }} - {{ $item->description }}</h3>
                                         <div class="card-meta">
                                             <span class="read-more">Watch Now →</span>
                                         </div>

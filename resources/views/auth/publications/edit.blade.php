@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Edit Publication - CITIESLAB')
+@section('title', 'Edit Publication')
 
 @section('content')
     @php
@@ -8,6 +8,7 @@
     @endphp
 
     <style>
+        /* (CSS tetap sama seperti sebelumnya) */
         :root {
             --color-primary: #1D546C;
             --color-secondary: #1A3D64;
@@ -866,21 +867,25 @@
                     @enderror
                 </div>
 
-                <!-- Publication Type -->
+                <!-- Publication Type - FIXED SECTION -->
                 <div class="form-group">
                     <label class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         Publication Type
                     </label>
 
-                    <div class="checkbox-container" role="checkbox" aria-checked="{{ old('is_external', $publication->is_external) ? 'true' : 'false' }}"
-                         tabindex="0" aria-label="External Publication checkbox">
-                        <input type="checkbox" id="is_external" name="is_external" value="1"
-                            {{ old('is_external', $publication->is_external) ? 'checked' : '' }} class="checkbox-toggle">
+                    <!-- FIX: Hidden input dengan name berbeda -->
+                    <input type="hidden" id="is_external_hidden" name="is_external" 
+                           value="{{ old('is_external', $publication->is_external) ? '1' : '0' }}">
+
+                    <div class="checkbox-container" role="checkbox" 
+                         aria-checked="{{ old('is_external', $publication->is_external) ? 'true' : 'false' }}"
+                         tabindex="0" aria-label="External Publication checkbox"
+                         id="checkbox-container">
+                        <input type="checkbox" id="is_external_checkbox" class="checkbox-toggle">
                         <div class="checkbox-input {{ old('is_external', $publication->is_external) ? 'checked' : '' }}"
                             id="checkbox-visual">
                             @if (old('is_external', $publication->is_external))
@@ -894,8 +899,7 @@
                         <span class="checkbox-label">External Publication (Link Only)</span>
                     </div>
                     <p class="form-text">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -906,7 +910,7 @@
                 <!-- External Link (Conditional) -->
                 <div class="form-group" id="external_url_group"
                     style="display: {{ old('is_external', $publication->is_external) ? 'block' : 'none' }};">
-                    <label class="form-label {{ $publication->is_external ? 'required' : '' }}" for="external_url">
+                    <label class="form-label" for="external_url">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -916,7 +920,7 @@
                     </label>
                     <input type="url" class="form-control" id="external_url" name="external_url"
                         value="{{ old('external_url', $publication->external_url) }}"
-                        placeholder="https://example.com/publication" {{ $publication->is_external ? 'required' : '' }}>
+                        placeholder="https://example.com/publication">
                     <p class="form-text">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
@@ -1132,8 +1136,10 @@
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 // Toggle between external URL and PDF upload
-                const isExternalCheckbox = document.getElementById('is_external');
+                const isExternalCheckbox = document.getElementById('is_external_checkbox');
+                const hiddenInput = document.getElementById('is_external_hidden');
                 const checkboxVisual = document.getElementById('checkbox-visual');
+                const checkboxContainer = document.getElementById('checkbox-container');
                 const pdfUploadSection = document.getElementById('pdf_upload_section');
                 const externalUrlGroup = document.getElementById('external_url_group');
                 const externalUrlInput = document.getElementById('external_url');
@@ -1141,10 +1147,23 @@
                 const removeImageCheckbox = document.getElementById('remove_image');
                 const removeImageVisual = document.getElementById('remove-image-checkbox');
 
+                // Initialize checkbox state
+                if (hiddenInput && hiddenInput.value === '1') {
+                    isExternalCheckbox.checked = true;
+                    if (checkboxVisual) {
+                        checkboxVisual.classList.add('checked');
+                        checkboxVisual.innerHTML = `
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                        `;
+                    }
+                }
+
                 // Handle checkbox visual state for external type
-                if (checkboxVisual && isExternalCheckbox) {
+                if (checkboxContainer && isExternalCheckbox) {
                     // Keyboard support for checkbox
-                    checkboxVisual.addEventListener('keydown', function(e) {
+                    checkboxContainer.addEventListener('keydown', function(e) {
                         if (e.key === ' ' || e.key === 'Enter') {
                             e.preventDefault();
                             isExternalCheckbox.checked = !isExternalCheckbox.checked;
@@ -1153,7 +1172,7 @@
                         }
                     });
 
-                    checkboxVisual.addEventListener('click', function(e) {
+                    checkboxContainer.addEventListener('click', function(e) {
                         e.preventDefault();
                         isExternalCheckbox.checked = !isExternalCheckbox.checked;
                         updateCheckboxVisual();
@@ -1166,7 +1185,7 @@
                     });
 
                     function updateCheckboxVisual() {
-                        checkboxVisual.setAttribute('aria-checked', isExternalCheckbox.checked);
+                        checkboxContainer.setAttribute('aria-checked', isExternalCheckbox.checked);
                         if (isExternalCheckbox.checked) {
                             checkboxVisual.classList.add('checked');
                             checkboxVisual.innerHTML = `
@@ -1174,11 +1193,23 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
                         `;
+                            // Update hidden input
+                            if (hiddenInput) {
+                                hiddenInput.value = '1';
+                            }
                         } else {
                             checkboxVisual.classList.remove('checked');
                             checkboxVisual.innerHTML = '';
+                            // Update hidden input
+                            if (hiddenInput) {
+                                hiddenInput.value = '0';
+                            }
                         }
                     }
+                    
+                    // Initialize
+                    updateCheckboxVisual();
+                    toggleFields();
                 }
 
                 // Handle remove image checkbox
@@ -1242,12 +1273,6 @@
                             pdfFileInput.setAttribute('aria-required', !hasExistingPDF);
                         }
                     }
-                }
-
-                // Initialize
-                if (isExternalCheckbox) {
-                    toggleFields();
-                    updateCheckboxVisual();
                 }
 
                 // File upload drag and drop
@@ -1399,7 +1424,6 @@
                 from {
                     transform: rotate(0deg);
                 }
-
                 to {
                     transform: rotate(360deg);
                 }

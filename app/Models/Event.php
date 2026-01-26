@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
@@ -40,35 +41,33 @@ class Event extends Model
         return $this->belongsTo(Category::class);
     }
 
-    // Scope untuk event yang published
-    public function scopePublished($query)
-    {
-        return $query->where('status', 'published')
-            ->where('publish_date', '<=', now());
-    }
+public function scopePublished($query)
+{
+    return $query->where('status', 'published');
+}
 
-    // Scope untuk upcoming events
-    public function scopeUpcoming($query)
-    {
-        return $query->published()
-            ->where('start_date', '>', now())
-            ->orderBy('start_date', 'asc');
-    }
+public function scopeUpcoming($query)
+{
+    return $query->where('status', 'published')
+        ->where('start_date', '>', Carbon::now());
+}
 
-    // Scope untuk ongoing events
-    public function scopeOngoing($query)
-    {
-        return $query->published()
-            ->where('start_date', '<=', now())
-            ->where('end_date', '>=', now());
-    }
+public function scopeOngoing($query)
+{
+    $now = Carbon::now();
+    return $query->where('status', 'published')
+        ->where('start_date', '<=', $now)
+        ->where(function($q) use ($now) {
+            $q->where('end_date', '>=', $now)
+              ->orWhereNull('end_date');
+        });
+}
 
-    // Scope untuk past events
-    public function scopePast($query)
-    {
-        return $query->published()
-            ->where('end_date', '<', now());
-    }
+public function scopePast($query)
+{
+    return $query->where('status', 'published')
+        ->where('end_date', '<', Carbon::now());
+}
 
     // Accessor untuk keywords array
     public function getImageKeywordsArrayAttribute()

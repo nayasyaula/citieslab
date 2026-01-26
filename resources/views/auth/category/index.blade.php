@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Manage Categories')
+@section('title', 'Category Management')
 
 @section('content')
     <style>
@@ -122,6 +122,7 @@
                 opacity: 0;
                 transform: translateY(-10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -163,9 +164,17 @@
             border-radius: 5px 0 0 5px;
         }
 
-        .stat-primary { --stat-color: var(--color-primary); }
-        .stat-success { --stat-color: #38A169; }
-        .stat-info { --stat-color: #4299E1; }
+        .stat-primary {
+            --stat-color: var(--color-primary);
+        }
+
+        .stat-success {
+            --stat-color: #38A169;
+        }
+
+        .stat-info {
+            --stat-color: #4299E1;
+        }
 
         .stat-content {
             display: flex;
@@ -262,11 +271,6 @@
             padding-left: 3rem;
         }
 
-        .category-tree .fa-angle-right {
-            margin-right: 0.5rem;
-            color: var(--color-medium);
-        }
-
         /* ===== BADGES ===== */
         .type-badge {
             display: inline-block;
@@ -304,17 +308,6 @@
             background: var(--color-light);
             color: var(--color-dark);
             border: 1px solid var(--color-border);
-        }
-
-        .order-badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            background: white;
-            color: var(--color-dark);
-            border: 2px solid var(--color-border);
         }
 
         /* ===== ACTION BUTTONS ===== */
@@ -396,6 +389,36 @@
         }
 
         /* ===== MODAL STYLES ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
         .modal-container {
             background: white;
             border-radius: 16px;
@@ -411,6 +434,7 @@
                 opacity: 0;
                 transform: translateY(-20px) scale(0.95);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -432,7 +456,7 @@
             color: var(--color-dark);
         }
 
-        .close-btn {
+        .modal-close {
             background: none;
             border: none;
             color: var(--color-medium);
@@ -442,7 +466,7 @@
             transition: all 0.3s ease;
         }
 
-        .close-btn:hover {
+        .modal-close:hover {
             background: var(--color-light);
             color: var(--color-dark);
         }
@@ -642,6 +666,7 @@
                 opacity: 0;
                 transform: translateY(10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -653,12 +678,19 @@
         <!-- Header -->
         <div class="page-header">
             <h1 class="page-title">Category Management</h1>
+            <a href="{{ route('categories.create') }}" class="add-new-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add New Category
+            </a>
         </div>
 
         <!-- Success Alert -->
         @if (session('success'))
             <div class="alert alert-success">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {{ session('success') }}
@@ -677,71 +709,6 @@
                 </h2>
             </div>
 
-            <!-- Stats Cards -->
-            <div class="stats-grid">
-                <div class="stat-card stat-primary">
-                    <div class="stat-content">
-                        <div class="stat-text">
-                            <h6>Total Categories</h6>
-                            <h3>{{ $categories->count() }}</h3>
-                        </div>
-                        <div class="stat-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stat-card stat-success">
-                    <div class="stat-content">
-                        <div class="stat-text">
-                            <h6>Main Categories</h6>
-                            <h3>{{ $categories->where('parent_id', null)->count() }}</h3>
-                        </div>
-                        <div class="stat-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stat-card stat-info">
-                    <div class="stat-content">
-                        <div class="stat-text">
-                            <h6>Sub Categories</h6>
-                            <h3>{{ $categories->where('parent_id', '!=', null)->count() }}</h3>
-                        </div>
-                        <div class="stat-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 10h11M3 14h11m-11-4h11m-4 4h6M5 8v8a2 2 0 002 2h8a2 2 0 002-2V8a2 2 0 00-2-2H7a2 2 0 00-2 2z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="header-actions">
-                <div>
-                    <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--color-dark); margin-bottom: 0.5rem;">
-                        Category List
-                    </h3>
-                    <p style="color: var(--color-medium); margin: 0;">
-                        {{ count($categories) }} categories • {{ $categories->where('parent_id', null)->count() }} main • {{ $categories->where('parent_id', '!=', null)->count() }} sub
-                    </p>
-                </div>
-                <a href="{{ route('categories.create') }}" class="add-new-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                    </svg>
-                    Add New Category
-                </a>
-            </div>
-
             <!-- Categories Table -->
             <div class="table-container">
                 @if ($categories->isEmpty())
@@ -752,8 +719,7 @@
                         <a href="{{ route('categories.create') }}" class="add-new-btn">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 4v16m8-8H4" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                             </svg>
                             Create First Category
                         </a>
@@ -767,18 +733,22 @@
                                 <th>Type</th>
                                 <th>Parent</th>
                                 <th>Sub Categories</th>
-                                <th>Order</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($categories->where('parent_id', null) as $index => $category)
+                            @php
+                                $mainCategoryIndex = 0;
+                            @endphp
+                            @foreach ($categories->where('parent_id', null) as $category)
+                                @php $mainCategoryIndex++; @endphp
                                 <!-- Main Category -->
-                                <tr class="category-item fade-in">
-                                    <td>{{ $index + 1 }}</td>
+                                <tr class="category-item fade-in" data-id="{{ $category->id }}" data-type="main">
+                                    <td>{{ $mainCategoryIndex }}</td>
                                     <td>
                                         <strong>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="category-icon h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="category-icon h-5 w-5"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                                             </svg>
@@ -793,9 +763,11 @@
                                     </td>
                                     <td>
                                         @if ($category->children->count() > 0)
-                                            <span class="subcategory-badge">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            <span class="subcategory-badge" data-count="{{ $category->children->count() }}">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M5 13l4 4L19 7" />
                                                 </svg>
                                                 {{ $category->children->count() }} sub
                                             </span>
@@ -804,38 +776,60 @@
                                         @endif
                                     </td>
                                     <td>
-                                        <span class="order-badge">{{ $category->order }}</span>
-                                    </td>
-                                    <td>
                                         <div class="btn-group">
-                                            <a href="{{ route('categories.edit', ['category' => $category->id]) }}"
+                                            <a href="{{ route('categories.edit', ['type' => $category->type, 'category' => $category->id]) }}"
                                                 class="action-btn edit-btn">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                 </svg>
                                                 Edit
                                             </a>
-                                            <button type="button" class="action-btn delete-btn"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#deleteModal{{ $category->id }}">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                </svg>
-                                                Delete
-                                            </button>
+                                            @if (
+                                                $category->news->count() == 0 &&
+                                                    $category->events->count() == 0 &&
+                                                    $category->publications->count() == 0 &&
+                                                    $category->galleries->count() == 0)
+                                                <form
+                                                    action="{{ route('categories.destroy', ['type' => $category->type, 'category' => $category->id]) }}"
+                                                    method="POST"
+                                                    onsubmit="return confirm('Are you sure you want to delete this category?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="action-btn delete-btn">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <span class="text-danger small">
+                                                    In use
+                                                    @php
+                                                        $total =
+                                                            $category->news->count() +
+                                                            $category->events->count() +
+                                                            $category->publications->count() +
+                                                            $category->galleries->count();
+                                                    @endphp
+                                                    ({{ $total }})
+                                                </span>
+                                            @endif
                                         </div>
                                     </td>
                                 </tr>
 
                                 <!-- Sub Categories -->
-                                @foreach ($category->children as $childIndex => $child)
-                                    <tr class="category-tree category-item fade-in">
+                                @foreach ($category->children as $child)
+                                    <tr class="category-tree category-item fade-in" data-id="{{ $child->id }}"
+                                        data-type="sub" data-parent-id="{{ $category->id }}">
                                         <td></td>
                                         <td>
-                                            <i class="fas fa-angle-right text-muted me-2"></i>
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                class="h-4 w-4 inline mr-2 text-gray-400" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9 5l7 7-7 7" />
+                                            </svg>
                                             {{ $child->name }}
                                         </td>
                                         <td>
@@ -848,108 +842,49 @@
                                             <span class="text-muted" style="font-size: 0.875rem;">-</span>
                                         </td>
                                         <td>
-                                            <span class="order-badge">{{ $child->order }}</span>
-                                        </td>
-                                        <td>
                                             <div class="btn-group">
-                                                <a href="{{ route('categories.edit', ['category' => $child->id]) }}"
+                                                <a href="{{ route('categories.edit', ['type' => $child->type, 'category' => $child->id]) }}"
                                                     class="action-btn edit-btn">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
                                                             d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                     </svg>
                                                     Edit
                                                 </a>
-                                                <button type="button" class="action-btn delete-btn"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#deleteModal{{ $child->id }}">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                    </svg>
-                                                    Delete
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-                                    <!-- Delete Modal for Sub Category -->
-                                    <div class="modal fade" id="deleteModal{{ $child->id }}" tabindex="-1" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-container">
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title">Delete Sub Category</h5>
-                                                    <button type="button" class="close-btn" data-bs-dismiss="modal">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                                <div class="modal-body">
-                                                    <p>Are you sure you want to delete <strong>{{ $child->name }}</strong>?</p>
-                                                    <p class="text-muted">Parent: {{ $category->name }}</p>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                                        Cancel
-                                                    </button>
-                                                    <form action="{{ route('categories.destroy', ['category' => $child->id]) }}" method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger">
-                                                            Delete
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-
-                                <!-- Delete Modal for Main Category -->
-                                <div class="modal fade" id="deleteModal{{ $category->id }}" tabindex="-1" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <div class="modal-container">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title">Delete Category</h5>
-                                                <button type="button" class="close-btn" data-bs-dismiss="modal">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <p>Are you sure you want to delete <strong>{{ $category->name }}</strong>?</p>
-                                                @if ($category->children->count() > 0)
-                                                    <div style="background: rgba(245, 158, 11, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.3); margin-top: 1rem;">
-                                                        <div style="display: flex; align-items: center; gap: 0.5rem; color: #D97706; font-weight: 600; margin-bottom: 0.5rem;">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-                                                            </svg>
-                                                            Warning
-                                                        </div>
-                                                        <p style="margin: 0; font-size: 0.875rem; color: #7C2D12;">
-                                                            This category has {{ $category->children->count() }} sub-categories. They will also be deleted.
-                                                        </p>
-                                                    </div>
-                                                @endif
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                                    Cancel
-                                                </button>
-                                                <form action="{{ route('categories.destroy', ['category' => $category->id]) }}" method="POST">
+                                            @if (
+                                                $category->news->count() == 0 &&
+                                                    $category->events->count() == 0 &&
+                                                    $category->publications->count() == 0 &&
+                                                    $category->galleries->count() == 0)
+                                                <form
+                                                    action="{{ route('categories.destroy', ['type' => $child->type, 'category' => $child->id]) }}"
+                                                    method="POST"
+                                                    onsubmit="return confirm('Are you sure you want to delete this category?')">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger">
+                                                    <button type="submit" class="action-btn delete-btn">
                                                         Delete
                                                     </button>
                                                 </form>
+                                            @else
+                                                <span class="text-danger small">
+                                                    In use
+                                                    @php
+                                                        $total =
+                                                            $category->news->count() +
+                                                            $category->events->count() +
+                                                            $category->publications->count() +
+                                                            $category->galleries->count();
+                                                    @endphp
+                                                    ({{ $total }})
+                                                </span>
+                                            @endif
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
                             @endforeach
                         </tbody>
                     </table>
@@ -961,8 +896,10 @@
         <div class="alert alert-info" style="margin-top: 2rem;">
             <div style="display: flex; align-items: flex-start; gap: 1rem;">
                 <div style="flex-shrink: 0;">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                 </div>
                 <div>
@@ -970,8 +907,8 @@
                         About Categories
                     </h5>
                     <p style="margin: 0; color: var(--color-info); line-height: 1.6;">
-                        Categories help organize your content by topics and types. Main categories can have sub-categories 
-                        for better organization. Each category can be assigned to specific content types like News, 
+                        Categories help organize your content by topics and types. Main categories can have sub-categories
+                        for better organization. Each category can be assigned to specific content types like News,
                         Publications, Events, etc.
                     </p>
                 </div>
@@ -979,28 +916,184 @@
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+    <!-- Delete Modal (Satu modal untuk semua) -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalTitle">Delete Category</h5>
+                <button type="button" class="modal-close" onclick="closeModal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteModalText">Are you sure you want to delete <strong id="categoryName"></strong>?</p>
+                <p id="parentInfo" class="text-muted" style="display: none;"></p>
+                <div id="warningSection" style="display: none;">
+                    <div
+                        style="background: rgba(245, 158, 11, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.3); margin-top: 1rem;">
+                        <div
+                            style="display: flex; align-items: center; gap: 0.5rem; color: #D97706; font-weight: 600; margin-bottom: 0.5rem;">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                            Warning
+                        </div>
+                        <p style="margin: 0; font-size: 0.875rem; color: #7C2D12;" id="warningText"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                    Cancel
+                </button>
+                <form id="deleteForm" method="POST" action="">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Initialize all modals
+        // Variable untuk menyimpan data modal
+        let currentCategoryId = null;
+        let currentCategoryName = '';
+        let isMainCategory = false;
+        let hasChildren = false;
+        let parentName = '';
+
+        // Function to show delete modal
+        function showDeleteModal(id, name, isMain = false, childCount = 0, parent = '') {
+            currentCategoryId = id;
+            currentCategoryName = name;
+            isMainCategory = isMain;
+            hasChildren = childCount > 0;
+            parentName = parent;
+
+            // Update modal content
+            document.getElementById('categoryName').textContent = name;
+            document.getElementById('deleteModalTitle').textContent = isMain ? 'Delete Main Category' :
+                'Delete Sub Category';
+
+            // Show/hide parent info
+            const parentInfo = document.getElementById('parentInfo');
+            if (parent && !isMain) {
+                parentInfo.textContent = `Parent: ${parent}`;
+                parentInfo.style.display = 'block';
+            } else {
+                parentInfo.style.display = 'none';
+            }
+
+            // Show/hide warning section
+            const warningSection = document.getElementById('warningSection');
+            const warningText = document.getElementById('warningText');
+
+            if (isMain && hasChildren) {
+                warningText.textContent = `This category has ${childCount} sub-categories. They will also be deleted.`;
+                warningSection.style.display = 'block';
+            } else {
+                warningSection.style.display = 'none';
+            }
+
+            // Update form action
+            document.getElementById('deleteForm').action = `/categories/${id}`;
+
+            // Show modal
+            document.getElementById('deleteModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Add event listener untuk klik di luar modal
+            const modal = document.getElementById('deleteModal');
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // Add escape key listener
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        }
+
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+
+            // Reset variables
+            currentCategoryId = null;
+            currentCategoryName = '';
+            isMainCategory = false;
+            hasChildren = false;
+            parentName = '';
+
+            // Remove event listeners
+            const modal = document.getElementById('deleteModal');
+            const newModal = modal.cloneNode(true);
+            modal.parentNode.replaceChild(newModal, modal);
+        }
+
+        // Confirm form submission
+        document.getElementById('deleteForm').addEventListener('submit', function(e) {
+            if (!confirm(`Are you sure you want to permanently delete "${currentCategoryName}"?`)) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="loading"></div> Deleting...';
+            submitBtn.disabled = true;
+
+            // Reset button after 5 seconds (fallback)
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 5000);
+
+            return true;
+        });
+
+        // Initialize animations
         document.addEventListener('DOMContentLoaded', function() {
             // Fade in animation for table rows
             const rows = document.querySelectorAll('.fade-in');
             rows.forEach((row, index) => {
                 row.style.animationDelay = `${index * 0.05}s`;
             });
-            
-            // Confirm delete for forms (fallback)
-            document.querySelectorAll('form[method="POST"]').forEach(form => {
-                if (form.querySelector('input[name="_method"][value="DELETE"]')) {
-                    form.addEventListener('submit', function(e) {
-                        if (!confirm('Are you sure you want to delete this category?\nThis action cannot be undone.')) {
-                            e.preventDefault();
-                        }
-                    });
-                }
-            });
+
+            // Add animation for modal
+            const modal = document.getElementById('deleteModal');
+            modal.style.display = 'none';
+        });
+
+        // Fallback delete confirmation untuk form yang tidak menggunakan modal
+        document.querySelectorAll('form[method="POST"]').forEach(form => {
+            const deleteInput = form.querySelector('input[name="_method"][value="DELETE"]');
+            if (deleteInput && !form.id === 'deleteForm') {
+                form.addEventListener('submit', function(e) {
+                    const row = this.closest('tr');
+                    const categoryName = row?.querySelector('td:nth-child(2) strong, td:nth-child(2)')
+                        ?.textContent?.trim() || 'this category';
+                    if (!confirm(
+                            `Are you sure you want to delete ${categoryName}?\nThis action cannot be undone.`
+                        )) {
+                        e.preventDefault();
+                    }
+                });
+            }
         });
     </script>
 @endsection

@@ -79,11 +79,12 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/about/introduction', [AboutController::class, 'updateIntroduction'])->name('admin.about.update-introduction');
     Route::post('/about/foundation', [AboutController::class, 'updateFoundation'])->name('admin.about.update-foundation');
     // Activities CRUD
-    Route::get('/activities/{id}', [AboutController::class, 'getActivity'])->name('admin.activities.show');
-    Route::post('/activities', [AboutController::class, 'storeActivity'])->name('admin.activities.store');
-    Route::post('/activities/{id}/update', [AboutController::class, 'updateActivity'])->name('admin.activities.update');
-    Route::delete('/activities/{id}', [AboutController::class, 'destroyActivity'])->name('admin.activities.destroy');
-    /*
+// Activities CRUD
+    Route::post('/activities', [AboutController::class, 'storeActivity'])->name('activities.store');
+    Route::get('/activities/{id}/edit', [AboutController::class, 'editActivity'])->name('activities.edit');
+    Route::post('/activities/{id}/update', [AboutController::class, 'updateActivity'])->name('activities.update');
+    Route::delete('/activities/{id}', [AboutController::class, 'destroyActivity'])->name('activities.destroy');
+        /*
     |--------------------------------------------------------------------------
     | Publications Management
     |--------------------------------------------------------------------------
@@ -186,9 +187,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
     Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
-    Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
+    Route::get('/categories/{type}/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
     Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
-    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+    Route::delete('/categories/{type}/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
     Route::resource('users', UserController::class);
     Route::post('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])
@@ -212,7 +213,7 @@ Route::get('/contact', [ContactController::class, 'show'])->name('contact.show')
 
 // News & Events
 Route::get('/news', [NewsController::class, 'indexPublic'])->name('news');
-Route::get('/news/{id}', [NewsController::class, 'showPublic'])->name('news.show');
+Route::get('/news/{slug}', [NewsController::class, 'showPublic'])->name('news.show');
 Route::get('/events', [EventController::class, 'indexPublic'])->name('events');
 Route::get('/events/{slug}', [EventController::class, 'showPublic'])->name('events.show');
 Route::get('/videos', [VideoController::class, 'index'])->name('videos.index');
@@ -221,7 +222,7 @@ Route::get('/videos', [VideoController::class, 'index'])->name('videos.index');
 Route::get('/publications', [PublicationController::class, 'indexPublic'])->name('publications.index');
 Route::get('/publications/{id}/preview', [PublicationController::class, 'preview'])->name('publications.preview');
 Route::get('/publications/{id}/download', [PublicationController::class, 'download'])->name('publications.download');
-Route::get('/publications/{id}/{slug?}', [PublicationController::class, 'show'])->name('publications.show');
+Route::get('/publications/{slug?}', [PublicationController::class, 'showPublic'])->name('publications.show');
 
 // routes/web.php (temporary route)
 Route::get('/fix-publication-urls', function () {

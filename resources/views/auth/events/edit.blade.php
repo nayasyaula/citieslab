@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Edit Event - CITIESLAB')
+@section('title', 'Edit Event')
 
 @section('content')
     <style>
@@ -594,23 +594,6 @@
                     @enderror
                 </div>
 
-                <!-- Publish Date -->
-                <div class="form-group">
-                    <label for="publish_date" class="form-label required">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        Publish Date
-                    </label>
-                    <input type="date" id="publish_date" name="publish_date"
-                        class="form-control @error('publish_date') error @enderror"
-                        value="{{ old('publish_date', $event->publish_date ? $event->publish_date->format('Y-m-d') : date('Y-m-d')) }}" required>
-                    @error('publish_date')
-                        <div class="error-message">{{ $message }}</div>
-                    @enderror
-                </div>
-
                 <!-- Start Date -->
                 <div class="form-group">
                     <label for="start_date" class="form-label">
@@ -641,26 +624,6 @@
                         class="form-control @error('end_date') error @enderror"
                         value="{{ old('end_date', $event->end_date ? $event->end_date->format('Y-m-d\TH:i') : '') }}">
                     @error('end_date')
-                        <div class="error-message">{{ $message }}</div>
-                    @enderror
-                </div>
-
-                <!-- Location -->
-                <div class="form-group">
-                    <label for="location" class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        Location (Optional)
-                    </label>
-                    <input type="text" id="location" name="location"
-                        class="form-control @error('location') error @enderror" 
-                        value="{{ old('location', $event->location) }}"
-                        placeholder="Enter event location...">
-                    @error('location')
                         <div class="error-message">{{ $message }}</div>
                     @enderror
                 </div>
@@ -835,7 +798,6 @@
                             <label class="radio-item {{ old('status', $event->status) == $value ? 'selected' : '' }}">
                                 <input type="radio" name="status" value="{{ $value }}" class="radio-toggle"
                                     {{ old('status', $event->status) == $value ? 'checked' : '' }}>
-                                <div class="radio-input"></div>
                                 <span class="radio-label">{{ $label }}</span>
                             </label>
                         @endforeach

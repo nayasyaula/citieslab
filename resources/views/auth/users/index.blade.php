@@ -1,5 +1,7 @@
 @extends('auth.layouts.app')
 
+@section('title', 'User Management')
+
 @section('content')
 <div class="container">
     <!-- Page Header -->

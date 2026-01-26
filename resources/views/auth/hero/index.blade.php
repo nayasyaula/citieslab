@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Manage Hero Sections - CITIESLAB')
+@section('title', 'Hero Sections Management')
 
 @section('content')
     <style>

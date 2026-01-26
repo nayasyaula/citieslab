@@ -560,20 +560,11 @@
                         </select>
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 5l7 7-7 7" />
-                            </svg>
-                            Display Order
-                        </label>
-                        <input type="number" 
+                        <input type="hidden" 
                                name="order" 
                                value="{{ old('order', $nextOrder ?? 1) }}" 
                                class="form-control" 
                                min="1">
-                    </div>
 
                     <div class="checkbox-container">
                         <input type="checkbox" 

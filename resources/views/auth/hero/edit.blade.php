@@ -1,7 +1,7 @@
 {{-- resources/views/admin/hero/edit.blade.php --}}
 @extends('auth.layouts.app')
 
-@section('title', 'Edit ' . $pageConfig['name'] . ' Hero - CITIESLAB')
+@section('title', 'Edit ' . $pageConfig['name'] . ' Hero')
 
 @section('content')
     <style>

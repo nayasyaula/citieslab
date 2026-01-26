@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Manage Videos - CITIESLAB')
+@section('title', 'Videos Management')
 
 @section('content')
 <style>

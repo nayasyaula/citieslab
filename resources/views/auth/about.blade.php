@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Edit About Page')
+@section('title', 'About Page Content Management')
 
 @section('content')
     <style>
@@ -83,13 +83,21 @@
             border-radius: 5px 0 0 5px;
         }
 
+        /* Section Title Wrapper */
+        .section-title-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
         .section-title {
             font-size: 1.5rem;
             font-weight: 700;
             color: var(--text-dark);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 2px solid var(--primary-light);
+            margin: 0;
             display: flex;
             align-items: center;
             gap: 0.75rem;
@@ -99,6 +107,71 @@
             width: 1.5rem;
             height: 1.5rem;
             color: var(--primary-color);
+        }
+
+        /* Add Button yang lebih kecil dan tepat */
+        .add-btn {
+            background: linear-gradient(135deg, var(--color-primary) 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-md);
+            font-size: 0.9rem;
+            height: fit-content;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .add-btn svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        /* Atau alternatif button yang lebih minimalis */
+        .add-btn.minimal {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.875rem;
+        }
+
+        .add-btn.minimal:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .add-btn {
+                align-self: flex-start;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
         }
 
         /* Form Elements */
@@ -226,35 +299,6 @@
             line-height: 1.5;
         }
 
-        .view-more-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            text-decoration: underline;
-            padding: 0;
-            font-size: 0.875rem;
-            color: var(--primary-color);
-        }
-
-        .view-more-btn:hover {
-            text-decoration: none;
-            color: var(--secondary-color);
-        }
-
-        /* Order Badge */
-        .order-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 2rem;
-            height: 2rem;
-            background: var(--primary-light);
-            color: var(--primary-color);
-            border-radius: 50%;
-            font-weight: 600;
-            font-size: 0.875rem;
-        }
-
         /* Status Badge */
         .status-badge {
             padding: 0.25rem 0.75rem;
@@ -373,31 +417,6 @@
             border-radius: var(--radius-md);
         }
 
-        .add-btn {
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
-            color: white;
-            border: none;
-            padding: 0.875rem 1.75rem;
-            border-radius: var(--radius-lg);
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            box-shadow: var(--shadow-md);
-        }
-
-        .add-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .add-btn svg {
-            width: 1.25rem;
-            height: 1.25rem;
-        }
-
         /* Empty State */
         .empty-state {
             text-align: center;
@@ -448,6 +467,7 @@
             from {
                 opacity: 0;
             }
+
             to {
                 opacity: 1;
             }
@@ -469,6 +489,7 @@
                 opacity: 0;
                 transform: translateY(20px) scale(0.95);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -484,10 +505,12 @@
         }
 
         .modal-title {
-            font-size: 1.375rem;
+            font-size: 1.5rem;
             font-weight: 700;
-            color: var(--text-dark);
-            margin: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
 
         .modal-close {
@@ -606,33 +629,6 @@
             line-height: 1.2;
         }
 
-        /* Order Display Styles */
-        .order-display {
-            display: flex;
-            align-items: center;
-            padding: 0.875rem 1rem;
-            background: var(--hover-bg);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            font-size: 1rem;
-            color: var(--text-dark);
-        }
-
-        .order-value {
-            font-weight: 600;
-            color: var(--primary-color);
-            background: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--primary-light);
-        }
-
-        /* Order Input */
-        .order-input {
-            width: 80px;
-            text-align: center;
-        }
-
         /* Radio Group */
         .radio-group {
             display: flex;
@@ -646,12 +642,19 @@
             gap: 0.5rem;
             cursor: pointer;
             user-select: none;
+            font-size: 0.95rem;
+            color: var(--text-dark);
         }
 
         .radio-label input[type="radio"] {
             width: 1.125rem;
             height: 1.125rem;
             accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .radio-label:hover {
+            color: var(--primary-color);
         }
 
         /* Loading */
@@ -763,13 +766,13 @@
             .table-responsive {
                 border-radius: var(--radius-md);
             }
-            
+
             .activities-table th,
             .activities-table td {
                 padding: 0.875rem 1rem;
                 font-size: 0.875rem;
             }
-            
+
             .activity-description {
                 max-width: 200px;
             }
@@ -817,15 +820,15 @@
                 border: none;
                 background: transparent;
             }
-            
+
             .activities-table {
                 min-width: 600px;
             }
-            
+
             .table-header {
                 font-size: 0.75rem;
             }
-            
+
             .activity-description {
                 max-width: 150px;
             }
@@ -863,12 +866,6 @@
         <!-- Header -->
         <div class="page-header">
             <h1 class="page-title">Edit About Page</h1>
-            <button type="button" id="add-activity-btn" class="add-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
-                Add Activity
-            </button>
         </div>
 
         @if (session('success'))
@@ -931,152 +928,160 @@
 
         <!-- Core Activities Section -->
         <div class="section-card">
-            <h2 class="section-title">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-                Core Activities
-                <span class="text-sm font-normal text-gray-600 ml-2">({{ $activities->count() }})</span>
-            </h2>
+            <div class="section-title-wrapper">
+                <h2 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    Core Activities
+                    <span class="text-sm font-normal text-gray-600 ml-2">({{ $activities->count() }})</span>
+                </h2>
+                <button type="button" id="add-activity-btn" class="add-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Add Activity
+                </button>
+            </div>
 
             <!-- Activities Table -->
             <div class="activities-table-container" id="activities-table-container">
-                @if($activities->count() > 0)
-                <div class="table-responsive">
-                    <table class="activities-table">
-                        <thead>
-                            <tr>
-                                <th class="table-header">No</th>
-                                <th class="table-header">Icon</th>
-                                <th class="table-header">Title</th>
-                                <th class="table-header">Description</th>
-                                <th class="table-header">Order</th>
-                                <th class="table-header">Status</th>
-                                <th class="table-header text-center">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($activities as $index => $activity)
-                            <tr class="table-row" data-id="{{ $activity->id }}">
-                                <td class="table-cell">{{ $index + 1 }}</td>
-                                <td class="table-cell">
-                                    <div class="activity-icon-cell">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="activity-table-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            @switch($activity->icon)
-                                                @case('building')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                                                @break
+                @if ($activities->count() > 0)
+                    <div class="table-responsive">
+                        <table class="activities-table">
+                            <thead>
+                                <tr>
+                                    <th class="table-header">No</th>
+                                    <th class="table-header">Icon</th>
+                                    <th class="table-header">Title</th>
+                                    <th class="table-header">Description</th>
+                                    <th class="table-header">Status</th>
+                                    <th class="table-header text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($activities as $index => $activity)
+                                    <tr class="table-row" data-id="{{ $activity->id }}">
+                                        <td class="table-cell">{{ $index + 1 }}</td>
+                                        <td class="table-cell">
+                                            <div class="activity-icon-cell">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="activity-table-icon"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    @switch($activity->icon)
+                                                        @case('building')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                                        @break
 
-                                                @case('book-open')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                                                @break
+                                                        @case('book-open')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                                        @break
 
-                                                @case('academic-cap')
-                                                    <path d="M12 14l9-5-9-5-9 5 9 5z"/>
-                                                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
-                                                @break
+                                                        @case('academic-cap')
+                                                            <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                                                            <path
+                                                                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                                                        @break
 
-                                                @case('users')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5 2.5l-2.5 2.5-2.5-2.5" />
-                                                @break
+                                                        @case('users')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5 2.5l-2.5 2.5-2.5-2.5" />
+                                                        @break
 
-                                                @case('light-bulb')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                                                @break
+                                                        @case('light-bulb')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                                        @break
 
-                                                @case('shield-check')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                                                @break
+                                                        @case('shield-check')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                                        @break
 
-                                                @case('chart-bar')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                                                @break
+                                                        @case('chart-bar')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                                        @break
 
-                                                @case('globe')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                                                @break
+                                                        @case('globe')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                                                        @break
 
-                                                @case('wrench')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                                @break
+                                                        @case('wrench')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                        @break
 
-                                                @case('heart')
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                                                @break
+                                                        @case('heart')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                                        @break
 
-                                                @default
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                                            @endswitch
-                                        </svg>
-                                        <span class="icon-label">{{ ucfirst(str_replace('-', ' ', $activity->icon)) }}</span>
-                                    </div>
-                                </td>
-                                <td class="table-cell font-semibold">{{ $activity->title }}</td>
-                                <td class="table-cell">
-                                    <div class="activity-description">
-                                        {{ Str::limit($activity->content, 100) }}
-                                        @if(strlen($activity->content) > 100)
-                                        <button type="button" class="view-more-btn" 
-                                                onclick="viewFullDescription('{{ $activity->id }}', `{{ addslashes($activity->content) }}`)">
-                                            View More
-                                        </button>
-                                        @endif
-                                    </div>
-                                </td>
-                                <td class="table-cell">
-                                    <span class="order-badge">{{ $activity->order }}</span>
-                                </td>
-                                <td class="table-cell">
-                                    <span class="status-badge {{ $activity->is_active ? 'status-active' : 'status-inactive' }}">
-                                        {{ $activity->is_active ? 'Active' : 'Inactive' }}
-                                    </span>
-                                </td>
-                                <td class="table-cell">
-                                    <div class="flex justify-center space-x-2">
-                                        <button type="button" class="btn btn-primary btn-sm edit-activity-btn" 
-                                                data-id="{{ $activity->id }}" title="Edit">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                            </svg>
-                                        </button>
-                                        <button type="button" class="btn btn-danger btn-sm delete-activity-btn" 
-                                                data-id="{{ $activity->id }}" title="Delete">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                                                        @default
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                                    @endswitch
+                                                </svg>
+                                                <span
+                                                    class="icon-label">{{ ucfirst(str_replace('-', ' ', $activity->icon)) }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="table-cell font-semibold">{{ $activity->title }}</td>
+                                        <td class="table-cell">
+                                            <div class="activity-description">
+                                                {{ Str::limit($activity->content, 100) }}
+                                            </div>
+                                        </td>
+                                        <td class="table-cell">
+                                            <span
+                                                class="status-badge {{ $activity->is_active ? 'status-active' : 'status-inactive' }}">
+                                                {{ $activity->is_active ? 'Active' : 'Inactive' }}
+                                            </span>
+                                        </td>
+                                        <td class="table-cell">
+                                            <div class="flex justify-center space-x-2">
+                                                <button type="button" class="btn btn-primary btn-sm edit-activity-btn"
+                                                    data-id="{{ $activity->id }}" title="Edit">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                    </svg>
+                                                </button>
+                                                <button type="button" class="btn btn-danger btn-sm delete-activity-btn"
+                                                    data-id="{{ $activity->id }}" title="Delete">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 @else
-                <div class="empty-state">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    <p>No activities yet</p>
-                    <p class="subtext">Add your first activity to get started</p>
-                </div>
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <p>No activities yet</p>
+                        <p class="subtext">Add your first activity to get started</p>
+                    </div>
                 @endif
             </div>
         </div>
@@ -1124,10 +1129,19 @@
         <div id="activity-modal" class="modal-overlay">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3 class="modal-title" id="modal-title">Add New Activity</h3>
+                    <h3 class="modal-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        <span id="modal-title">Edit Navigation Item</span>
+                    </h3>
                     <button type="button" class="modal-close close-modal">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
                 </div>
@@ -1163,24 +1177,15 @@
                             </div>
                         </div>
 
-                        <!-- Order Display (Read-only, shown only when editing) -->
-                        <div class="form-group" id="order-display-group" style="display: none;">
-                            <label class="form-label">Current Order</label>
-                            <div class="order-display">
-                                <span id="current-order-display" class="order-value"></span>
-                                <small class="text-gray-500 ml-2">(Cannot be changed)</small>
-                            </div>
-                        </div>
-
                         <div class="form-group">
                             <label class="form-label">Status</label>
                             <div class="radio-group">
                                 <label class="radio-label">
-                                    <input type="radio" name="is_active" value="1" checked>
+                                    <input type="radio" name="is_active" value="1" id="is_active_1">
                                     <span>Active</span>
                                 </label>
                                 <label class="radio-label">
-                                    <input type="radio" name="is_active" value="0">
+                                    <input type="radio" name="is_active" value="0" id="is_active_0">
                                     <span>Inactive</span>
                                 </label>
                             </div>
@@ -1204,15 +1209,18 @@
                 <div class="modal-header">
                     <h3 class="modal-title">Activity Description</h3>
                     <button type="button" class="modal-close close-description-modal">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
                         <label class="form-label">Full Description</label>
-                        <div class="description-content p-3 bg-gray-50 rounded-lg border border-gray-200" id="full-description-content">
+                        <div class="description-content p-3 bg-gray-50 rounded-lg border border-gray-200"
+                            id="full-description-content">
                             <!-- Description will be loaded here -->
                         </div>
                     </div>
@@ -1243,8 +1251,7 @@
             const descModal = document.getElementById('description-modal');
 
             // Available icons
-            const icons = [
-                {
+            const icons = [{
                     value: 'building',
                     label: 'Building',
                     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>'
@@ -1327,39 +1334,30 @@
                 });
             }
 
-            // Show modal
-            function showModal(isEdit = false, activityId = null) {
-                modalTitle.textContent = isEdit ? 'Edit Activity' : 'Add New Activity';
-                activityIdInput.value = activityId || '';
-
-                // Reset form dan hapus error messages
+            // Open modal for ADD
+            function openAddModal() {
+                // Reset form
                 activityForm.reset();
-                document.querySelectorAll('.error-message').forEach(el => el.remove());
+                activityIdInput.value = '';
+                activityOrderInput.value = {{ $activities->count() + 1 }};
 
-                if (!isEdit) {
-                    // Mode ADD: set default values
-                    activityOrderInput.value = document.getElementById('activity-order').value || activitiesCount + 1;
-                    activityIconInput.value = 'shield-check';
+                // Set default values
+                document.getElementById('is_active_1').checked = true;
+                activityIconInput.value = 'shield-check';
 
-                    // Set default radio button
-                    document.querySelector('input[name="is_active"][value="1"]').checked = true;
+                // Set modal title
+                modalTitle.textContent = 'Add New Activity';
 
-                    // Sembunyikan order display
-                    document.getElementById('order-display-group').style.display = 'none';
-                }
-
-                // Initialize icon grid
+                // Initialize icon grid dan select default
                 initIconGrid();
-
-                // Select default icon
                 setTimeout(() => {
-                    const defaultIcon = document.querySelector(
-                        `.icon-option[data-value="${activityIconInput.value}"]`);
+                    const defaultIcon = document.querySelector('.icon-option[data-value="shield-check"]');
                     if (defaultIcon) {
                         defaultIcon.classList.add('selected');
                     }
-                }, 10);
+                }, 50);
 
+                // Show modal
                 modal.classList.add('active');
                 document.body.style.overflow = 'hidden';
             }
@@ -1369,7 +1367,8 @@
                 try {
                     showNotification('Loading activity...', 'info');
 
-                    const response = await fetch(`/activities/${activityId}`, {
+                    // Gunakan endpoint yang benar (sesuaikan dengan route Anda)
+                    const response = await fetch(`/activities/${activityId}/edit`, {
                         headers: {
                             'X-CSRF-TOKEN': csrfToken,
                             'Accept': 'application/json'
@@ -1382,52 +1381,43 @@
 
                     const data = await response.json();
 
-                    if (data.success) {
+                    if (data.success && data.activity) {
                         const activity = data.activity;
 
-                        // Reset form terlebih dahulu
-                        activityForm.reset();
+                        console.log('Activity data loaded:', activity);
 
                         // Set form values
                         activityIdInput.value = activity.id;
                         activityTitleInput.value = activity.title || '';
                         activityContentInput.value = activity.content || '';
                         activityIconInput.value = activity.icon || 'shield-check';
-                        activityOrderInput.value = activity.order || 1;
 
-                        // Set status
-                        document.querySelectorAll('input[name="is_active"]').forEach(radio => {
-                            radio.checked = (radio.value == activity.is_active);
-                        });
-
-                        // Show modal
-                        showModal(true, activityId);
-
-                        // Set order display
-                        const orderDisplayGroup = document.getElementById('order-display-group');
-                        const currentOrderDisplay = document.getElementById('current-order-display');
-
-                        if (orderDisplayGroup && currentOrderDisplay) {
-                            orderDisplayGroup.style.display = 'block';
-                            currentOrderDisplay.textContent = activity.order || 1;
+                        // Set radio buttons
+                        if (activity.is_active == 1) {
+                            document.getElementById('is_active_1').checked = true;
+                            document.getElementById('is_active_0').checked = false;
+                        } else {
+                            document.getElementById('is_active_1').checked = false;
+                            document.getElementById('is_active_0').checked = true;
                         }
 
-                        // Select icon after a short delay to ensure DOM is ready
+                        // Set modal title
+                        modalTitle.textContent = 'Edit Activity';
+
+                        // Initialize icon grid dan select correct icon
+                        initIconGrid();
                         setTimeout(() => {
                             const iconValue = activity.icon || 'shield-check';
                             const iconOption = document.querySelector(
                                 `.icon-option[data-value="${iconValue}"]`);
-
                             if (iconOption) {
-                                // Clear previous selection
-                                document.querySelectorAll('.icon-option').forEach(el => {
-                                    el.classList.remove('selected');
-                                });
-                                // Select the icon
                                 iconOption.classList.add('selected');
-                                activityIconInput.value = iconValue;
                             }
-                        }, 100);
+                        }, 50);
+
+                        // Show modal
+                        modal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
 
                     } else {
                         throw new Error(data.message || 'Failed to load activity');
@@ -1682,7 +1672,7 @@
             // Function to view full description
             function viewFullDescription(activityId, description) {
                 const descriptionContent = document.getElementById('full-description-content');
-                
+
                 descriptionContent.textContent = description;
                 descModal.classList.add('active');
                 document.body.style.overflow = 'hidden';
@@ -1695,9 +1685,7 @@
             }
 
             // Event Listeners
-            document.getElementById('add-activity-btn')?.addEventListener('click', () => {
-                showModal(false);
-            });
+            document.getElementById('add-activity-btn')?.addEventListener('click', openAddModal);
 
             document.querySelectorAll('.close-modal').forEach(btn => {
                 btn.addEventListener('click', closeModal);

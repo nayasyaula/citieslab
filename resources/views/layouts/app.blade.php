@@ -49,11 +49,7 @@
             box-shadow: none;
         }
 
-        /* header.scrolled {
-            background-color: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        } */
-
+        /* Scroll state */
         header.scrolled {
             background-color: rgba(255, 255, 255, 0.2);
             backdrop-filter: blur(10px);
@@ -73,6 +69,7 @@
             background-color: var(--color-dark);
         }
 
+        /* Logo */
         .logo {
             height: 50px;
             transition: all 0.3s ease;
@@ -85,6 +82,7 @@
             -webkit-filter: none;
         }
 
+        /* Desktop Navigation */
         .nav-link {
             position: relative;
             color: white;
@@ -124,7 +122,7 @@
             width: 100%;
         }
 
-        /* Mobile menu button */
+        /* Mobile Menu Button - DIPERBARUI */
         .mobile-menu-btn {
             width: 30px;
             height: 30px;
@@ -136,6 +134,7 @@
             border: none;
             cursor: pointer;
             padding: 0;
+            z-index: 1002;
         }
 
         .mobile-menu-btn span {
@@ -151,6 +150,12 @@
             background-color: #4B5563;
         }
 
+        /* Saat mobile menu aktif - Warna menu button */
+        header.mobile-menu-open .mobile-menu-btn span,
+        .mobile-menu-btn.active span {
+            background-color: var(--color-dark) !important;
+        }
+
         .mobile-menu-btn.active span:nth-child(1) {
             transform: rotate(45deg) translate(6px, 6px);
         }
@@ -163,29 +168,58 @@
             transform: rotate(-45deg) translate(7px, -7px);
         }
 
-        /* Mobile navigation menu */
+        /* Saat mobile menu aktif - Header jadi putih solid */
+        header.mobile-menu-open {
+            background-color: white !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        header.mobile-menu-open .logo {
+            filter: none !important;
+            -webkit-filter: none !important;
+        }
+
+        header.mobile-menu-open .nav-link {
+            color: var(--color-dark) !important;
+        }
+
+        /* Mobile Navigation Menu - DIPERBARUI */
         .mobile-menu {
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.5s ease;
+            background-color: white;
+            position: relative;
+            z-index: 1001;
+            margin-top: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
         .mobile-menu.active {
             max-height: 400px;
+            padding: 1rem 0;
         }
 
         .mobile-nav-link {
             display: block;
-            padding: 12px 0;
-            color: white;
+            padding: 12px 20px;
+            color: var(--color-dark);
             font-weight: 600;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
         }
 
         .mobile-nav-link:hover {
-            color: var(--color-light);
-            padding-left: 10px;
+            color: var(--color-primary);
+            background-color: rgba(29, 84, 108, 0.05);
+            padding-left: 30px;
+        }
+
+        .mobile-nav-link:last-child {
+            border-bottom: none;
         }
 
         /* Hero section untuk demo */
@@ -291,34 +325,7 @@
             color: var(--color-secondary);
         }
 
-        @media (max-width: 768px) {
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                text-align: center;
-            }
-
-            .contact-item {
-                justify-content: center;
-            }
-
-            .footer-links {
-                align-items: center;
-            }
-
-            .social-icons {
-                justify-content: center;
-            }
-
-            .logo {
-                height: 40px;
-            }
-
-            .hero-section h1 {
-                font-size: 2rem;
-            }
-        }
-
+        /* Hero Title Animation */
         .hero-title {
             font-size: 4.5rem;
             font-weight: 800;
@@ -361,11 +368,53 @@
                 transform: translateY(0);
             }
         }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .contact-item {
+                justify-content: center;
+            }
+
+            .footer-links {
+                align-items: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .logo {
+                height: 40px;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .mobile-menu {
+                margin-top: 0.5rem;
+            }
+        }
     </style>
 </head>
 
 <body class="bg-gray-50">
-    <!-- Header -->
     <header id="main-header">
         <nav class="container mx-auto px-6 py-4">
             <div class="flex justify-between items-center">
@@ -621,7 +670,6 @@
             </div>
         </div>
     </footer>
-
     <script>
         // JavaScript untuk navbar transparan dan mobile menu
         document.addEventListener('DOMContentLoaded', function() {
@@ -640,24 +688,46 @@
 
             // Fungsi untuk toggle mobile menu
             function toggleMobileMenu() {
-                mobileMenuBtn.classList.toggle('active');
+                const isActive = mobileMenuBtn.classList.toggle('active');
                 mobileMenu.classList.toggle('active');
 
-                // Jika menu terbuka, tutup saat klik link
+                // Toggle class mobile-menu-open di header
+                if (isActive) {
+                    header.classList.add('mobile-menu-open');
+                } else {
+                    header.classList.remove('mobile-menu-open');
+                }
+
+                // Jika menu terbuka, tambahkan event listener untuk menutup saat klik link
                 if (mobileMenu.classList.contains('active')) {
                     const mobileLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
                     mobileLinks.forEach(link => {
-                        link.addEventListener('click', () => {
-                            mobileMenuBtn.classList.remove('active');
-                            mobileMenu.classList.remove('active');
-                        });
+                        // Hapus event listener lama jika ada
+                        link.removeEventListener('click', closeMobileMenu);
+                        // Tambah event listener baru
+                        link.addEventListener('click', closeMobileMenu);
                     });
                 }
+            }
+
+            // Fungsi untuk menutup mobile menu
+            function closeMobileMenu() {
+                mobileMenuBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                header.classList.remove('mobile-menu-open');
             }
 
             // Event listeners
             window.addEventListener('scroll', handleScroll);
             mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+            // Tutup mobile menu saat klik di luar
+            document.addEventListener('click', function(event) {
+                const isClickInside = header.contains(event.target);
+                if (!isClickInside && mobileMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            });
 
             // Inisialisasi state awal
             handleScroll();
@@ -677,10 +747,10 @@
                     if (link.classList.contains('nav-link')) {
                         const afterStyle = document.createElement('style');
                         afterStyle.innerHTML = `
-                            .nav-link.active::after {
-                                width: 100% !important;
-                            }
-                        `;
+                        .nav-link.active::after {
+                            width: 100% !important;
+                        }
+                    `;
                         document.head.appendChild(afterStyle);
                     }
                 }

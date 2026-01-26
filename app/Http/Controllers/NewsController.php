@@ -24,10 +24,19 @@ class NewsController extends Controller
             ->latest('publish_date')
             ->paginate(12);
 
-        $events = Event::published()
-            ->latest('publish_date')
-            ->limit(3)
+        // Get upcoming events first, then past events
+        $upcomingEvents = Event::published()
+            ->where('publish_date', '>=', now())
+            ->orderBy('publish_date')
             ->get();
+
+        $pastEvents = Event::published()
+            ->where('publish_date', '<', now())
+            ->orderByDesc('publish_date')
+            ->get();
+
+        // Combine and limit total
+        $events = $upcomingEvents->merge($pastEvents)->take(6);
 
         $videos = Video::latest()
             ->limit(4)
@@ -67,8 +76,8 @@ class NewsController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%")
-                  ->orWhere('news_keywords', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhere('news_keywords', 'like', "%{$search}%");
             });
         }
 
@@ -120,15 +129,15 @@ class NewsController extends Controller
             $file = $request->file('image');
             $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
             $extension = $file->getClientOriginalExtension();
-            
+
             // Nama file custom atau default
-            $customName = $request->image_name 
+            $customName = $request->image_name
                 ? Str::slug($request->image_name) . '.' . $extension
                 : 'news-' . Str::slug($request->title) . '-' . time() . '.' . $extension;
-            
+
             $imagePath = $file->storeAs('news', $customName, 'public');
             $validated['image_url'] = $imagePath;
-            
+
             // Set image name jika kosong
             if (empty($validated['image_name'])) {
                 $validated['image_name'] = $originalName;
@@ -152,7 +161,7 @@ class NewsController extends Controller
 
         // Generate slug otomatis
         $validated['slug'] = Str::slug($request->title);
-        
+
         // Cek jika slug sudah ada
         $count = News::where('slug', $validated['slug'])->count();
         if ($count > 0) {
@@ -201,11 +210,11 @@ class NewsController extends Controller
             // Upload gambar baru dengan nama custom
             $file = $request->file('image');
             $extension = $file->getClientOriginalExtension();
-            
-            $customName = $request->image_name 
+
+            $customName = $request->image_name
                 ? Str::slug($request->image_name) . '.' . $extension
                 : 'news-' . Str::slug($request->title) . '-' . time() . '.' . $extension;
-            
+
             $imagePath = $file->storeAs('news', $customName, 'public');
             $validated['image_url'] = $imagePath;
         }
@@ -213,14 +222,14 @@ class NewsController extends Controller
         // Update image name jika changed
         if ($request->has('image_name') && $request->image_name !== $news->image_name) {
             $validated['image_name'] = $request->image_name;
-            
+
             // Jika ada file gambar, rename file
             if ($news->image_url && $request->hasFile('image') === false) {
                 $oldPath = $news->image_url;
                 $extension = pathinfo($oldPath, PATHINFO_EXTENSION);
                 $newFileName = Str::slug($request->image_name) . '.' . $extension;
                 $newPath = 'news/' . $newFileName;
-                
+
                 Storage::disk('public')->move($oldPath, $newPath);
                 $validated['image_url'] = $newPath;
             }
@@ -243,7 +252,7 @@ class NewsController extends Controller
         // Update slug jika title berubah
         if ($request->title !== $news->title) {
             $validated['slug'] = Str::slug($request->title);
-            
+
             // Cek jika slug sudah ada (selain dirinya sendiri)
             $count = News::where('slug', $validated['slug'])
                 ->where('id', '!=', $news->id)
@@ -281,15 +290,15 @@ class NewsController extends Controller
     private function generateKeywords($title, $content = null)
     {
         $keywords = [];
-        
+
         // Tambahkan kata dari judul
         $titleWords = preg_split('/\s+/', strtolower($title));
         $keywords = array_merge($keywords, array_slice($titleWords, 0, 5));
-        
+
         // Tambahkan kata umum untuk news
         $commonKeywords = ['news', 'update', 'information', 'latest', 'report', 'article'];
         $keywords = array_merge($keywords, $commonKeywords);
-        
+
         // Hapus duplikat dan join dengan koma
         $keywords = array_unique($keywords);
         return implode(',', array_slice($keywords, 0, 10)); // Max 10 keywords

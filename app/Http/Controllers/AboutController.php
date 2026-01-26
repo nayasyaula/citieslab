@@ -181,6 +181,25 @@ class AboutController extends Controller
         }
     }
 
+    // Get activity for edit form
+    public function editActivity($id)
+    {
+        try {
+            $activity = About::findOrFail($id);
+
+            return response()->json([
+                'success' => true,
+                'activity' => $activity
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error getting activity for edit: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Activity not found'
+            ], 404);
+        }
+    }
+
     public function updateActivity(Request $request, $id)
     {
         try {
@@ -260,23 +279,10 @@ class AboutController extends Controller
     }
 
     // Get single activity (for AJAX)
-    public function getActivity($id)
-    {
-        try {
-            $activity = About::findOrFail($id);
-
-            return response()->json([
-                'success' => true,
-                'activity' => $activity
-            ]);
-        } catch (\Exception $e) {
-            Log::error('Error getting activity: ' . $e->getMessage());
-            return response()->json([
-                'success' => false,
-                'message' => 'Activity not found'
-            ], 404);
-        }
-    }
+public function getActivity($id)
+{
+    return $this->editActivity($id);
+}
 
     public function storeActivity(Request $request)
     {

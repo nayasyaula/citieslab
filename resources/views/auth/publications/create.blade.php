@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Create Publication - CITIESLAB')
+@section('title', 'Create New Publication')
 
 @section('content')
     <style>

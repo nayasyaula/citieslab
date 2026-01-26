@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Add New Video - CITIESLAB')
+@section('title', 'Create Video')
 
 @section('content')
     <style>
@@ -29,6 +29,19 @@
             margin-bottom: 2rem;
             box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
             border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            border-radius: 5px 0 0 5px;
         }
 
         .section-header {
@@ -41,10 +54,21 @@
             font-size: 1.75rem;
             font-weight: 700;
             color: var(--color-dark);
-            margin: 0;
             display: flex;
             align-items: center;
             gap: 0.75rem;
+        }
+
+        .section-title svg {
+            width: 28px;
+            height: 28px;
+            color: var(--color-primary);
+        }
+
+        .section-subtitle {
+            color: var(--color-medium);
+            font-size: 1rem;
+            margin-top: 0.5rem;
         }
 
         .create-indicator {
@@ -262,26 +286,16 @@
 
     <div class="container">
         <div class="section-card">
-            <div class="section-header">
-                <h1 class="section-title">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                        width="28" height="28">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                    </svg>
-                    Add New Video
-                    <span class="create-indicator">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            width="16" height="16">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        NEW
-                    </span>
-                </h1>
-            </div>
+<div class="section-header">
+            <h1 class="section-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                New Video
+            </h1>
+            <p class="section-subtitle">Create a new video below</p>
+        </div>
 
             @if ($errors->any())
                 <div

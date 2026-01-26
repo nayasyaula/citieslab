@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Manage Publications - CITIESLAB')
+@section('title', 'Publications Management')
 
 @section('content')
     @php
@@ -737,7 +737,6 @@
                             @foreach($publications as $publication)
                                 <tr data-title="{{ strtolower($publication->title) }}" 
                                     data-description="{{ strtolower($publication->description) }}"
-                                    data-author="{{ strtolower($publication->author ?? '') }}"
                                     data-keywords="{{ strtolower($publication->news_keywords ?? '') }}"
                                     data-type="{{ $publication->is_external ? 'external' : 'internal' }}"
                                     data-category="{{ strtolower($publication->category?->name ?? '') }}"
@@ -793,14 +792,6 @@
                                     </td>
                                     <td class="title-cell">
                                         <div class="title-text">{{ $publication->title }}</div>
-                                        @if ($publication->author)
-                                            <div class="description-text" style="color: var(--primary-color); font-weight: 500;">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: inline-block; margin-right: 4px;">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                                </svg>
-                                                {{ $publication->author }}
-                                            </div>
-                                        @endif
                                         @if ($publication->description)
                                             <div class="description-text">{{ Str::limit($publication->description, 80) }}</div>
                                         @endif

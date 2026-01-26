@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Edit Navigation & Footer')
+@section('title', 'Navigation & Footer Content Management')
 
 @section('content')
     <style>
@@ -374,39 +374,99 @@
             color: #A0AEC0;
         }
 
-        .checkbox-container {
+        /* Radio Button Styles */
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-label {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
             cursor: pointer;
-        }
-
-        .checkbox-input {
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--border-color);
-            border-radius: 5px;
-            background: white;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .checkbox-input.checked {
-            background: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        .checkbox-input.checked svg {
-            color: white;
-        }
-
-        .checkbox-label {
             font-size: 0.95rem;
             color: var(--text-dark);
             font-weight: 500;
             user-select: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .radio-label:hover {
+            background: rgba(29, 84, 108, 0.05);
+            border-color: rgba(29, 84, 108, 0.1);
+        }
+
+        .radio-label input[type="radio"] {
+            display: none;
+            /* Sembunyikan radio default */
+        }
+
+        .radio-label span {
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .radio-label span::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            background: white;
+            transition: all 0.2s ease;
+        }
+
+        .radio-label span::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%) scale(0);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            transition: all 0.2s ease;
+        }
+
+        .radio-label input[type="radio"]:checked+span::before {
+            border-color: var(--primary-color);
+            background: rgba(29, 84, 108, 0.1);
+        }
+
+        .radio-label input[type="radio"]:checked+span::after {
+            transform: translateY(-50%) scale(1);
+        }
+
+        /* Atau alternatif styling yang lebih sederhana */
+        .radio-label.simple {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .radio-label.simple input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+            /* Gunakan browser default dengan warna custom */
+        }
+
+        .radio-label.simple span {
+            font-size: 0.95rem;
+            color: var(--text-dark);
         }
 
         /* Modal Actions */
@@ -619,6 +679,230 @@
                 width: 100%;
             }
         }
+
+        /* Additional Styles */
+        .custom-notification {
+            transform: translateX(100%);
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Action Buttons Styles */
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .edit-btn {
+            background: rgba(49, 130, 206, 0.1);
+            color: var(--edit-color);
+            border: 1px solid rgba(49, 130, 206, 0.2);
+        }
+
+        .edit-btn:hover {
+            background: var(--edit-color);
+            color: white;
+        }
+
+        .delete-btn {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger-color);
+            border: 1px solid rgba(229, 62, 62, 0.2);
+        }
+
+        .delete-btn:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Section Badge Styles */
+        .section-badge {
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* File Upload Styles */
+        .file-input-container {
+            position: relative;
+        }
+
+        .file-input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .file-label {
+            display: block;
+            padding: 1.5rem;
+            border: 2px dashed #CBD5E0;
+            border-radius: 12px;
+            text-align: center;
+            background: #F7FAFC;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .file-label:hover {
+            border-color: var(--primary-color);
+            background: rgba(29, 84, 108, 0.05);
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .file-text {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-subtext {
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        /* Image Preview Styles */
+        .image-preview-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            background: #F7FAFC;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-text {
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+        }
+
+        .no-image {
+            height: 150px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            border: 2px dashed #CBD5E0;
+            margin-bottom: 1rem;
+        }
+
+        .no-image svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            color: #A0AEC0;
+        }
+
+        /* Transition Utility */
+        .transition {
+            transition: all 0.3s ease;
+        }
+
+        /* Hover Background Utility */
+        .hover\:bg-gray-50:hover {
+            background-color: #F9FAFB;
+        }
+
+        /* Primary and Secondary Colors */
+        .bg-primary-color {
+            background-color: var(--primary-color);
+        }
+
+        .bg-secondary-color {
+            background-color: var(--secondary-color);
+        }
+
+        .hover\:bg-secondary-color:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Modal Button Colors */
+        .bg-green-600 {
+            background-color: #059669;
+        }
+
+        .hover\:bg-green-700:hover {
+            background-color: #047857;
+        }
+
+        .bg-red-600 {
+            background-color: #DC2626;
+        }
+
+        .hover\:bg-red-700:hover {
+            background-color: #B91C1C;
+        }
     </style>
 
     <div class="container">
@@ -629,7 +913,8 @@
 
         @if (session('success'))
             <div class="alert alert-success">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {{ session('success') }}
@@ -980,7 +1265,7 @@
         </div>
     </div>
 
-    <!-- Modal for Add/Edit Navigation Item -->
+    <!-- Modal for Edit Navigation Item -->
     <div id="navModal" class="modal-overlay hidden">
         <div class="modal-container">
             <div class="modal-header">
@@ -1026,17 +1311,18 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="checkbox-container">
-                        <input type="checkbox" id="modal-is_active" class="hidden checkbox-toggle">
-                        <div id="modal-checkboxInput" class="checkbox-input">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                        </div>
-                        <span class="checkbox-label">Active Menu Item</span>
-                    </label>
+                    <label class="form-label">Status</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="modal-is_active" value="1" id="modal-is_active-1">
+                            <span>Active</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="modal-is_active" value="0" id="modal-is_active-0">
+                            <span>Inactive</span>
+                        </label>
+                    </div>
+                    <div class="error-message" id="is_active-error"></div>
                 </div>
             </div>
 
@@ -1054,6 +1340,23 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
     <script>
+        // ========== FUNGSI UNTUK SET RADIO BUTTON STATE ==========
+        function setRadioState(isActive) {
+            const activeRadio = document.getElementById('modal-is_active-1');
+            const inactiveRadio = document.getElementById('modal-is_active-0');
+
+            if (activeRadio && inactiveRadio) {
+                if (isActive) {
+                    activeRadio.checked = true;
+                    inactiveRadio.checked = false;
+                } else {
+                    activeRadio.checked = false;
+                    inactiveRadio.checked = true;
+                }
+            }
+        }
+
+        // ========== DOMContentLoaded ==========
         document.addEventListener('DOMContentLoaded', function() {
             console.log('Navigation page loaded');
 
@@ -1078,17 +1381,6 @@
                 console.warn('navBody element not found for Sortable');
             }
 
-            // Initialize checkbox toggle for modal
-            const checkboxInput = document.getElementById('modal-checkboxInput');
-            const checkboxToggle = document.getElementById('modal-is_active');
-
-            if (checkboxInput && checkboxToggle) {
-                checkboxInput.addEventListener('click', function() {
-                    checkboxToggle.checked = !checkboxToggle.checked;
-                    this.classList.toggle('checked', checkboxToggle.checked);
-                });
-            }
-
             // Debug: Check if all elements exist
             console.log('Elements check:', {
                 modal: document.getElementById('navModal'),
@@ -1101,181 +1393,181 @@
             });
         });
 
-function openEditModal(item) {
-    console.log('Opening edit modal for item:', item);
-    console.log('Item ID:', item.id);
-    console.log('Item data:', JSON.stringify(item));
-    
-    // Set modal title
-    document.getElementById('modalTitleText').textContent = 'Edit Navigation Item';
-    document.getElementById('saveBtnText').textContent = 'Save Changes';
-    
-    // Set form values
-    document.getElementById('modal-title').value = item.title || '';
-    document.getElementById('modal-url').value = item.url || '';
-    
-    const isActive = item.is_active === true || item.is_active === 1;
-    document.getElementById('modal-is_active').checked = isActive;
-    
-    // Update checkbox UI
-    const checkboxInput = document.getElementById('modal-checkboxInput');
-    if (checkboxInput) {
-        if (isActive) {
-            checkboxInput.classList.add('checked');
-        } else {
-            checkboxInput.classList.remove('checked');
+        function openEditModal(item) {
+            console.log('Opening edit modal for item:', item);
+            console.log('Item ID:', item.id);
+            console.log('Item data:', JSON.stringify(item));
+
+            // Set modal title
+            document.getElementById('modalTitleText').textContent = 'Edit Navigation Item';
+            document.getElementById('saveBtnText').textContent = 'Save Changes';
+
+            // Set form values
+            document.getElementById('modal-title').value = item.title || '';
+            document.getElementById('modal-url').value = item.url || '';
+
+            // Set radio button state
+            const isActive = item.is_active === true || item.is_active === 1;
+            setRadioState(isActive);
+
+            // Store item id for later use - IMPORTANT!
+            window.currentItemId = item.id;
+            console.log('Set currentItemId to:', window.currentItemId);
+
+            // Show modal
+            const modal = document.getElementById('navModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                console.log('Modal shown');
+            } else {
+                console.error('Modal element not found!');
+            }
         }
-    }
-    
-    // Store item id for later use - IMPORTANT!
-    window.currentItemId = item.id;
-    console.log('Set currentItemId to:', window.currentItemId);
-    
-    // Show modal
-    const modal = document.getElementById('navModal');
-    if (modal) {
-        modal.classList.remove('hidden');
-        console.log('Modal shown');
-    } else {
-        console.error('Modal element not found!');
-    }
-}
 
         function closeModal() {
             document.getElementById('navModal').classList.add('hidden');
         }
 
-// Save Navigation Item (AJAX)
-function saveNavigationItem() {
-    const saveBtn = document.getElementById('modalSaveBtn');
-    const saveBtnText = document.getElementById('saveBtnText');
-    const originalText = saveBtnText.textContent;
+        // Save Navigation Item (AJAX)
+        function saveNavigationItem() {
+            const saveBtn = document.getElementById('modalSaveBtn');
+            const saveBtnText = document.getElementById('saveBtnText');
+            const originalText = saveBtnText.textContent;
 
-    // Show loading state
-    saveBtn.disabled = true;
-    saveBtnText.textContent = 'Saving...';
+            // Show loading state
+            saveBtn.disabled = true;
+            saveBtnText.textContent = 'Saving...';
 
-    // Get values from modal inputs
-    const itemId = window.currentItemId;
-    const title = document.getElementById('modal-title').value;
-    const url = document.getElementById('modal-url').value;
-    const isActive = document.getElementById('modal-is_active').checked ? 1 : 0;
+            // Get values from modal inputs
+            const itemId = window.currentItemId;
+            const title = document.getElementById('modal-title').value;
+            const url = document.getElementById('modal-url').value;
 
-    // Validate inputs
-    if (!title.trim() || !url.trim()) {
-        showNotification('Title and URL are required!', 'error');
-        saveBtn.disabled = false;
-        saveBtnText.textContent = originalText;
-        return;
-    }
+            // Get radio button value
+            const activeRadio = document.getElementById('modal-is_active-1');
+            const isActive = activeRadio ? (activeRadio.checked ? 1 : 0) : 1;
 
-    // Get CSRF token
-    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-    console.log('CSRF Token found:', !!csrfToken);
-    console.log('Item ID:', itemId);
-
-    // Gunakan route sesuai dengan yang ada di web.php
-    // Route: POST /navigation/update/{navigation}
-    const urlEndpoint = `/navigation/update/${itemId}`;
-    console.log('Endpoint URL:', urlEndpoint);
-    console.log('Data to send:', { title, url, is_active: isActive });
-
-    // Gunakan FormData
-    const formData = new FormData();
-    formData.append('_token', csrfToken);
-    formData.append('title', title);
-    formData.append('url', url);
-    formData.append('is_active', isActive);
-
-    // Debug: Show FormData contents
-    console.log('FormData contents:');
-    for (let [key, value] of formData.entries()) {
-        console.log(`${key}: ${value}`);
-    }
-
-    // Send request
-    fetch(urlEndpoint, {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': csrfToken,
-                'X-Requested-With': 'XMLHttpRequest',
-                'Accept': 'application/json'
-                // JANGAN set Content-Type untuk FormData
-            },
-            body: formData
-        })
-        .then(response => {
-            console.log('Response received - Status:', response.status, response.statusText);
-            console.log('Response OK?:', response.ok);
-            
-            // Handle specific errors
-            if (response.status === 404) {
-                throw new Error(`Route not found. Please check if the item with ID ${itemId} exists.`);
-            }
-            
-            if (response.status === 419) {
-                throw new Error('CSRF token mismatch. Please refresh the page and try again.');
-            }
-            
-            if (response.status === 422) {
-                return response.json().then(data => {
-                    const errors = Object.values(data.errors || {}).flat().join(', ');
-                    throw new Error(`Validation failed: ${errors}`);
-                });
-            }
-            
-            if (!response.ok) {
-                return response.text().then(text => {
-                    console.error('Raw error response:', text);
-                    throw new Error(`Server error (${response.status}): ${text.substring(0, 100)}...`);
-                });
-            }
-            
-            return response.json();
-        })
-        .then(data => {
-            console.log('Success response:', data);
-            
-            if (data && data.success) {
-                // Show success message
-                saveBtnText.innerHTML = '✓ Saved!';
-                saveBtn.classList.remove('modal-btn-save');
-                saveBtn.classList.add('bg-green-600');
-
-                // Update the table row with new data
-                updateTableRow(itemId, title, url, isActive);
-
-                // Close modal after success
-                setTimeout(() => {
-                    closeModal();
-                    saveBtn.disabled = false;
-                    saveBtnText.textContent = 'Save Changes';
-                    saveBtn.classList.remove('bg-green-600');
-                    saveBtn.classList.add('modal-btn-save');
-
-                    showNotification(data.message || 'Navigation item updated successfully!', 'success');
-                }, 1500);
-            } else {
-                throw new Error(data?.message || 'Invalid response format from server');
-            }
-        })
-        .catch(error => {
-            console.error('Fetch error:', error);
-            console.error('Error stack:', error.stack);
-            
-            saveBtnText.innerHTML = '✗ Error!';
-            saveBtn.classList.add('bg-red-600');
-
-            setTimeout(() => {
+            // Validate inputs
+            if (!title.trim() || !url.trim()) {
+                showNotification('Title and URL are required!', 'error');
                 saveBtn.disabled = false;
                 saveBtnText.textContent = originalText;
-                saveBtn.classList.remove('bg-red-600');
-                saveBtn.classList.add('modal-btn-save');
+                return;
+            }
 
-                showNotification(error.message || 'Failed to save. Please check console for details.', 'error');
-            }, 2000);
-        });
-}
+            // Get CSRF token
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            console.log('CSRF Token found:', !!csrfToken);
+            console.log('Item ID:', itemId);
+
+            // Gunakan route sesuai dengan yang ada di web.php
+            // Route: POST /navigation/update/{navigation}
+            const urlEndpoint = `/navigation/update/${itemId}`;
+            console.log('Endpoint URL:', urlEndpoint);
+            console.log('Data to send:', {
+                title,
+                url,
+                is_active: isActive
+            });
+
+            // Gunakan FormData
+            const formData = new FormData();
+            formData.append('_token', csrfToken);
+            formData.append('title', title);
+            formData.append('url', url);
+            formData.append('is_active', isActive);
+
+            // Debug: Show FormData contents
+            console.log('FormData contents:');
+            for (let [key, value] of formData.entries()) {
+                console.log(`${key}: ${value}`);
+            }
+
+            // Send request
+            fetch(urlEndpoint, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                        // JANGAN set Content-Type untuk FormData
+                    },
+                    body: formData
+                })
+                .then(response => {
+                    console.log('Response received - Status:', response.status, response.statusText);
+                    console.log('Response OK?:', response.ok);
+
+                    // Handle specific errors
+                    if (response.status === 404) {
+                        throw new Error(`Route not found. Please check if the item with ID ${itemId} exists.`);
+                    }
+
+                    if (response.status === 419) {
+                        throw new Error('CSRF token mismatch. Please refresh the page and try again.');
+                    }
+
+                    if (response.status === 422) {
+                        return response.json().then(data => {
+                            const errors = Object.values(data.errors || {}).flat().join(', ');
+                            throw new Error(`Validation failed: ${errors}`);
+                        });
+                    }
+
+                    if (!response.ok) {
+                        return response.text().then(text => {
+                            console.error('Raw error response:', text);
+                            throw new Error(`Server error (${response.status}): ${text.substring(0, 100)}...`);
+                        });
+                    }
+
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Success response:', data);
+
+                    if (data && data.success) {
+                        // Show success message
+                        saveBtnText.innerHTML = '✓ Saved!';
+                        saveBtn.classList.remove('modal-btn-save');
+                        saveBtn.classList.add('bg-green-600');
+
+                        // Update the table row with new data
+                        updateTableRow(itemId, title, url, isActive);
+
+                        // Close modal after success
+                        setTimeout(() => {
+                            closeModal();
+                            saveBtn.disabled = false;
+                            saveBtnText.textContent = 'Save Changes';
+                            saveBtn.classList.remove('bg-green-600');
+                            saveBtn.classList.add('modal-btn-save');
+
+                            showNotification(data.message || 'Navigation item updated successfully!',
+                                'success');
+                        }, 1500);
+                    } else {
+                        throw new Error(data?.message || 'Invalid response format from server');
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    console.error('Error stack:', error.stack);
+
+                    saveBtnText.innerHTML = '✗ Error!';
+                    saveBtn.classList.add('bg-red-600');
+
+                    setTimeout(() => {
+                        saveBtn.disabled = false;
+                        saveBtnText.textContent = originalText;
+                        saveBtn.classList.remove('bg-red-600');
+                        saveBtn.classList.add('modal-btn-save');
+
+                        showNotification(error.message || 'Failed to save. Please check console for details.',
+                            'error');
+                    }, 2000);
+                });
+        }
 
         // Update table row after successful edit
         function updateTableRow(itemId, title, url, isActive) {
@@ -1314,71 +1606,72 @@ function saveNavigationItem() {
             }
         }
 
-// Update order after drag & drop
-function updateOrder() {
-    const items = document.querySelectorAll('tr.sortable-item');
-    const orderData = [];
+        // Update order after drag & drop
+        function updateOrder() {
+            const items = document.querySelectorAll('tr.sortable-item');
+            const orderData = [];
 
-    items.forEach((item, index) => {
-        const id = item.getAttribute('data-id');
-        const orderInput = item.querySelector('.order-input');
-        const orderCell = item.querySelector('.order-cell span:not(.drag-handle)');
+            items.forEach((item, index) => {
+                const id = item.getAttribute('data-id');
+                const orderInput = item.querySelector('.order-input');
+                const orderCell = item.querySelector('.order-cell span:not(.drag-handle)');
 
-        if (orderInput) {
-            orderInput.value = index + 1;
-        }
-        if (orderCell) {
-            orderCell.textContent = index + 1;
-        }
-
-        if (id) {
-            orderData.push({
-                id: parseInt(id),
-                order: index + 1
-            });
-        }
-    });
-
-    console.log('Order data to send:', orderData);
-
-    // Save order via AJAX
-    if (orderData.length > 0) {
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-        const url = '/navigation/update-order';
-        
-        console.log('Sending order update to:', url);
-        
-        fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken,
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    items: orderData,
-                    _token: csrfToken
-                })
-            })
-            .then(response => {
-                console.log('Update order response status:', response.status);
-                return response.json();
-            })
-            .then(data => {
-                console.log('Update order response data:', data);
-                if (data.success) {
-                    showNotification('Order updated successfully!', 'success');
-                } else {
-                    showNotification('Failed to update order: ' + (data.message || 'Unknown error'), 'error');
+                if (orderInput) {
+                    orderInput.value = index + 1;
                 }
-            })
-            .catch(error => {
-                console.error('Error updating order:', error);
-                showNotification('Error updating order. Please try again.', 'error');
+                if (orderCell) {
+                    orderCell.textContent = index + 1;
+                }
+
+                if (id) {
+                    orderData.push({
+                        id: parseInt(id),
+                        order: index + 1
+                    });
+                }
             });
-    }
-}
+
+            console.log('Order data to send:', orderData);
+
+            // Save order via AJAX
+            if (orderData.length > 0) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                const url = '/navigation/update-order';
+
+                console.log('Sending order update to:', url);
+
+                fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            items: orderData,
+                            _token: csrfToken
+                        })
+                    })
+                    .then(response => {
+                        console.log('Update order response status:', response.status);
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Update order response data:', data);
+                        if (data.success) {
+                            showNotification('Order updated successfully!', 'success');
+                        } else {
+                            showNotification('Failed to update order: ' + (data.message || 'Unknown error'), 'error');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error updating order:', error);
+                        showNotification('Error updating order. Please try again.', 'error');
+                    });
+            }
+        }
+
         function showNotification(message, type = 'success') {
             // Remove existing notifications
             const existing = document.querySelectorAll('.custom-notification');
@@ -1416,279 +1709,53 @@ function updateOrder() {
             }, 3000);
         }
 
-// Test function untuk route baru
-window.testRouteNew = function() {
-    console.log('=== Testing Navigation Update with New Route ===');
-    
-    // Get CSRF token
-    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-    console.log('CSRF Token:', csrfToken);
-    
-    const testData = {
-        title: 'HOME Updated',
-        url: '/home-updated',
-        is_active: 1,
-        _token: csrfToken
-    };
-    
-    console.log('Test data:', testData);
-    
-    // Route baru: POST /navigation/update/{navigation}
-    const url = `/navigation/update/1`;
-    console.log('Testing URL:', url);
-    
-    // Dengan FormData
-    const formData = new FormData();
-    for (const key in testData) {
-        formData.append(key, testData[key]);
-    }
-    
-    fetch(url, {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': csrfToken,
-            'X-Requested-With': 'XMLHttpRequest',
-            'Accept': 'application/json'
-        },
-        body: formData
-    })
-    .then(response => {
-        console.log('Response Status:', response.status, response.statusText);
-        console.log('Response Headers:', Object.fromEntries([...response.headers]));
-        return response.json().catch(() => response.text());
-    })
-    .then(data => {
-        console.log('Response Data:', data);
-    })
-    .catch(error => {
-        console.error('Fetch Error:', error);
-    });
-};
+        // Test function untuk route baru
+        window.testRouteNew = function() {
+            console.log('=== Testing Navigation Update with New Route ===');
 
-// Jalankan di console: testRouteNew()    </script>
+            // Get CSRF token
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            console.log('CSRF Token:', csrfToken);
 
-    <style>
-        .custom-notification {
-            transform: translateX(100%);
-        }
+            const testData = {
+                title: 'HOME Updated',
+                url: '/home-updated',
+                is_active: 1,
+                _token: csrfToken
+            };
 
-        .grid {
-            display: grid;
-        }
+            console.log('Test data:', testData);
 
-        .grid-cols-1 {
-            grid-template-columns: 1fr;
-        }
+            // Route baru: POST /navigation/update/{navigation}
+            const url = `/navigation/update/1`;
+            console.log('Testing URL:', url);
 
-        @media (min-width: 768px) {
-            .md\:grid-cols-2 {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            // Dengan FormData
+            const formData = new FormData();
+            for (const key in testData) {
+                formData.append(key, testData[key]);
             }
-        }
 
-        .hidden {
-            display: none !important;
-        }
-
-        /* Action Buttons Styles - Ditambahkan */
-        .action-btn {
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .edit-btn {
-            background: rgba(49, 130, 206, 0.1);
-            color: var(--edit-color);
-            border: 1px solid rgba(49, 130, 206, 0.2);
-        }
-
-        .edit-btn:hover {
-            background: var(--edit-color);
-            color: white;
-        }
-
-        .delete-btn {
-            background: rgba(229, 62, 62, 0.1);
-            color: var(--danger-color);
-            border: 1px solid rgba(229, 62, 62, 0.2);
-        }
-
-        .delete-btn:hover {
-            background: var(--danger-color);
-            color: white;
-        }
-
-        /* Section Badge Styles - Ditambahkan */
-        .section-badge {
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
-            color: white;
-            padding: 0.25rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        /* File Upload Styles - Ditambahkan */
-        .file-input-container {
-            position: relative;
-        }
-
-        .file-input {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            cursor: pointer;
-            z-index: 10;
-        }
-
-        .file-label {
-            display: block;
-            padding: 1.5rem;
-            border: 2px dashed #CBD5E0;
-            border-radius: 12px;
-            text-align: center;
-            background: #F7FAFC;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .file-label:hover {
-            border-color: var(--primary-color);
-            background: rgba(29, 84, 108, 0.05);
-        }
-
-        .file-icon {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 1rem;
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .file-icon svg {
-            width: 24px;
-            height: 24px;
-            color: white;
-        }
-
-        .file-text {
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .file-subtext {
-            font-size: 0.875rem;
-            color: #718096;
-        }
-
-        /* Image Preview Styles - Ditambahkan */
-        .image-preview-container {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 1rem;
-        }
-
-        .image-preview {
-            width: 100%;
-            height: 150px;
-            object-fit: contain;
-            background: #F7FAFC;
-        }
-
-        .image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .image-text {
-            color: white;
-            font-weight: 600;
-            padding: 0.5rem 1rem;
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 20px;
-        }
-
-        .no-image {
-            height: 150px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #718096;
-            border: 2px dashed #CBD5E0;
-            margin-bottom: 1rem;
-        }
-
-        .no-image svg {
-            width: 48px;
-            height: 48px;
-            margin-bottom: 1rem;
-            color: #A0AEC0;
-        }
-
-        /* Transition Utility */
-        .transition {
-            transition: all 0.3s ease;
-        }
-
-        /* Hover Background Utility */
-        .hover\:bg-gray-50:hover {
-            background-color: #F9FAFB;
-        }
-
-        /* Primary and Secondary Colors */
-        .bg-primary-color {
-            background-color: var(--primary-color);
-        }
-
-        .bg-secondary-color {
-            background-color: var(--secondary-color);
-        }
-
-        .hover\:bg-secondary-color:hover {
-            background-color: var(--secondary-color);
-        }
-
-        /* Modal Button Colors */
-        .bg-green-600 {
-            background-color: #059669;
-        }
-
-        .hover\:bg-green-700:hover {
-            background-color: #047857;
-        }
-
-        .bg-red-600 {
-            background-color: #DC2626;
-        }
-
-        .hover\:bg-red-700:hover {
-            background-color: #B91C1C;
-        }
-    </style>
+            fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                })
+                .then(response => {
+                    console.log('Response Status:', response.status, response.statusText);
+                    console.log('Response Headers:', Object.fromEntries([...response.headers]));
+                    return response.json().catch(() => response.text());
+                })
+                .then(data => {
+                    console.log('Response Data:', data);
+                })
+                .catch(error => {
+                    console.error('Fetch Error:', error);
+                });
+        };
+    </script>
 @endsection

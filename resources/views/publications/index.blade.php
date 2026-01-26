@@ -9,7 +9,6 @@
             --color-primary: #1D546C;
             --color-secondary: #1A3D64;
             --color-dark: #0C2B4E;
-            --color-accent: #2A9D8F;
             --color-gray: #718096;
             --shadow-light: 0 8px 25px rgba(0, 0, 0, 0.08);
             --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.15);

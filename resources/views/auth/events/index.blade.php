@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Manage Events - CITIESLAB')
+@section('title', 'Events Management')
 
 @section('content')
     <style>
@@ -71,8 +71,15 @@
         }
 
         @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Main Card */
@@ -305,33 +312,66 @@
             overflow: hidden;
         }
 
+        /* Style untuk kolom tanggal yang digabung */
         .date-cell {
-            width: 120px;
-            font-size: 0.875rem;
-            color: var(--text-dark);
+            min-width: 200px;
+            vertical-align: top;
         }
 
-        /* Status Badges */
+        .date-cell>div {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        /* Style untuk status badge dengan icon berbeda */
         .status-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.4rem 0.875rem;
-            border-radius: 20px;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
+            display: inline-flex;
+            align-items: center;
             gap: 0.375rem;
         }
 
         .status-published {
-            background: rgba(34, 197, 94, 0.15);
-            color: #16a34a;
-            border: 1px solid rgba(34, 197, 94, 0.3);
+            background-color: rgba(56, 161, 105, 0.1);
+            color: #38a169;
+            border: 1px solid rgba(56, 161, 105, 0.2);
         }
 
         .status-draft {
-            background: rgba(239, 68, 68, 0.15);
-            color: #dc2626;
-            border: 1px solid rgba(239, 68, 68, 0.3);
+            background-color: rgba(214, 158, 46, 0.1);
+            color: #d69e2e;
+            border: 1px solid rgba(214, 158, 46, 0.2);
+        }
+
+        .status-archived {
+            background-color: rgba(160, 174, 192, 0.1);
+            color: #718096;
+            border: 1px solid rgba(160, 174, 192, 0.2);
+        }
+
+        /* Responsive untuk table */
+        @media (max-width: 1024px) {
+            .events-table {
+                font-size: 0.875rem;
+            }
+
+            .date-cell {
+                min-width: 160px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            .action-btn {
+                padding: 0.375rem 0.5rem;
+                font-size: 0.75rem;
+            }
         }
 
         /* Date Status */
@@ -361,6 +401,103 @@
             background: rgba(107, 114, 128, 0.15);
             color: #6b7280;
             border: 1px solid rgba(107, 114, 128, 0.3);
+        }
+
+        /* Tambahkan ke CSS Anda */
+        .date-status {
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .date-ongoing {
+            background-color: rgba(56, 161, 105, 0.1);
+            color: #38a169;
+            border: 1px solid rgba(56, 161, 105, 0.2);
+        }
+
+        .date-upcoming {
+            background-color: rgba(29, 84, 108, 0.1);
+            color: var(--color-primary);
+            border: 1px solid rgba(29, 84, 108, 0.2);
+        }
+
+        .date-past {
+            background-color: rgba(160, 174, 192, 0.1);
+            color: #718096;
+            border: 1px solid rgba(160, 174, 192, 0.2);
+        }
+
+        .date-notset {
+            background-color: rgba(247, 250, 252, 0.1);
+            color: #a0aec0;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Style untuk action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 0.5rem 0.875rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background-color: rgba(29, 84, 108, 0.1);
+            color: var(--color-primary);
+            border-color: rgba(29, 84, 108, 0.2);
+        }
+
+        .edit-btn:hover {
+            background-color: rgba(29, 84, 108, 0.2);
+        }
+
+        .delete-btn {
+            background-color: rgba(229, 62, 62, 0.1);
+            color: #e53e3e;
+            border-color: rgba(229, 62, 62, 0.2);
+        }
+
+        .delete-btn:hover {
+            background-color: rgba(229, 62, 62, 0.2);
+        }
+
+        /* Style untuk thumbnail */
+        .thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .thumbnail-placeholder {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            background-color: #f7fafc;
+            border: 2px dashed #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e0;
         }
 
         /* Actions Cell */
@@ -489,7 +626,7 @@
             .table-container {
                 overflow-x: auto;
             }
-            
+
             .events-table {
                 min-width: 900px;
             }
@@ -582,7 +719,8 @@
         <!-- Success Alert -->
         @if (session('success'))
             <div class="alert alert-success">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                    height="20">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {{ session('success') }}
@@ -591,8 +729,10 @@
 
         @if (session('error'))
             <div class="alert alert-error">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 {{ session('error') }}
             </div>
@@ -616,7 +756,8 @@
                     <p>Total {{ $events->count() }} events</p>
                 </div>
                 <a href="{{ route('admin.events.create') }}" class="add-new-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
                     Add New Event
@@ -627,89 +768,168 @@
             <div class="filter-section">
                 <form method="GET" action="{{ route('admin.events.index') }}" class="w-full">
                     <div class="search-box">
-                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="text" 
-                               name="search" 
-                               class="search-input" 
-                               placeholder="Search events by title or description..." 
-                               value="{{ request('search') }}"
-                               id="searchInput">
+                        <input type="text" name="search" class="search-input"
+                            placeholder="Search events by title or description..." value="{{ request('search') }}"
+                            id="searchInput">
                     </div>
-                    
+
                     <div class="filter-group">
                         <select name="status" class="filter-select" id="statusFilter">
                             <option value="">All Status</option>
-                            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published</option>
+                            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published
+                            </option>
                             <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
                         </select>
-                        
+
                         <select name="date_filter" class="filter-select" id="dateFilter">
                             <option value="">All Dates</option>
-                            <option value="upcoming" {{ request('date_filter') == 'upcoming' ? 'selected' : '' }}>Upcoming</option>
-                            <option value="ongoing" {{ request('date_filter') == 'ongoing' ? 'selected' : '' }}>Ongoing</option>
+                            <option value="upcoming" {{ request('date_filter') == 'upcoming' ? 'selected' : '' }}>Upcoming
+                            </option>
+                            <option value="ongoing" {{ request('date_filter') == 'ongoing' ? 'selected' : '' }}>Ongoing
+                            </option>
                             <option value="past" {{ request('date_filter') == 'past' ? 'selected' : '' }}>Past</option>
                         </select>
-                        
+
                         <button type="button" class="action-btn edit-btn" onclick="resetFilters()">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                             </svg>
                             Reset
                         </button>
                     </div>
                 </form>
             </div>
-
             <!-- Events Table -->
             <div class="table-container">
-                @if($events->count() > 0)
+                @if ($events->count() > 0)
                     <table class="events-table">
                         <thead>
                             <tr>
                                 <th>#</th>
                                 <th>Image</th>
                                 <th>Event Details</th>
-                                <th>Date</th>
+                                <th>Start & End Date</th>
                                 <th>Status</th>
                                 <th>Date Status</th>
                                 <th style="text-align: center;">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="eventsTableBody">
-                            @foreach($events as $event)
+                            @foreach ($events as $event)
                                 @php
-                                    $eventDate = \Carbon\Carbon::parse($event->publish_date ?? $event->created_at);
+                                    // Gunakan start_date dan end_date untuk event
+                                    $startDate = $event->start_date ? \Carbon\Carbon::parse($event->start_date) : null;
+                                    $endDate = $event->end_date ? \Carbon\Carbon::parse($event->end_date) : null;
                                     $now = \Carbon\Carbon::now();
-                                    $isPast = $eventDate->isPast();
-                                    $isToday = $eventDate->isToday();
-                                    $isUpcoming = $eventDate->isFuture();
+
+                                    // Tentukan status tanggal
+                                    $dateStatus = 'not_set';
+                                    $dateLabel = 'Not Set';
+
+                                    if ($startDate && $endDate) {
+                                        if ($now->between($startDate, $endDate)) {
+                                            $dateStatus = 'ongoing';
+                                            $dateLabel = 'Ongoing';
+                                        } elseif ($now->lt($startDate)) {
+                                            $dateStatus = 'upcoming';
+                                            $dateLabel = 'Upcoming';
+                                        } elseif ($now->gt($endDate)) {
+                                            $dateStatus = 'past';
+                                            $dateLabel = 'Past';
+                                        }
+                                    } elseif ($startDate) {
+                                        if ($now->lt($startDate)) {
+                                            $dateStatus = 'upcoming';
+                                            $dateLabel = 'Upcoming';
+                                        } elseif ($now->eq($startDate)) {
+                                            $dateStatus = 'ongoing';
+                                            $dateLabel = 'Today';
+                                        } elseif ($now->gt($startDate)) {
+                                            $dateStatus = 'past';
+                                            $dateLabel = 'Past';
+                                        }
+                                    } else {
+                                        $dateStatus = 'not_set';
+                                        $dateLabel = 'Not Set';
+                                    }
+
+                                    // Format date range
+                                    $dateRange = '';
+                                    if ($startDate && $endDate) {
+                                        if ($startDate->format('Y-m-d') === $endDate->format('Y-m-d')) {
+                                            // Same day
+                                            $dateRange = $startDate->format('M d, Y');
+                                            $timeRange =
+                                                $startDate->format('h:i A') . ' - ' . $endDate->format('h:i A');
+                                        } else {
+                                            // Different days
+                                            $dateRange = $startDate->format('M d') . ' - ' . $endDate->format('M d, Y');
+                                            $timeRange =
+                                                $startDate->format('h:i A') . ' to ' . $endDate->format('h:i A');
+                                        }
+                                    } elseif ($startDate) {
+                                        $dateRange = $startDate->format('M d, Y');
+                                        $timeRange = $startDate->format('h:i A');
+                                    }
+
+                                    // Calculate duration with smart formatting
+                                    $duration = '';
+                                    if ($startDate && $endDate) {
+                                        $totalMinutes = $startDate->diffInMinutes($endDate);
+
+                                        if ($totalMinutes < 60) {
+                                            // Kurang dari 1 jam
+                                            $duration = $totalMinutes . ' min';
+                                        } elseif ($totalMinutes < 1440) {
+                                            // Kurang dari 24 jam
+                                            $hours = floor($totalMinutes / 60);
+                                            $minutes = $totalMinutes % 60;
+                                            $duration = $hours . ' hr';
+                                            if ($minutes > 0) {
+                                                $duration .= ' ' . $minutes . ' min';
+                                            }
+                                        } else {
+                                            // Lebih dari 24 jam
+                                            $days = floor($totalMinutes / 1440);
+                                            $remainingMinutes = $totalMinutes % 1440;
+                                            $hours = floor($remainingMinutes / 60);
+
+                                            $duration = $days . ' day' . ($days > 1 ? 's' : '');
+                                            if ($hours > 0) {
+                                                $duration .= ' ' . $hours . ' hr';
+                                            }
+                                        }
+                                    }
                                 @endphp
-                                
-                                <tr data-title="{{ strtolower($event->title) }}" 
+
+                                <tr data-title="{{ strtolower($event->title) }}"
                                     data-description="{{ strtolower($event->description) }}"
-                                    data-status="{{ $event->status }}"
-                                    data-date-status="{{ $isPast ? 'past' : ($isToday ? 'ongoing' : 'upcoming') }}">
+                                    data-status="{{ $event->status }}" data-date-status="{{ $dateStatus }}">
                                     <td>{{ $loop->iteration }}</td>
                                     <td class="image-cell">
                                         @if ($event->image_url)
-                                            <img src="{{ Storage::url($event->image_url) }}" 
-                                                 alt="{{ $event->title }}" 
-                                                 class="thumbnail"
-                                                 loading="lazy"
-                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                            
+                                            <img src="{{ Storage::url($event->image_url) }}" alt="{{ $event->title }}"
+                                                class="thumbnail" loading="lazy"
+                                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
                                             <div class="thumbnail-placeholder" style="display: none;">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                 </svg>
                                             </div>
                                         @else
                                             <div class="thumbnail-placeholder">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                 </svg>
@@ -718,54 +938,156 @@
                                     </td>
                                     <td class="title-cell">
                                         <div class="title-text">{{ $event->title }}</div>
-                                        @if ($event->subtitle)
-                                            <div class="subtitle-text">{{ Str::limit($event->subtitle, 80) }}</div>
-                                        @endif
                                         @if ($event->description)
-                                            <div class="description-text">{{ Str::limit(strip_tags($event->description), 100) }}</div>
+                                            <div class="description-text">
+                                                {{ Str::limit(strip_tags($event->description), 100) }}</div>
+                                        @endif
+
+                                        {{-- Tampilkan publish date jika ada --}}
+                                        @if ($event->publish_date)
+                                            <div class="publish-date-text"
+                                                style="font-size: 0.75rem; color: #718096; margin-top: 4px;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                                    style="display: inline-block; vertical-align: middle;">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                </svg>
+                                                Published:
+                                                {{ \Carbon\Carbon::parse($event->publish_date)->format('M d, Y') }}
+                                            </div>
                                         @endif
                                     </td>
                                     <td class="date-cell">
-                                        {{ $eventDate->format('M d, Y') }}
+                                        <div style="min-width: 180px;">
+                                            @if ($startDate)
+                                                <div
+                                                    style="font-weight: 600; color: var(--color-dark); margin-bottom: 4px;">
+                                                    {{ $dateRange }}
+                                                </div>
+                                                @if ($duration)
+                                                    <div
+                                                        style="font-size: 0.75rem; color: var(--color-primary); background: rgba(29, 84, 108, 0.1); padding: 2px 6px; border-radius: 4px; display: inline-block;">
+                                                        ⏱️ {{ $duration }}
+                                                    </div>
+                                                @endif
+                                            @else
+                                                <div style="color: #a0aec0; font-style: italic;">Not set</div>
+                                                <div style="font-size: 0.75rem; color: #718096;">
+                                                    Add dates in edit
+                                                </div>
+                                            @endif
+
+                                            {{-- Quick info --}}
+                                            @if ($startDate)
+                                                <div style="margin-top: 8px; font-size: 0.75rem; color: #718096;">
+                                                    @if ($startDate && $endDate)
+                                                        <div>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="12"
+                                                                height="12" fill="none" viewBox="0 0 24 24"
+                                                                stroke="currentColor"
+                                                                style="display: inline-block; vertical-align: middle;">
+                                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                                    stroke-width="2"
+                                                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                            </svg>
+                                                            {{ $startDate->format('D') }} - {{ $endDate->format('D') }}
+                                                        </div>
+                                                    @elseif($startDate)
+                                                        <div>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="12"
+                                                                height="12" fill="none" viewBox="0 0 24 24"
+                                                                stroke="currentColor"
+                                                                style="display: inline-block; vertical-align: middle;">
+                                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                                    stroke-width="2"
+                                                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                            </svg>
+                                                            {{ $startDate->format('l') }}
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            @endif
+                                        </div>
                                     </td>
                                     <td>
                                         <span class="status-badge status-{{ $event->status }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="{{ $event->status == 'published' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12' }}" />
+                                                    d="{{ $event->status == 'published' ? 'M5 13l4 4L19 7' : ($event->status == 'draft' ? 'M6 18L18 6M6 6l12 12' : 'M5 8h14M5 12h14M5 16h14') }}" />
                                             </svg>
                                             {{ ucfirst($event->status) }}
                                         </span>
                                     </td>
                                     <td>
-                                        @if ($isToday)
-                                            <span class="date-status date-ongoing">Today</span>
-                                        @elseif($isPast)
-                                            <span class="date-status date-past">Past</span>
-                                        @elseif($isUpcoming)
-                                            <span class="date-status date-upcoming">Upcoming</span>
+                                        @if ($dateStatus == 'ongoing')
+                                            <span class="date-status date-ongoing">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                                    style="display: inline-block; vertical-align: middle;">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                {{ $dateLabel }}
+                                            </span>
+                                        @elseif($dateStatus == 'past')
+                                            <span class="date-status date-past">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                                    style="display: inline-block; vertical-align: middle;">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                {{ $dateLabel }}
+                                            </span>
+                                        @elseif($dateStatus == 'upcoming')
+                                            <span class="date-status date-upcoming">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                                    style="display: inline-block; vertical-align: middle;">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                {{ $dateLabel }}
+                                            </span>
+                                        @else
+                                            <span class="date-status date-notset"
+                                                style="background: #f7fafc; color: #a0aec0; border: 1px solid #e2e8f0;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                                    style="display: inline-block; vertical-align: middle;">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                {{ $dateLabel }}
+                                            </span>
                                         @endif
                                     </td>
                                     <td class="actions-cell">
                                         <div class="action-buttons">
-                                            <a href="{{ route('admin.events.edit', $event) }}" 
-                                               class="action-btn edit-btn">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            {{-- Edit Button --}}
+                                            <a href="{{ route('admin.events.edit', $event) }}"
+                                                class="action-btn edit-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                 </svg>
                                                 Edit
                                             </a>
-                                            
-                                            <form action="{{ route('admin.events.destroy', $event) }}" 
-                                                  method="POST" 
-                                                  onsubmit="return confirmDelete('{{ addslashes($event->title) }}')"
-                                                  style="display: inline;">
+
+                                            {{-- Delete Button --}}
+                                            <form action="{{ route('admin.events.destroy', $event) }}" method="POST"
+                                                onsubmit="return confirmDelete('{{ addslashes($event->title) }}')"
+                                                style="display: inline;">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="action-btn delete-btn">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
                                                             d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                     </svg>
                                                     Delete
@@ -782,9 +1104,12 @@
                         <div class="empty-icon">📅</div>
                         <h3 class="empty-title">No Events Found</h3>
                         <p class="empty-text">Get started by adding your first event.</p>
-                        <a href="{{ route('admin.events.create') }}" class="add-new-btn" style="display: inline-flex; width: auto;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        <a href="{{ route('admin.events.create') }}" class="add-new-btn"
+                            style="display: inline-flex; width: auto;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4" />
                             </svg>
                             Add First Event
                         </a>
@@ -793,8 +1118,9 @@
             </div>
 
             <!-- Pagination Info -->
-            @if($events->count() > 0)
-                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
+            @if ($events->count() > 0)
+                <div
+                    style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
                     <p style="color: var(--text-muted); font-size: 0.875rem;">
                         Showing {{ $events->count() }} of {{ $events->total() }} events
                     </p>
@@ -828,13 +1154,13 @@
                     const description = row.getAttribute('data-description');
                     const status = row.getAttribute('data-status');
                     const dateStatus = row.getAttribute('data-date-status');
-                    
-                    const matchesSearch = searchTerm === '' || 
-                        title.includes(searchTerm) || 
+
+                    const matchesSearch = searchTerm === '' ||
+                        title.includes(searchTerm) ||
                         (description && description.includes(searchTerm));
                     const matchesStatus = statusValue === '' || status === statusValue;
                     const matchesDate = dateValue === '' || dateStatus === dateValue;
-                    
+
                     if (matchesSearch && matchesStatus && matchesDate) {
                         row.style.display = '';
                         visibleRows++;
@@ -871,7 +1197,7 @@
                 statusFilter.value = '';
                 dateFilter.value = '';
                 filterEventRows();
-                
+
                 // Clear URL parameters
                 const url = new URL(window.location);
                 url.search = '';
@@ -903,7 +1229,7 @@
             editButtons.forEach(button => {
                 button.addEventListener('click', function(e) {
                     const originalHTML = this.innerHTML;
-                    
+
                     this.innerHTML = `
                         <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -922,7 +1248,7 @@
                     const button = this.querySelector('.delete-btn');
                     if (button) {
                         const originalHTML = button.innerHTML;
-                        
+
                         button.innerHTML = `
                             <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>

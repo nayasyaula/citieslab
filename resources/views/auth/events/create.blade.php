@@ -1,6 +1,6 @@
 @extends('auth.layouts.app')
 
-@section('title', 'Create Event - CITIESLAB')
+@section('title', 'Create New Event')
 
 @section('content')
     <style>
@@ -403,12 +403,12 @@
             <div class="section-header">
                 <h1 class="section-title">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    Create New Event
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                    New Event
                 </h1>
-                <p class="section-subtitle">Fill in the details below to create a new event</p>
+                <p class="section-subtitle">Create a new event below</p>
             </div>
 
             <form action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data" id="eventForm">
@@ -473,33 +473,18 @@
                         Category
                     </label>
                     <div class="select-wrapper">
-                        <select id="category_id" name="category_id" class="form-control @error('category_id') error @enderror">
+                        <select id="category_id" name="category_id"
+                            class="form-control @error('category_id') error @enderror">
                             <option value="">Select Category (Optional)</option>
-                            @foreach($categories as $category)
-                                <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}"
+                                    {{ old('category_id') == $category->id ? 'selected' : '' }}>
                                     {{ $category->name }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
                     @error('category_id')
-                        <div class="error-message">{{ $message }}</div>
-                    @enderror
-                </div>
-
-                <!-- Publish Date -->
-                <div class="form-group">
-                    <label for="publish_date" class="form-label required">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        Publish Date
-                    </label>
-                    <input type="date" id="publish_date" name="publish_date"
-                        class="form-control @error('publish_date') error @enderror"
-                        value="{{ old('publish_date', date('Y-m-d')) }}" required>
-                    @error('publish_date')
                         <div class="error-message">{{ $message }}</div>
                     @enderror
                 </div>
@@ -514,8 +499,7 @@
                         Start Date (Optional)
                     </label>
                     <input type="datetime-local" id="start_date" name="start_date"
-                        class="form-control @error('start_date') error @enderror"
-                        value="{{ old('start_date') }}">
+                        class="form-control @error('start_date') error @enderror" value="{{ old('start_date') }}">
                     @error('start_date')
                         <div class="error-message">{{ $message }}</div>
                     @enderror
@@ -524,15 +508,15 @@
                 <!-- End Date -->
                 <div class="form-group">
                     <label for="end_date" class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         End Date (Optional)
                     </label>
                     <input type="datetime-local" id="end_date" name="end_date"
-                        class="form-control @error('end_date') error @enderror"
-                        value="{{ old('end_date') }}">
+                        class="form-control @error('end_date') error @enderror" value="{{ old('end_date') }}">
                     @error('end_date')
                         <div class="error-message">{{ $message }}</div>
                     @enderror
@@ -541,15 +525,16 @@
                 <!-- Registration Link -->
                 <div class="form-group">
                     <label for="register_url" class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                         </svg>
                         Registration Link
                     </label>
                     <input type="url" id="register_url" name="register_url"
-                        class="form-control @error('register_url') error @enderror"
-                        value="{{ old('register_url') }}" placeholder="https://example.com/register">
+                        class="form-control @error('register_url') error @enderror" value="{{ old('register_url') }}"
+                        placeholder="https://example.com/register">
                     @error('register_url')
                         <div class="error-message">{{ $message }}</div>
                     @enderror
@@ -584,25 +569,25 @@
                     @error('image')
                         <div class="error-message">{{ $message }}</div>
                     @enderror
-                    
+
                     <!-- Image Name -->
                     <div class="form-group" style="margin-top: 1rem;">
                         <label for="image_name" class="form-label">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                             </svg>
                             Image Name (Optional)
                         </label>
                         <input type="text" id="image_name" name="image_name"
-                            class="form-control @error('image_name') error @enderror"
-                            value="{{ old('image_name') }}"
+                            class="form-control @error('image_name') error @enderror" value="{{ old('image_name') }}"
                             placeholder="Enter custom name for the image...">
                         @error('image_name')
                             <div class="error-message">{{ $message }}</div>
                         @enderror
                     </div>
-                    
+
                     <div id="imagePreview" style="display: none;">
                         <img id="previewImage" class="image-preview" alt="Image preview">
                     </div>
@@ -611,15 +596,15 @@
                 <!-- Image Keywords -->
                 <div class="form-group">
                     <label for="image_keywords" class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                         </svg>
                         Image Keywords (Optional)
                     </label>
                     <input type="text" id="image_keywords" name="image_keywords"
-                        class="form-control @error('image_keywords') error @enderror"
-                        value="{{ old('image_keywords') }}"
+                        class="form-control @error('image_keywords') error @enderror" value="{{ old('image_keywords') }}"
                         placeholder="Comma-separated keywords for the image...">
                     <small class="text-muted">Leave blank to auto-generate from title</small>
                     @error('image_keywords')
@@ -630,15 +615,15 @@
                 <!-- Event Keywords -->
                 <div class="form-group">
                     <label for="event_keywords" class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                         </svg>
                         Event Keywords (Optional)
                     </label>
                     <input type="text" id="event_keywords" name="event_keywords"
-                        class="form-control @error('event_keywords') error @enderror"
-                        value="{{ old('event_keywords') }}"
+                        class="form-control @error('event_keywords') error @enderror" value="{{ old('event_keywords') }}"
                         placeholder="Comma-separated keywords for SEO...">
                     <small class="text-muted">Leave blank to auto-generate from title</small>
                     @error('event_keywords')
@@ -649,16 +634,16 @@
                 <!-- Meta Description -->
                 <div class="form-group">
                     <label for="meta_description" class="form-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         Meta Description (Optional)
                     </label>
-                    <textarea id="meta_description" name="meta_description" 
+                    <textarea id="meta_description" name="meta_description"
                         class="form-control textarea @error('meta_description') error @enderror"
-                        placeholder="Brief description for search engines (max 160 characters)..."
-                        rows="3" maxlength="160">{{ old('meta_description') }}</textarea>
+                        placeholder="Brief description for search engines (max 160 characters)..." rows="3" maxlength="160">{{ old('meta_description') }}</textarea>
                     <small class="text-muted">Leave blank to auto-generate from description</small>
                     @error('meta_description')
                         <div class="error-message">{{ $message }}</div>
@@ -725,11 +710,153 @@
                 });
             });
 
+            // Check start date for auto-publish warning
+            const startDateInput = document.getElementById('start_date');
+            const endDateInput = document.getElementById('end_date');
+            const statusRadios = document.querySelectorAll('input[name="status"]');
+
+            function getSelectedStatus() {
+                const selectedRadio = document.querySelector('input[name="status"]:checked');
+                return selectedRadio ? selectedRadio.value : 'draft';
+            }
+
+            function checkStartDateForAutoPublish() {
+                if (startDateInput.value) {
+                    const startDate = new Date(startDateInput.value);
+                    const now = new Date();
+
+                    if (startDate <= now) {
+                        const selectedStatus = getSelectedStatus();
+                        if (selectedStatus === 'draft') {
+                            // Tampilkan warning jika start_date sudah lewat dan status masih draft
+                            const warningDiv = document.getElementById('autoPublishWarning');
+                            if (!warningDiv) {
+                                const warning = document.createElement('div');
+                                warning.id = 'autoPublishWarning';
+                                warning.className = 'error-message';
+                                warning.style.backgroundColor = 'rgba(214, 158, 46, 0.1)';
+                                warning.style.borderLeftColor = 'var(--color-warning)';
+                                warning.style.color = 'var(--color-warning)';
+                                warning.innerHTML =
+                                    '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z" /></svg> Start date has passed. Event will be auto-published to "Published" status.';
+                                startDateInput.parentNode.appendChild(warning);
+                            }
+                        } else {
+                            // Hapus warning jika ada
+                            const warningDiv = document.getElementById('autoPublishWarning');
+                            if (warningDiv) warningDiv.remove();
+                        }
+                    } else {
+                        // Hapus warning jika start_date belum lewat
+                        const warningDiv = document.getElementById('autoPublishWarning');
+                        if (warningDiv) warningDiv.remove();
+                    }
+                } else {
+                    // Hapus warning jika start_date kosong
+                    const warningDiv = document.getElementById('autoPublishWarning');
+                    if (warningDiv) warningDiv.remove();
+                }
+            }
+
+            // Check saat start_date berubah
+            if (startDateInput) {
+                startDateInput.addEventListener('change', function() {
+                    checkStartDateForAutoPublish();
+
+                    // Update end date min
+                    // Set min date for end_date based on start_date
+                    if (endDateInput) {
+                        startDateInput.addEventListener('change', function() {
+                            if (this.value) {
+                                // Set min untuk end_date sama dengan start_date (boleh tanggal sama)
+                                endDateInput.min = this.value;
+
+                                // Auto-set end_date jika kosong
+                                if (!endDateInput.value) {
+                                    // Default: end_date = start_date + 2 jam
+                                    const startDate = new Date(this.value);
+                                    const endDate = new Date(startDate.getTime() + 2 * 60 * 60 *
+                                        1000); // +2 jam
+                                    endDateInput.value = endDate.toISOString().slice(0, 16);
+                                }
+                            }
+                        });
+
+                        // Validasi tambahan: pastikan end_date tidak sebelum start_date
+                        endDateInput.addEventListener('change', function() {
+                            if (startDateInput.value && this.value) {
+                                const startDate = new Date(startDateInput.value);
+                                const endDate = new Date(this.value);
+
+                                if (endDate < startDate) {
+                                    // Jika end_date sebelum start_date, reset ke start_date + 2 jam
+                                    const newEndDate = new Date(startDate.getTime() + 2 * 60 * 60 *
+                                        1000);
+                                    this.value = newEndDate.toISOString().slice(0, 16);
+
+                                    // Tampilkan warning
+                                    const warningDiv = document.getElementById('endDateWarning');
+                                    if (!warningDiv) {
+                                        const warning = document.createElement('div');
+                                        warning.id = 'endDateWarning';
+                                        warning.className = 'error-message';
+                                        warning.style.backgroundColor = 'rgba(214, 158, 46, 0.1)';
+                                        warning.style.borderLeftColor = 'var(--color-warning)';
+                                        warning.style.color = 'var(--color-warning)';
+                                        warning.innerHTML =
+                                            '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z" /></svg> End date was adjusted to be after start date.';
+                                        this.parentNode.appendChild(warning);
+
+                                        // Hapus warning setelah 3 detik
+                                        setTimeout(() => {
+                                            if (warning.parentNode) {
+                                                warning.remove();
+                                            }
+                                        }, 3000);
+                                    }
+                                } else {
+                                    // Hapus warning jika ada
+                                    const warningDiv = document.getElementById('endDateWarning');
+                                    if (warningDiv) warningDiv.remove();
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Check saat status berubah
+            statusRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    checkStartDateForAutoPublish();
+                });
+            });
+
+            // Initial check
+            checkStartDateForAutoPublish();
+
             // Form validation
             const form = document.getElementById('eventForm');
             const submitBtn = document.getElementById('submitBtn');
 
             form.addEventListener('submit', function(e) {
+                // Check for auto-publish confirmation
+                const selectedStatus = getSelectedStatus();
+                if (selectedStatus === 'draft' && startDateInput.value) {
+                    const startDate = new Date(startDateInput.value);
+                    const now = new Date();
+
+                    if (startDate <= now) {
+                        if (!confirm(
+                                'Start date has passed. Event will be auto-published to "Published" status. Continue?'
+                            )) {
+                            e.preventDefault();
+                            return;
+                        }
+                    }
+                }
+
+                // Validate required fields
                 const requiredFields = form.querySelectorAll('[required]');
                 let isValid = true;
 
@@ -742,87 +869,324 @@
                     }
                 });
 
+                // Validate dates
+                if (startDateInput.value && endDateInput.value) {
+                    const startDate = new Date(startDateInput.value);
+                    const endDate = new Date(endDateInput.value);
+
+                    if (endDate < startDate) {
+                        alert('End date must be after start date');
+                        endDateInput.classList.add('error');
+                        isValid = false;
+                        e.preventDefault();
+                    }
+                }
+
                 if (!isValid) {
                     e.preventDefault();
-                    alert('Please fill in all required fields.');
+                    alert('Please fill in all required fields correctly.');
                 } else {
+                    // Show loading state
                     submitBtn.disabled = true;
-                    submitBtn.innerHTML = 'Creating...';
                     submitBtn.classList.add('loading');
+
+                    // Update button text based on auto-publish status
+                    if (selectedStatus === 'draft' && startDateInput.value) {
+                        const startDate = new Date(startDateInput.value);
+                        const now = new Date();
+                        if (startDate <= now) {
+                            submitBtn.innerHTML = 'Creating & Publishing...';
+                        }
+                    }
                 }
             });
 
             // Set min date to today for publish_date
             const today = new Date().toISOString().split('T')[0];
-            document.getElementById('publish_date').min = today;
-            
-            // Set min datetime to now for start_date and end_date
-            const now = new Date();
-            const localDateTime = now.toISOString().slice(0, 16);
-            document.getElementById('start_date').min = localDateTime;
-            document.getElementById('end_date').min = localDateTime;
-            
-            // Validate end date is after start date
-            const startDateInput = document.getElementById('start_date');
-            const endDateInput = document.getElementById('end_date');
-            
-            startDateInput.addEventListener('change', function() {
-                endDateInput.min = this.value;
-            });
-            
-            endDateInput.addEventListener('change', function() {
-                if (startDateInput.value && this.value < startDateInput.value) {
-                    alert('End date must be after start date');
-                    this.value = '';
-                }
-            });
+            const publishDateInput = document.getElementById('publish_date');
+            if (publishDateInput) {
+                publishDateInput.min = today;
+            }
+
+            // Set min date for start_date to today
+            if (startDateInput) {
+                startDateInput.min = today;
+            }
+
+            // Set min date for end_date based on start_date
+            if (endDateInput) {
+                startDateInput.addEventListener('change', function() {
+                    endDateInput.min = this.value;
+                });
+            }
+
+            // Character counter for meta_description
+            const metaDescription = document.getElementById('meta_description');
+            if (metaDescription) {
+                const counter = document.createElement('small');
+                counter.className = 'text-muted';
+                counter.style.display = 'block';
+                counter.style.marginTop = '0.5rem';
+                counter.style.fontSize = '0.875rem';
+                counter.style.textAlign = 'right';
+                counter.textContent = `${metaDescription.value.length}/160`;
+
+                metaDescription.parentNode.appendChild(counter);
+
+                metaDescription.addEventListener('input', function() {
+                    counter.textContent = `${this.value.length}/160`;
+
+                    // Add warning color when approaching limit
+                    if (this.value.length > 150) {
+                        counter.style.color = 'var(--color-warning)';
+                    } else if (this.value.length > 160) {
+                        counter.style.color = 'var(--color-danger)';
+                    } else {
+                        counter.style.color = '';
+                    }
+                });
+            }
+
+            // Auto-generate meta description from description if empty
+            const descriptionInput = document.getElementById('description');
+            if (metaDescription && descriptionInput) {
+                descriptionInput.addEventListener('blur', function() {
+                    if (!metaDescription.value.trim() && this.value.trim()) {
+                        const truncated = this.value.substring(0, 160).trim();
+                        metaDescription.value = truncated;
+                        if (metaDescription.nextElementSibling && metaDescription.nextElementSibling
+                            .className.includes('text-muted')) {
+                            metaDescription.nextElementSibling.textContent = `${truncated.length}/160`;
+                        }
+                    }
+                });
+            }
+
+            // Auto-generate keywords from title if empty
+            const titleInput = document.getElementById('title');
+            const eventKeywordsInput = document.getElementById('event_keywords');
+
+            if (titleInput && eventKeywordsInput) {
+                titleInput.addEventListener('blur', function() {
+                    if (!eventKeywordsInput.value.trim() && this.value.trim()) {
+                        // Generate keywords from title (remove common words, split by spaces)
+                        const title = this.value.toLowerCase();
+                        const commonWords = ['and', 'or', 'the', 'a', 'an', 'in', 'on', 'at', 'to', 'for',
+                            'of', 'with', 'by'
+                        ];
+                        const words = title.split(/[\s,\-]+/).filter(word =>
+                            word.length > 2 && !commonWords.includes(word)
+                        );
+                        eventKeywordsInput.value = words.slice(0, 5).join(', ');
+                    }
+                });
+            }
         });
 
-        // Image preview function
         function previewImage(input) {
             const preview = document.getElementById('previewImage');
             const previewContainer = document.getElementById('imagePreview');
             const fileLabel = document.getElementById('fileLabel');
 
             if (input.files && input.files[0]) {
-                const file = input.files[0];
-                
-                // Check file size (5MB max)
-                if (file.size > 5 * 1024 * 1024) {
-                    alert('File size must be less than 5MB');
-                    input.value = '';
-                    return;
-                }
-                
-                // Check file type
-                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
-                if (!validTypes.includes(file.type)) {
-                    alert('Please upload a valid image file (JPG, PNG, GIF, WebP)');
-                    input.value = '';
-                    return;
-                }
-
                 const reader = new FileReader();
 
                 reader.onload = function(e) {
                     preview.src = e.target.result;
                     previewContainer.style.display = 'block';
+                    preview.style.display = 'block';
 
-                    // Update file label
-                    fileLabel.querySelector('.file-text').textContent = 'Change Image';
-                    fileLabel.querySelector('.file-subtext').innerHTML = 
-                        `${file.name}<br>${(file.size / 1024 / 1024).toFixed(2)} MB`;
-                        
-                    // Auto-fill image name if empty
-                    const imageNameInput = document.getElementById('image_name');
-                    if (!imageNameInput.value.trim()) {
-                        const fileName = file.name.replace(/\.[^/.]+$/, ""); // Remove extension
-                        imageNameInput.value = fileName;
+                    // Update file label text
+                    const fileName = input.files[0].name;
+                    const fileText = fileLabel.querySelector('.file-text');
+                    if (fileText) {
+                        fileText.textContent = fileName;
+                        fileText.style.color = 'var(--color-success)';
                     }
+
+                    // Update file subtext to show size
+                    const fileSubtext = fileLabel.querySelector('.file-subtext');
+                    if (fileSubtext) {
+                        const fileSize = (input.files[0].size / 1024 / 1024).toFixed(2);
+                        fileSubtext.textContent = `${fileName} (${fileSize} MB) - Click to change`;
+                    }
+                };
+
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                previewContainer.style.display = 'none';
+                preview.style.display = 'none';
+
+                // Reset file label
+                const fileText = fileLabel.querySelector('.file-text');
+                if (fileText) {
+                    fileText.textContent = 'Upload Event Image';
+                    fileText.style.color = '';
                 }
 
-                reader.readAsDataURL(file);
+                const fileSubtext = fileLabel.querySelector('.file-subtext');
+                if (fileSubtext) {
+                    fileSubtext.textContent =
+                        'Click to browse or drag & drop\nRecommended: 1200×630px, JPG/PNG/WebP, Max 5MB';
+                }
             }
+        }
+
+        // Drag and drop functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('image');
+            const fileLabel = document.getElementById('fileLabel');
+
+            if (fileLabel) {
+                // Prevent default drag behaviors
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    fileLabel.addEventListener(eventName, preventDefaults, false);
+                    document.body.addEventListener(eventName, preventDefaults, false);
+                });
+
+                // Highlight drop area when item is dragged over it
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    fileLabel.addEventListener(eventName, highlight, false);
+                });
+
+                ['dragleave', 'drop'].forEach(eventName => {
+                    fileLabel.addEventListener(eventName, unhighlight, false);
+                });
+
+                // Handle dropped files
+                fileLabel.addEventListener('drop', handleDrop, false);
+            }
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            function highlight(e) {
+                fileLabel.classList.add('highlight');
+                fileLabel.style.borderColor = 'var(--color-primary)';
+                fileLabel.style.backgroundColor = 'rgba(29, 84, 108, 0.05)';
+            }
+
+            function unhighlight(e) {
+                fileLabel.classList.remove('highlight');
+                fileLabel.style.borderColor = '';
+                fileLabel.style.backgroundColor = '';
+            }
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+
+                if (files.length) {
+                    fileInput.files = files;
+                    previewImage(fileInput);
+
+                    // Trigger change event for validation
+                    const event = new Event('change', {
+                        bubbles: true
+                    });
+                    fileInput.dispatchEvent(event);
+                }
+
+                unhighlight(e);
+            }
+        });
+
+        // Image size validation
+        document.getElementById('image').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const maxSize = 5 * 1024 * 1024; // 5MB in bytes
+
+            if (file && file.size > maxSize) {
+                alert('File size must be less than 5MB.');
+                this.value = '';
+                document.getElementById('imagePreview').style.display = 'none';
+
+                // Reset file label
+                const fileLabel = document.getElementById('fileLabel');
+                const fileText = fileLabel.querySelector('.file-text');
+                const fileSubtext = fileLabel.querySelector('.file-subtext');
+
+                if (fileText) {
+                    fileText.textContent = 'Upload Event Image';
+                    fileText.style.color = '';
+                }
+
+                if (fileSubtext) {
+                    fileSubtext.textContent =
+                        'Click to browse or drag & drop\nRecommended: 1200×630px, JPG/PNG/WebP, Max 5MB';
+                }
+            }
+        });
+
+        // Real-time validation for URL fields
+        const urlInput = document.getElementById('register_url');
+        if (urlInput) {
+            urlInput.addEventListener('blur', function() {
+                if (this.value && !isValidUrl(this.value)) {
+                    this.classList.add('error');
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'error-message';
+                    errorDiv.textContent = 'Please enter a valid URL (including http:// or https://)';
+
+                    // Remove existing error message if any
+                    const existingError = this.nextElementSibling;
+                    if (existingError && existingError.className === 'error-message') {
+                        existingError.remove();
+                    }
+
+                    this.parentNode.appendChild(errorDiv);
+                } else {
+                    this.classList.remove('error');
+                    const existingError = this.nextElementSibling;
+                    if (existingError && existingError.className === 'error-message') {
+                        existingError.remove();
+                    }
+                }
+            });
+        }
+
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // Auto-save draft functionality (optional)
+        let autoSaveTimer;
+        const form = document.getElementById('eventForm');
+
+        if (form) {
+            const formInputs = form.querySelectorAll('input, textarea, select');
+
+            formInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    clearTimeout(autoSaveTimer);
+                    autoSaveTimer = setTimeout(() => {
+                        // You can implement auto-save to localStorage here
+                        // For example:
+                        // const formData = new FormData(form);
+                        // localStorage.setItem('eventDraft', JSON.stringify(Object.fromEntries(formData)));
+                    }, 2000);
+                });
+            });
+
+            // Load draft from localStorage on page load (optional)
+            window.addEventListener('load', function() {
+                const draft = localStorage.getItem('eventDraft');
+                if (draft && confirm('You have a saved draft. Load it?')) {
+                    // Implement draft loading logic here
+                }
+            });
+
+            // Clear draft on successful submit
+            form.addEventListener('submit', function() {
+                localStorage.removeItem('eventDraft');
+            });
         }
     </script>
 @endsection

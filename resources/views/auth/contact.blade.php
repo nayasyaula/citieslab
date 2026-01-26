@@ -1,7 +1,6 @@
-{{-- resources/views/admin/contact/index.blade.php --}}
 @extends('auth.layouts.app')
 
-@section('title', 'Contact Settings')
+@section('title', 'Contact Page Content Management')
 
 @section('content')
     <style>

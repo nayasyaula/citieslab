@@ -265,7 +265,7 @@
             display: none;
             position: fixed;
             top: 1rem;
-            left: 1rem;
+            right: 1rem !important; 
             z-index: 1100;
             background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
             color: white;
@@ -409,7 +409,8 @@
                 width: 40px;
                 height: 40px;
                 top: 0.75rem;
-                left: 0.75rem;
+                right: 0.75rem; /* GANTI DARI left KE right */
+        left: auto; /* RESET left ke auto */
             }
 
             .admin-title {

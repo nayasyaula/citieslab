@@ -129,50 +129,133 @@
             gap: 0.5rem;
         }
 
-        /* Main Content Grid */
-        .event-detail-grid {
+        /* Main Content - Split Layout (SAMA SEPERTI NEWS) */
+        .event-main-content {
             display: grid;
-            grid-template-columns: 2fr 1fr;
+            grid-template-columns: 1fr 1.2fr;
             gap: 4rem;
             margin-top: 2rem;
+            align-items: start;
         }
 
         @media (max-width: 1024px) {
-            .event-detail-grid {
+            .event-main-content {
                 grid-template-columns: 1fr;
                 gap: 3rem;
             }
         }
 
-        /* Left Column - Event Content */
-        .event-main-content {
+        /* Left Column - Image Section (LANDSCAPE) */
+        .event-image-column {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        /* IMAGE LANDSCAPE 16:9 */
+        .image-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        }
+
+        .main-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #f4f4f4;
+        }
+
+        .main-image:hover {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(12, 43, 78, 0.95));
+            padding: 2rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .image-wrapper:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .image-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Right Column - Content dengan SCROLL TERPISAH */
+        .content-column {
             display: flex;
             flex-direction: column;
-            gap: 3rem;
+            gap: 2rem;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+            padding-right: 1rem;
+            position: sticky;
+            top: 2rem;
+        }
+
+        /* Custom Scrollbar */
+        .content-column::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .content-column::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .content-column::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 10px;
+        }
+
+        .content-column::-webkit-scrollbar-thumb:hover {
+            background: var(--color-secondary);
         }
 
         /* Event Header */
-        .event-header-card {
-            background: white;
-            border-radius: 20px;
+        .event-header {
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            color: white;
             padding: 3rem;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
             position: relative;
             overflow: hidden;
         }
 
-        .event-header-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 8px;
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
-        }
-
         .event-badge {
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            background: rgba(255, 255, 255, 0.2);
             color: white;
             padding: 0.5rem 1.5rem;
             border-radius: 25px;
@@ -189,89 +272,71 @@
         .event-title {
             font-size: 2.8rem;
             font-weight: 700;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             line-height: 1.2;
-            color: var(--color-dark);
         }
 
         .event-subtitle {
-            font-size: 1.4rem;
-            color: #4A5568;
-            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
             line-height: 1.6;
-            font-style: italic;
+            margin-bottom: 2rem;
         }
 
-        /* Event Image Section */
-        .event-image-section {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-            background: var(--color-light);
-            height: 450px;
+        /* Event Status Badge */
+        .event-status {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        .event-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .event-image:hover {
-            transform: scale(1.05);
-        }
-
-        .image-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(12, 43, 78, 0.95));
-            padding: 2rem;
-            color: white;
-            transform: translateY(100%);
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .event-image-section:hover .image-overlay {
-            transform: translateY(0);
-        }
-
-        .image-badge {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 0.5rem 1.25rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
             font-weight: 600;
-            display: inline-block;
-            margin-bottom: 1rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-upcoming {
+            background: linear-gradient(135deg, var(--color-success) 0%, #68D391 100%);
+            color: white;
+        }
+
+        .status-ongoing {
+            background: linear-gradient(135deg, var(--color-warning) 0%, #F6AD55 100%);
+            color: white;
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+        }
+
+        .status-cancelled {
+            background: linear-gradient(135deg, var(--color-danger) 0%, #FC8181 100%);
+            color: white;
         }
 
         /* Event Details Section */
         .event-details-section {
             background: white;
-            padding: 3rem;
             border-radius: 20px;
+            overflow: hidden;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-            border: 1px solid #E2E8F0;
+            padding: 3rem;
         }
 
         .section-title {
             font-size: 1.75rem;
             font-weight: 700;
             color: var(--color-dark);
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
             border-bottom: 3px solid var(--color-primary);
             position: relative;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
         }
 
         .section-title::after {
@@ -282,12 +347,6 @@
             width: 80px;
             height: 3px;
             background: var(--color-accent);
-        }
-
-        .section-title svg {
-            color: var(--color-primary);
-            width: 24px;
-            height: 24px;
         }
 
         /* Event Meta Grid */
@@ -364,160 +423,19 @@
             margin-bottom: 0;
         }
 
-        .event-description h3 {
-            color: var(--color-primary);
-            margin: 2.5rem 0 1.5rem;
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        .event-description ul,
-        .event-description ol {
-            margin: 1rem 0 2rem 2rem;
-        }
-
-        .event-description li {
-            margin-bottom: 0.75rem;
-        }
-
-        /* Right Column - Sidebar */
-        .event-sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-            position: sticky;
-            top: 2rem;
-        }
-
-        /* Event Status Card */
-        .event-status-card {
+        /* Action Buttons Section */
+        .action-section {
             background: white;
-            border-radius: 16px;
-            padding: 2.5rem;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-            border: 1px solid #E2E8F0;
-            text-align: center;
-        }
-
-        .status-header {
-            margin-bottom: 1.5rem;
-        }
-
-        .status-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-        }
-
-        .status-icon svg {
-            width: 36px;
-            height: 36px;
-            color: white;
-        }
-
-        .status-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--color-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 25px;
-            font-size: 1rem;
-            font-weight: 600;
-            margin: 1rem 0;
-        }
-
-        .status-upcoming {
-            background: linear-gradient(135deg, var(--color-success) 0%, #68D391 100%);
-            color: white;
-        }
-
-        .status-ongoing {
-            background: linear-gradient(135deg, var(--color-warning) 0%, #F6AD55 100%);
-            color: white;
-        }
-
-        .status-completed {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-            color: white;
-        }
-
-        .status-cancelled {
-            background: linear-gradient(135deg, var(--color-danger) 0%, #FC8181 100%);
-            color: white;
-        }
-
-        .countdown-timer {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--color-dark);
-            margin: 1.5rem 0;
-            font-family: 'Courier New', monospace;
-        }
-
-        /* Registration Card */
-        .registration-card {
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
-            color: white;
-            border-radius: 16px;
-            padding: 2.5rem;
-            text-align: center;
-            position: relative;
+            border-radius: 20px;
             overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            padding: 3rem;
         }
 
-        .registration-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
-        }
-
-        .registration-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .registration-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .registration-description {
-            font-size: 1rem;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Action Buttons */
         .action-buttons {
             display: flex;
             flex-direction: column;
             gap: 1rem;
-            position: relative;
-            z-index: 1;
         }
 
         .btn-action {
@@ -536,60 +454,55 @@
         }
 
         .btn-register {
-            background: white;
-            color: var(--color-primary);
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            color: white;
         }
 
         .btn-register:hover {
-            background: var(--color-accent);
-            color: white;
             transform: translateY(-3px);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         }
 
         .btn-calendar {
-            background: rgba(255, 255, 255, 0.15);
-            color: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: white;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
         }
 
         .btn-calendar:hover {
-            background: rgba(255, 255, 255, 0.25);
-            border-color: white;
+            background: var(--color-primary);
+            color: white;
             transform: translateY(-3px);
         }
 
-        /* Contact Card */
-        .event-card {
-            background: white;
-            border-radius: 16px;
-            padding: 2.5rem;
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            color: white;
+            border-radius: 20px;
+            overflow: hidden;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-            border: 1px solid #E2E8F0;
+            padding: 3rem;
         }
 
-        .event-title {
-            font-size: 1.25rem;
+        .contact-title {
+            font-size: 1.75rem;
             font-weight: 700;
-            color: var(--color-dark);
             margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
             gap: 0.75rem;
         }
 
-        .event-title svg {
-            color: var(--color-primary);
-        }
-
-        .event-info {
-            font-size: 1.1rem;
+        .contact-info {
+            font-size: 1.125rem;
             line-height: 1.6;
-            color: #4A5568;
-            padding: 1rem;
-            background: #F7FAFC;
-            border-radius: 10px;
-            border-left: 4px solid var(--color-accent);
+            opacity: 0.9;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         /* Admin Actions */
@@ -598,7 +511,6 @@
             border-radius: 16px;
             padding: 2rem;
             border: 2px solid var(--color-accent);
-            margin-top: 2rem;
         }
 
         .admin-title {
@@ -654,6 +566,41 @@
         }
 
         /* Responsive Design */
+        @media (max-width: 1024px) {
+            .event-main-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .event-image-column {
+                position: static;
+            }
+
+            /* HAPUS scrolling untuk mobile */
+            .content-column {
+                max-height: none;
+                overflow-y: visible;
+                position: static;
+                padding-right: 0;
+            }
+
+            .content-column::-webkit-scrollbar {
+                display: none;
+            }
+
+            .image-wrapper {
+                padding-bottom: 66.67%; /* 3:2 ratio untuk tablet */
+            }
+
+            .event-meta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             .event-detail-hero {
                 min-height: 300px;
@@ -683,8 +630,8 @@
                 justify-content: space-between;
             }
 
-            .event-header-card {
-                padding: 2rem;
+            .event-header {
+                padding: 2.5rem 2rem;
             }
 
             .event-title {
@@ -695,24 +642,18 @@
                 font-size: 1.2rem;
             }
 
-            .event-image-section {
-                height: 350px;
+            .image-wrapper {
+                padding-bottom: 75%; /* 4:3 ratio untuk mobile */
             }
 
-            .event-details-section {
+            .event-details-section,
+            .action-section,
+            .contact-section {
                 padding: 2rem;
             }
 
             .section-title {
                 font-size: 1.5rem;
-            }
-
-            .event-meta-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .admin-buttons {
-                grid-template-columns: 1fr;
             }
         }
 
@@ -721,12 +662,12 @@
                 font-size: 2rem;
             }
 
-            .event-image-section {
-                height: 250px;
+            .event-title {
+                font-size: 1.8rem;
             }
 
-            .countdown-timer {
-                font-size: 1.5rem;
+            .image-wrapper {
+                padding-bottom: 100%; /* 1:1 ratio untuk mobile kecil */
             }
         }
     </style>
@@ -736,7 +677,7 @@
         <div class="hero-overlay">
             <div class="hero-content">
                 <h1 class="hero-title">Event Details</h1>
-                <p class="hero-subtitle">Join us for an unforgettable experience at {{ $event->title }}</p>
+                <p class="hero-subtitle">Join us for an unforgettable experience</p>
             </div>
         </div>
     </section>
@@ -786,12 +727,49 @@
             </div>
         </nav>
 
-        <!-- Main Grid -->
-        <div class="event-detail-grid">
-            <!-- Left Column - Event Content -->
-            <div class="event-main-content">
+        <!-- Main Content - Split Layout (SAMA SEPERTI NEWS) -->
+        <div class="event-main-content">
+            <!-- Left Column - Image (Landscape) -->
+            @if($event->image_url)
+                @php
+                    $imageUrl = null;
+                    $imagePath = $event->image_url;
+
+                    // Handle image path
+                    if (str_contains($imagePath, 'http://') || str_contains($imagePath, 'https://')) {
+                        $imagePath = str_replace(url('/storage/'), '', $imagePath);
+                        $imagePath = str_replace('storage/', '', $imagePath);
+                        $fileExists = Storage::disk('public')->exists($imagePath);
+                        $imageUrl = $fileExists ? Storage::url($imagePath) : null;
+                    } else {
+                        $fileExists = Storage::disk('public')->exists($imagePath);
+                        $imageUrl = $fileExists ? Storage::url($imagePath) : null;
+                    }
+                @endphp
+
+                @if($imageUrl)
+                    <div class="event-image-column animate-fade-in">
+                        <div class="image-wrapper">
+                            <img src="{{ $imageUrl }}" 
+                                 alt="{{ $event->title }}" 
+                                 class="main-image"
+                                 loading="lazy"
+                                 onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjcwIiB2aWV3Qm94PSIwIDAgMTAwIDcwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNzAiIGZpbGw9IiNmMmYyZjIiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+RXZlbnQgQ292ZXI8L3RleHQ+PC9zdmc+';">
+                            <div class="image-overlay">
+                                @if($event->badge_text)
+                                    <div class="image-badge">{{ $event->badge_text }}</div>
+                                @endif
+                                <h3 class="image-title">{{ $event->title }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            @endif
+
+            <!-- Right Column - Content dengan SCROLL TERPISAH -->
+            <div class="content-column">
                 <!-- Event Header -->
-                <div class="event-header-card animate-fade-in">
+                <div class="event-header animate-fade-in">
                     @if($event->badge_text)
                         <div class="event-badge">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -806,42 +784,37 @@
                     @if($event->subtitle)
                         <p class="event-subtitle">{{ $event->subtitle }}</p>
                     @endif
-                </div>
 
-                <!-- Event Image -->
-                @if($event->image_url)
-                    @php
-                        $imageUrl = null;
-                        $imagePath = $event->image_url;
+                    <!-- Event Status -->
+                    <div class="event-status">
+                        @php
+                            $eventDate = $event->publish_date instanceof \Carbon\Carbon 
+                                ? $event->publish_date 
+                                : \Carbon\Carbon::parse($event->publish_date);
+                            $isPast = $eventDate->isPast();
+                            $daysUntil = $eventDate->diffInDays(\Carbon\Carbon::now());
+                            
+                            // Determine status
+                            if ($isPast) {
+                                $status = 'completed';
+                                $statusClass = 'status-completed';
+                                $statusText = 'Completed';
+                            } elseif ($daysUntil <= 7) {
+                                $status = 'ongoing';
+                                $statusClass = 'status-ongoing';
+                                $statusText = 'Upcoming Soon';
+                            } else {
+                                $status = 'upcoming';
+                                $statusClass = 'status-upcoming';
+                                $statusText = 'Upcoming';
+                            }
+                        @endphp
 
-                        // Handle image path
-                        if (str_contains($imagePath, 'http://') || str_contains($imagePath, 'https://')) {
-                            $imagePath = str_replace(url('/storage/'), '', $imagePath);
-                            $imagePath = str_replace('storage/', '', $imagePath);
-                            $fileExists = Storage::disk('public')->exists($imagePath);
-                            $imageUrl = $fileExists ? Storage::url($imagePath) : null;
-                        } else {
-                            $fileExists = Storage::disk('public')->exists($imagePath);
-                            $imageUrl = $fileExists ? Storage::url($imagePath) : null;
-                        }
-                    @endphp
-
-                    @if($imageUrl)
-                        <div class="event-image-section animate-fade-in">
-                            <img src="{{ $imageUrl }}" 
-                                 alt="{{ $event->title }}" 
-                                 class="event-image"
-                                 loading="lazy"
-                                 onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjcwIiB2aWV3Qm94PSIwIDAgMTAwIDcwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNzAiIGZpbGw9IiNmMmYyZjIiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+RXZlbnQgQ292ZXI8L3RleHQ+PC9zdmc+';">
-                            <div class="image-overlay">
-                                @if($event->badge_text)
-                                    <div class="image-badge">{{ $event->badge_text }}</div>
-                                @endif
-                                <h3 class="image-title">{{ $event->title }}</h3>
-                            </div>
+                        <div class="status-badge {{ $statusClass }}">
+                            {{ $statusText }} - {{ $eventDate->format('M d, Y') }}
                         </div>
-                    @endif
-                @endif
+                    </div>
+                </div>
 
                 <!-- Event Details -->
                 <div class="event-details-section animate-fade-in">
@@ -925,73 +898,17 @@
                     </div>
 
                     <!-- Event Description -->
-                    <h2 class="section-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h1m0 0h-1m1 0v4m0 0v4h-1m2-8h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Event Details
-                    </h2>
+                    <h2 class="section-title">Event Details</h2>
                     
                     <div class="event-description">
                         {!! $event->description !!}
                     </div>
                 </div>
-            </div>
 
-            <!-- Right Column - Sidebar -->
-            <div class="event-sidebar">
-                <!-- Event Status Card -->
-                <div class="event-status-card animate-fade-in">
-                    <div class="status-header">
-                        <div class="status-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <h3 class="status-title">Event Status</h3>
-                    </div>
-
-                    @php
-                        $eventDate = $event->publish_date instanceof \Carbon\Carbon 
-                            ? $event->publish_date 
-                            : \Carbon\Carbon::parse($event->publish_date);
-                        $isPast = $eventDate->isPast();
-                        $daysUntil = $eventDate->diffInDays(\Carbon\Carbon::now());
-                        
-                        // Determine status
-                        if ($isPast) {
-                            $status = 'completed';
-                            $statusClass = 'status-completed';
-                            $statusText = 'Completed';
-                        } elseif ($daysUntil <= 7) {
-                            $status = 'ongoing';
-                            $statusClass = 'status-ongoing';
-                            $statusText = 'Upcoming Soon';
-                        } else {
-                            $status = 'upcoming';
-                            $statusClass = 'status-upcoming';
-                            $statusText = 'Upcoming';
-                        }
-                    @endphp
-
-                    <div class="status-badge {{ $statusClass }}">
-                        {{ $statusText }}
-                    </div>
-                    
-                    <div class="countdown-timer">
-                        {{ $eventDate->format('M d, Y') }}
-                    </div>
-                </div>
-
-                <!-- Registration Card -->
+                <!-- Action Buttons -->
                 @if($event->registration_link)
-                    <div class="registration-card animate-fade-in">
-                        <div class="registration-icon">🎟️</div>
-                        <h3 class="registration-title">Register Now</h3>
-                        <p class="registration-description">
-                            Secure your spot for this exclusive event. Limited seats available.
-                        </p>
+                    <div class="action-section animate-fade-in">
+                        <h2 class="section-title">Join This Event</h2>
                         
                         <div class="action-buttons">
                             <a href="{{ $event->registration_link }}" 
@@ -1016,17 +933,17 @@
                     </div>
                 @endif
 
-                <!-- Contact Card -->
+                <!-- Contact Information -->
                 @if($event->contact_info)
-                    <div class="event-card animate-fade-in">
-                        <h3 class="event-title">
+                    <div class="contact-section animate-fade-in">
+                        <h3 class="contact-title">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
                             Contact Information
                         </h3>
-                        <div class="event-info">
+                        <div class="contact-info">
                             {{ $event->contact_info }}
                         </div>
                     </div>
