@@ -7,31 +7,23 @@
     <style>
         :root {
             --primary-color: #1D546C;
-            --primary-light: rgba(29, 84, 108, 0.1);
-            --primary-lighter: rgba(29, 84, 108, 0.05);
             --secondary-color: #1A3D64;
-            --success-color: #38A169;
-            --danger-color: #E53E3E;
-            --warning-color: #DD6B20;
+            --success-color: #22543D;
+            --success-bg: #C6F6D5;
+            --danger-color: #742A2A;
+            --danger-bg: #FED7D7;
+            --info-color: #2A4365;
+            --info-bg: #BEE3F8;
+            --edit-color: #3182CE;
+            --edit-hover: #2C6CB0;
+            --delete-color: #F56565;
+            --delete-hover: #E53E3E;
             --text-dark: #2D3748;
-            --text-medium: #4A5568;
-            --text-light: #718096;
+            --text-muted: #718096;
             --border-color: #E2E8F0;
             --hover-bg: #F7FAFC;
-            --card-bg: #FFFFFF;
-            --section-bg: #F8FAFC;
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            --radius-sm: 0.375rem;
-            --radius-md: 0.5rem;
-            --radius-lg: 0.75rem;
-            --radius-xl: 1rem;
-            --radius-2xl: 1.5rem;
-            --transition: all 0.2s ease;
         }
 
-        /* Base Container */
         .settings-container {
             max-width: 1400px;
             margin: 2rem auto;
@@ -40,49 +32,90 @@
 
         /* Page Header */
         .page-header {
-            margin-bottom: 3rem;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-color);
         }
 
         .page-title {
-            font-size: 2.5rem;
-            font-weight: 800;
+            font-size: 2rem;
+            font-weight: 700;
             color: var(--primary-color);
-            margin: 0 0 0.75rem;
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
         .header-description {
-            font-size: 1.125rem;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
         }
 
-        /* Settings Card */
-        .settings-card {
-            background: var(--card-bg);
-            border-radius: var(--radius-2xl);
-            padding: 3rem;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
+        /* Alert Messages */
+        .alert {
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 1px solid transparent;
+        }
+
+        .alert-success {
+            background: rgba(56, 161, 105, 0.1);
+            color: #065f46;
+            border-color: rgba(56, 161, 105, 0.3);
+        }
+
+        .alert-error {
+            background: rgba(229, 62, 62, 0.1);
+            color: #991b1b;
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+
+        .alert svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 5px 0 0 5px;
         }
 
         .card-header {
             text-align: center;
             margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(226, 232, 240, 0.8);
         }
 
         .section-title {
-            font-size: 2rem;
+            font-size: 1.75rem;
             font-weight: 700;
             color: var(--text-dark);
-            margin: 0 0 0.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -90,52 +123,52 @@
         }
 
         .section-title svg {
-            width: 2rem;
-            height: 2rem;
+            width: 24px;
+            height: 24px;
             color: var(--primary-color);
         }
 
         .section-description {
-            font-size: 1.125rem;
-            color: var(--text-light);
-            margin: 0;
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin: 0.5rem 0 0;
         }
 
-        /* Preview-Form Row Layout */
+        /* Preview-Form Layout */
         .preview-form-rows {
             display: flex;
             flex-direction: column;
-            gap: 3rem;
+            gap: 2rem;
         }
 
         .preview-form-row {
-            background: var(--section-bg);
-            border-radius: var(--radius-xl);
-            padding: 2.5rem;
+            background: var(--hover-bg);
+            border-radius: 14px;
+            padding: 2rem;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 2rem;
             align-items: start;
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
         }
 
         .preview-form-row:hover {
-            box-shadow: var(--shadow-md);
             border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         .row-header {
             grid-column: 1 / -1;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
-            border-bottom: 2px solid var(--primary-light);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
         }
 
         .row-title {
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 1.25rem;
+            font-weight: 600;
             color: var(--text-dark);
             margin: 0 0 0.5rem;
             display: flex;
@@ -144,22 +177,22 @@
         }
 
         .row-title svg {
-            width: 1.5rem;
-            height: 1.5rem;
+            width: 20px;
+            height: 20px;
             color: var(--primary-color);
         }
 
         .row-description {
-            font-size: 1rem;
-            color: var(--text-light);
+            font-size: 0.95rem;
+            color: var(--text-muted);
             margin: 0;
         }
 
         /* Preview Column */
         .preview-col {
-            padding: 2rem;
-            background: var(--card-bg);
-            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
         }
 
@@ -169,7 +202,7 @@
             justify-content: space-between;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
         }
 
         .preview-col-title {
@@ -182,19 +215,19 @@
         }
 
         .preview-col-title svg {
-            width: 1.25rem;
-            height: 1.25rem;
+            width: 20px;
+            height: 20px;
             color: var(--primary-color);
         }
 
         .live-preview-badge {
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
             padding: 0.25rem 0.75rem;
-            border-radius: var(--radius-sm);
+            border-radius: 6px;
             font-size: 0.75rem;
             font-weight: 600;
-            box-shadow: var(--shadow-sm);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         /* Preview Content */
@@ -203,16 +236,16 @@
         }
 
         .current-file-info {
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .file-path {
             font-size: 0.875rem;
-            color: var(--text-medium);
+            color: var(--text-muted);
             word-break: break-all;
             background: var(--hover-bg);
             padding: 0.75rem;
-            border-radius: var(--radius-md);
+            border-radius: 8px;
             margin-bottom: 1rem;
         }
 
@@ -224,43 +257,44 @@
             text-decoration: none;
             font-weight: 500;
             padding: 0.5rem 1rem;
-            border-radius: var(--radius-md);
-            background: var(--primary-lighter);
-            transition: var(--transition);
+            border-radius: 8px;
+            background: rgba(29, 84, 108, 0.1);
+            transition: all 0.2s ease;
             margin-bottom: 1.5rem;
+            font-size: 0.875rem;
         }
 
         .view-file-link:hover {
-            background: var(--primary-light);
+            background: rgba(29, 84, 108, 0.2);
             text-decoration: none;
             transform: translateY(-1px);
         }
 
         .view-file-link svg {
-            width: 1rem;
-            height: 1rem;
+            width: 16px;
+            height: 16px;
         }
 
         .preview-image-container {
             position: relative;
             margin: 0 auto 1.5rem;
-            max-width: 220px;
+            max-width: 200px;
         }
 
         .preview-image {
             width: 100%;
             height: auto;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
             border: 2px solid var(--border-color);
-            transition: var(--transition);
+            transition: all 0.3s ease;
             background: white;
             padding: 0.5rem;
         }
 
         .preview-image:hover {
             transform: scale(1.05);
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
             border-color: var(--primary-color);
         }
 
@@ -274,47 +308,47 @@
 
         .preview-dimensions {
             font-size: 0.875rem;
-            color: var(--text-light);
+            color: var(--text-muted);
             text-align: center;
         }
 
         /* Empty Preview State */
         .empty-preview {
             text-align: center;
-            padding: 3rem 2rem;
-            color: var(--text-light);
+            padding: 2rem 1rem;
+            color: var(--text-muted);
         }
 
         .empty-preview svg {
-            width: 3rem;
-            height: 3rem;
+            width: 2.5rem;
+            height: 2.5rem;
             margin: 0 auto 1rem;
             color: var(--border-color);
         }
 
         .empty-preview p {
-            font-size: 1rem;
+            font-size: 0.95rem;
             margin-bottom: 0.5rem;
-            color: var(--text-medium);
+            color: var(--text-muted);
         }
 
         .empty-preview .subtext {
-            font-size: 0.875rem;
-            color: var(--text-light);
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         /* Form Column */
         .form-col {
-            padding: 2rem;
-            background: var(--card-bg);
-            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
         }
 
         .form-col-header {
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
         }
 
         .form-col-title {
@@ -327,14 +361,14 @@
         }
 
         .form-col-title svg {
-            width: 1.25rem;
-            height: 1.25rem;
+            width: 20px;
+            height: 20px;
             color: var(--primary-color);
         }
 
         /* Form Elements */
         .form-group {
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .form-label {
@@ -349,9 +383,15 @@
         }
 
         .form-label svg {
-            width: 1.25rem;
-            height: 1.25rem;
+            width: 18px;
+            height: 18px;
             color: var(--primary-color);
+        }
+
+        .required::after {
+            content: '*';
+            color: var(--danger-color);
+            margin-left: 0.25rem;
         }
 
         /* File Upload */
@@ -375,46 +415,46 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 2rem 1rem;
+            padding: 1.5rem 1rem;
             border: 2px dashed var(--border-color);
-            border-radius: var(--radius-lg);
-            background: var(--section-bg);
+            border-radius: 12px;
+            background: var(--hover-bg);
             text-align: center;
-            transition: var(--transition);
+            transition: all 0.3s ease;
             position: relative;
             z-index: 1;
-            min-height: 180px;
+            min-height: 150px;
             cursor: pointer;
         }
 
         .file-upload-box:hover {
             border-color: var(--primary-color);
-            background: var(--primary-lighter);
+            background: rgba(29, 84, 108, 0.05);
             transform: translateY(-2px);
         }
 
         .file-upload-box.dragover {
             border-color: var(--primary-color);
-            background: var(--primary-light);
+            background: rgba(29, 84, 108, 0.1);
         }
 
         .file-upload-icon {
-            width: 2.5rem;
-            height: 2.5rem;
+            width: 2rem;
+            height: 2rem;
             color: var(--primary-color);
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
         }
 
         .file-upload-text {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
             color: var(--text-dark);
             margin-bottom: 0.25rem;
         }
 
         .file-upload-hint {
-            font-size: 0.85rem;
-            color: var(--text-light);
+            font-size: 0.8rem;
+            color: var(--text-muted);
             margin-bottom: 1rem;
         }
 
@@ -423,20 +463,35 @@
             align-items: center;
             gap: 0.5rem;
             padding: 0.625rem 1.25rem;
-            background: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
-            border-radius: var(--radius-md);
+            border-radius: 8px;
             font-weight: 600;
-            font-size: 0.875rem;
-            transition: var(--transition);
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
             border: none;
             cursor: pointer;
         }
 
         .file-upload-btn:hover {
-            background: var(--secondary-color);
             transform: translateY(-1px);
-            box-shadow: var(--shadow-sm);
+            box-shadow: 0 6px 20px rgba(29, 84, 108, 0.3);
+        }
+
+        /* Help Text */
+        .help-text {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .help-text svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
         }
 
         /* Form Actions */
@@ -446,7 +501,7 @@
             align-items: center;
             margin-top: 3rem;
             padding-top: 2rem;
-            border-top: 1px solid var(--border-color);
+            border-top: 2px solid var(--border-color);
         }
 
         .form-actions-left,
@@ -457,96 +512,51 @@
 
         /* Buttons */
         .btn {
-            padding: 1rem 2rem;
-            border-radius: var(--radius-lg);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
             font-weight: 600;
+            font-size: 1rem;
             cursor: pointer;
+            transition: all 0.3s ease;
             border: none;
-            min-width: 160px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.75rem;
-            font-size: 1rem;
-            transition: var(--transition);
+            min-width: 160px;
         }
 
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
-            color: white;
-            box-shadow: var(--shadow-md);
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .btn-secondary {
+        .btn-cancel {
             background: white;
             color: var(--text-dark);
-            border: 1px solid var(--border-color);
+            border: 2px solid #E2E8F0;
         }
 
-        .btn-secondary:hover:not(:disabled) {
-            background: var(--hover-bg);
-            border-color: var(--text-medium);
+        .btn-cancel:hover {
+            background: #F7FAFC;
+            border-color: var(--text-dark);
+            transform: translateY(-2px);
         }
 
-        /* Alert Messages */
-        .alert {
-            padding: 1.25rem 1.5rem;
-            border-radius: var(--radius-lg);
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            border: 1px solid transparent;
-            animation: slideIn 0.3s ease;
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(29, 84, 108, 0.3);
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(29, 84, 108, 0.4);
         }
 
-        .alert-success {
-            background: rgba(56, 161, 105, 0.1);
-            color: var(--success-color);
-            border-color: rgba(56, 161, 105, 0.3);
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
         }
 
-        .alert-error {
-            background: rgba(229, 62, 62, 0.1);
-            color: var(--danger-color);
-            border-color: rgba(229, 62, 62, 0.3);
-        }
-
-        .alert-icon {
-            width: 1.5rem;
-            height: 1.5rem;
-            flex-shrink: 0;
-            margin-top: 0.125rem;
-        }
-
-        .alert-content {
-            flex: 1;
-            line-height: 1.5;
-        }
-
-        /* Loading */
+        /* Loading Spinner */
         .loading {
             display: inline-block;
             width: 1.25rem;
@@ -565,31 +575,36 @@
 
         /* Responsive */
         @media (max-width: 1024px) {
+            .settings-container {
+                margin: 1.5rem auto;
+            }
+
             .preview-form-row {
-                gap: 2rem;
-                padding: 2rem;
+                gap: 1.5rem;
+                padding: 1.5rem;
             }
         }
 
         @media (max-width: 768px) {
-            .settings-container {
-                margin: 1rem auto;
-                padding: 0 0.75rem;
+            .section-card {
+                padding: 1.75rem;
             }
 
-            .settings-card {
-                padding: 1.5rem;
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
             }
 
             .preview-form-row {
                 grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 1.5rem;
                 padding: 1.5rem;
             }
 
             .preview-col,
             .form-col {
-                padding: 1.5rem;
+                padding: 1.25rem;
             }
 
             .form-actions {
@@ -611,17 +626,17 @@
             }
 
             .page-title {
-                font-size: 2rem;
+                font-size: 1.75rem;
             }
         }
 
         @media (max-width: 480px) {
-            .settings-card {
-                padding: 1rem;
+            .section-card {
+                padding: 1.5rem;
             }
 
             .page-title {
-                font-size: 1.75rem;
+                font-size: 1.5rem;
             }
 
             .preview-form-row {
@@ -632,40 +647,53 @@
             .form-col {
                 padding: 1rem;
             }
+
+            .file-upload-box {
+                padding: 1rem;
+                min-height: 120px;
+            }
+
+            .file-upload-btn {
+                padding: 0.5rem 1rem;
+            }
         }
     </style>
-    <section>
-        <div class="settings-container">
-            <!-- Header -->
-            <div class="page-header">
+
+    <div class="settings-container">
+        <!-- Header -->
+        <div class="page-header">
+            <div>
                 <h1 class="page-title">Site Settings</h1>
                 <div class="header-description">Manage your site's branding and visual identity</div>
             </div>
+        </div>
 
-            <!-- Alert Messages -->
-            @if (session('success'))
-                <div class="alert alert-success">
-                    <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <div class="alert-content">{{ session('success') }}</div>
-                </div>
-            @endif
+        <!-- Alert Messages -->
+        @if (session('success'))
+            <div class="alert alert-success">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <div>{{ session('success') }}</div>
+            </div>
+        @endif
 
-            @if (session('error'))
-                <div class="alert alert-error">
-                    <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <div class="alert-content">{{ session('error') }}</div>
-                </div>
-            @endif
+        @if (session('error'))
+            <div class="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div>{{ session('error') }}</div>
+            </div>
+        @endif
 
-            <!-- Settings Content -->
-            <div class="settings-card">
+        <!-- Settings Content -->
+        <form action="{{ route('settings.update') }}" method="POST" enctype="multipart/form-data" id="settings-form">
+            @csrf
+            @method('PUT')
+
+            <div class="section-card">
                 <div class="card-header">
                     <h2 class="section-title">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -701,7 +729,7 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                            d="M9 19l3 3m0 0l3-3m-3 3V10" />
                                     </svg>
                                     Current Logo
                                 </div>
@@ -728,13 +756,21 @@
                                         </div>
                                         <div class="preview-label">Site Logo</div>
                                         <div class="preview-dimensions">Recommended: 300×100px</div>
+                                        <div class="help-text">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 01118 0z" />
+                                            </svg>
+                                            Supports PNG, JPG, SVG up to 2MB
+                                        </div>
                                     </div>
                                 @else
                                     <div class="empty-preview" id="logo-preview-empty">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                                d="M9 19l3 3m0 0l3-3m-3 3V10" />
                                         </svg>
                                         <p>No logo uploaded</p>
                                         <p class="subtext">Upload a logo to see preview</p>
@@ -840,6 +876,14 @@
                                         </div>
                                         <div class="preview-label">Browser Tab Icon</div>
                                         <div class="preview-dimensions">Recommended: 32×32px</div>
+                                        <div class="help-text">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 01118 0z" />
+                                            </svg>
+                                            Supports PNG, ICO up to 1MB
+                                        </div>
                                     </div>
                                 @else
                                     <div class="empty-preview" id="favicon-preview-empty">
@@ -951,6 +995,14 @@
                                         </div>
                                         <div class="preview-label">iOS Home Screen</div>
                                         <div class="preview-dimensions">Recommended: 180×180px</div>
+                                        <div class="help-text">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 01118 0z" />
+                                            </svg>
+                                            PNG only, up to 2MB
+                                        </div>
                                     </div>
                                 @else
                                     <div class="empty-preview" id="apple-preview-empty">
@@ -1018,17 +1070,17 @@
                 <!-- Form Actions -->
                 <div class="form-actions">
                     <div class="form-actions-left">
-                        <button type="button" class="btn btn-secondary" id="cancel-btn">
+                        <a href="{{ route('admin.dashboard') }}" class="btn btn-cancel">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M6 18L18 6M6 6l12 12" />
                             </svg>
                             Cancel
-                        </button>
+                        </a>
                     </div>
                     <div class="form-actions-right">
-                        <button type="submit" class="btn btn-primary" id="save-btn">
+                        <button type="submit" class="btn btn-submit" id="save-btn">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1039,8 +1091,8 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </form>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -1154,66 +1206,46 @@
                 if (file.type.startsWith('image/')) {
                     const reader = new FileReader();
                     reader.onload = function(e) {
-                        // Update preview in grid
-                        updateGridPreview(previewTarget, e.target.result, file.name, file.type);
-                    };
-                    reader.readAsDataURL(file);
-                }
-            }
+                        // Hide empty state and show preview
+                        const emptyContainer = document.getElementById(previewTarget + '-empty');
+                        if (emptyContainer) {
+                            emptyContainer.style.display = 'none';
+                        }
 
-            // Update grid preview
-            function updateGridPreview(targetId, imageSrc, fileName, fileType) {
-                const previewContainer = document.getElementById(targetId);
-                const emptyContainer = document.getElementById(targetId + '-empty');
+                        // Update or create preview container
+                        let previewContainer = document.getElementById(previewTarget);
+                        if (!previewContainer) {
+                            previewContainer = document.createElement('div');
+                            previewContainer.id = previewTarget;
+                            previewContainer.className = 'preview-image-container';
+                            const previewContent = document.querySelector(`#${previewTarget}-empty`).parentNode;
+                            previewContent.appendChild(previewContainer);
+                        }
 
-                if (emptyContainer) {
-                    emptyContainer.style.display = 'none';
-                }
+                        // Create or update image
+                        let img = previewContainer.querySelector('img');
+                        if (!img) {
+                            img = document.createElement('img');
+                            img.className = 'preview-image';
+                            previewContainer.appendChild(img);
 
-                if (previewContainer) {
-                    // Update existing preview
-                    const img = previewContainer.querySelector('img');
-                    if (img) {
-                        img.src = imageSrc;
+                            // Create label and dimensions
+                            const currentFileInfo = previewContainer.parentNode;
+                            const previewLabel = currentFileInfo.querySelector('.preview-label');
+                            const previewDimensions = currentFileInfo.querySelector('.preview-dimensions');
+                            const filePath = currentFileInfo.querySelector('.file-path');
+
+                            if (previewLabel) previewLabel.textContent = 'New Upload (Pending Save)';
+                            if (previewDimensions) previewDimensions.textContent = 'Click "Save" to apply';
+                            if (filePath) filePath.textContent = file.name;
+                        }
+
+                        img.src = e.target.result;
                         img.alt = 'New Upload';
                         img.style.borderColor = 'var(--primary-color)';
                         img.style.boxShadow = '0 8px 25px rgba(29, 84, 108, 0.3)';
-                    }
-
-                    // Update file path
-                    const filePath = previewContainer.closest('.current-file').querySelector('.current-file-path');
-                    if (filePath) {
-                        filePath.textContent = fileName;
-                        filePath.style.color = 'var(--primary-color)';
-                        filePath.style.fontWeight = '600';
-                        filePath.style.background = 'rgba(29, 84, 108, 0.1)';
-                    }
-
-                    // Update label
-                    const label = previewContainer.closest('.current-file').querySelector('.preview-label');
-                    if (label) {
-                        label.textContent = 'New Upload (Pending Save)';
-                        label.style.color = 'var(--primary-color)';
-                    }
-
-                    // Update dimensions
-                    const dimensions = previewContainer.closest('.current-file').querySelector(
-                        '.preview-dimensions');
-                    if (dimensions) {
-                        dimensions.textContent = 'Click "Save" to apply';
-                        dimensions.style.color = 'var(--primary-color)';
-                        dimensions.style.fontWeight = '500';
-                    }
-
-                    // Update preview card border
-                    const previewCard = previewContainer.closest('.preview-card');
-                    if (previewCard) {
-                        previewCard.style.borderColor = 'var(--primary-color)';
-                        previewCard.style.boxShadow = '0 10px 30px rgba(29, 84, 108, 0.2)';
-                    }
-                } else {
-                    // Create new preview card content (should not happen in normal flow)
-                    console.error('Preview container not found:', targetId);
+                    };
+                    reader.readAsDataURL(file);
                 }
             }
 
@@ -1226,123 +1258,31 @@
                 saveBtn.disabled = true;
                 const originalText = saveBtn.innerHTML;
                 saveBtn.innerHTML = '<div class="loading"></div> Saving Changes...';
-
-                // Re-enable button if form submission fails
-                setTimeout(() => {
-                    saveBtn.disabled = false;
-                    saveBtn.innerHTML = originalText;
-                }, 5000);
             });
 
-            // Cancel button
-            document.getElementById('cancel-btn').addEventListener('click', function() {
-                if (confirm('Are you sure? All unsaved changes will be lost.')) {
-                    form.reset();
-
-                    // Reset all dropzones
-                    document.querySelectorAll('.file-upload-box').forEach(dropzone => {
-                        const uploadText = dropzone.querySelector('.file-upload-text');
-                        const uploadHint = dropzone.querySelector('.file-upload-hint');
-
-                        if (uploadText) {
-                            const input = dropzone.parentElement.querySelector('.file-input');
-                            const fieldName = input.name.replace('_', ' ').toLowerCase();
-                            uploadText.textContent = `Click to upload ${fieldName}`;
-                        }
-
-                        if (uploadHint) {
-                            const input = dropzone.parentElement.querySelector('.file-input');
-                            const maxSize = input.dataset.maxSize;
-                            const accept = input.accept;
-                            const types = accept.split(',').map(t => t.replace('.', '')
-                            .toUpperCase()).join(', ');
-                            uploadHint.textContent = `${types} up to ${maxSize}KB`;
-                            uploadHint.style.color = '';
-                            uploadHint.style.fontWeight = '';
-                        }
-
-                        dropzone.style.background = '';
-                        dropzone.style.borderColor = '';
-                        dropzone.style.borderStyle = '';
-                    });
-
-                    // Reset all previews to original
-                    document.querySelectorAll('.preview-image').forEach(img => {
-                        const originalSrc = img.dataset.originalSrc;
-                        if (originalSrc) {
-                            img.src = originalSrc;
-                            img.style.borderColor = '';
-                            img.style.boxShadow = '';
-                        }
-                    });
-
-                    // Reset file paths
-                    document.querySelectorAll('.current-file-path').forEach(path => {
-                        const originalText = path.dataset.originalText;
-                        if (originalText) {
-                            path.textContent = originalText;
-                            path.style.color = '';
-                            path.style.fontWeight = '';
-                            path.style.background = '';
-                        }
-                    });
-
-                    // Reset labels and dimensions
-                    document.querySelectorAll('.preview-label').forEach(label => {
-                        const originalText = label.dataset.originalText;
-                        if (originalText) {
-                            label.textContent = originalText;
-                            label.style.color = '';
-                        }
-                    });
-
-                    document.querySelectorAll('.preview-dimensions').forEach(dim => {
-                        const originalText = dim.dataset.originalText;
-                        if (originalText) {
-                            dim.textContent = originalText;
-                            dim.style.color = '';
-                            dim.style.fontWeight = '';
-                        }
-                    });
-
-                    // Reset preview cards
-                    document.querySelectorAll('.preview-card').forEach(card => {
-                        card.style.borderColor = '';
-                        card.style.boxShadow = '';
-                    });
-
-                    // Show empty states again if they were hidden
-                    document.querySelectorAll('.empty-preview').forEach(empty => {
-                        if (empty.style.display === 'none') {
-                            empty.style.display = 'block';
-                        }
-                    });
+            // Cancel button functionality
+            document.querySelector('.btn-cancel').addEventListener('click', function(e) {
+                if (form.querySelectorAll('input[type="file"]:not([value=""])').length > 0) {
+                    if (!confirm('Are you sure? All unsaved changes will be lost.')) {
+                        e.preventDefault();
+                        return false;
+                    }
                 }
+                return true;
             });
 
-            // Store original data for cancel functionality
-            function storeOriginalData() {
-                // Store original image sources
-                document.querySelectorAll('.preview-image').forEach(img => {
-                    img.dataset.originalSrc = img.src;
-                });
+            // Add animation to sections on load
+            const sections = document.querySelectorAll('.preview-form-row');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
 
-                // Store original text content
-                document.querySelectorAll('.current-file-path').forEach(path => {
-                    path.dataset.originalText = path.textContent;
-                });
-
-                document.querySelectorAll('.preview-label').forEach(label => {
-                    label.dataset.originalText = label.textContent;
-                });
-
-                document.querySelectorAll('.preview-dimensions').forEach(dim => {
-                    dim.dataset.originalText = dim.textContent;
-                });
-            }
-
-            // Initialize on load
-            storeOriginalData();
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
         });
     </script>
 @endsection

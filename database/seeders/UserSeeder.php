@@ -96,38 +96,6 @@ class UserSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-            // Regular Users
-            [
-                'name' => 'Regular User',
-                'email' => 'user@citieslab.com',
-                'password' => Hash::make('user123'),
-                'role' => 'user',
-                'is_active' => true,
-                'email_verified_at' => now(),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Subscriber',
-                'email' => 'subscriber@citieslab.com',
-                'password' => Hash::make('subscriber123'),
-                'role' => 'user',
-                'is_active' => true,
-                'email_verified_at' => now(),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Inactive Users for testing
-            [
-                'name' => 'Inactive User',
-                'email' => 'inactive@citieslab.com',
-                'password' => Hash::make('inactive123'),
-                'role' => 'user',
-                'is_active' => false,
-                'email_verified_at' => now(),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
         ];
 
         // Clear existing users (except if you want to keep them)
@@ -150,7 +118,6 @@ class UserSeeder extends Seeder
         $this->displayLoginDetails('admin', 'Admin');
         $this->displayLoginDetails('editor', 'Editor');
         $this->displayLoginDetails('author', 'Author');
-        $this->displayLoginDetails('user', 'Regular User');
         
         $this->command->info('======================================================');
         $this->command->info('📱 Login URL: ' . url('/login'));

@@ -46,7 +46,7 @@ class NavigationSeeder extends Seeder
             ],
             [
                 'title' => 'NEWS & EVENTS',
-                'url' => '/events',
+                'url' => '/news',
                 'type' => 'navbar',
                 'order' => 4,
                 'is_active' => true,
