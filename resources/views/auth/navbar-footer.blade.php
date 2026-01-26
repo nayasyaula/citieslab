@@ -188,7 +188,7 @@
         /* Status Badge */
         .status-badge {
             padding: 0.4rem 0.8rem;
-            border-radius: 20px;
+            border-radius: 7px;
             font-size: 0.85rem;
             font-weight: 600;
             display: inline-flex;
@@ -970,11 +970,6 @@
                                     <td class="status-cell">
                                         <span
                                             class="status-badge {{ $item->is_active ? 'status-active' : 'status-inactive' }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="{{ $item->is_active ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12' }}" />
-                                            </svg>
                                             {{ $item->is_active ? 'Active' : 'Inactive' }}
                                         </span>
                                     </td>

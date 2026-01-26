@@ -275,7 +275,7 @@
         .type-badge {
             display: inline-block;
             padding: 0.25rem 0.75rem;
-            border-radius: 20px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
@@ -290,7 +290,7 @@
             display: inline-flex;
             align-items: center;
             padding: 0.25rem 0.75rem;
-            border-radius: 20px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             gap: 0.375rem;
@@ -302,7 +302,7 @@
         .parent-badge {
             display: inline-block;
             padding: 0.25rem 0.75rem;
-            border-radius: 8px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             background: var(--color-light);

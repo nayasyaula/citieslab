@@ -312,7 +312,6 @@
             overflow: hidden;
         }
 
-        /* Style untuk kolom tanggal yang digabung */
         .date-cell {
             min-width: 200px;
             vertical-align: top;
@@ -324,10 +323,9 @@
             gap: 4px;
         }
 
-        /* Style untuk status badge dengan icon berbeda */
         .status-badge {
             padding: 0.375rem 0.75rem;
-            border-radius: 9999px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             display: inline-flex;
@@ -374,39 +372,9 @@
             }
         }
 
-        /* Date Status */
-        .date-status {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.4rem 0.875rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            gap: 0.375rem;
-        }
-
-        .date-upcoming {
-            background: rgba(59, 130, 246, 0.15);
-            color: #3b82f6;
-            border: 1px solid rgba(59, 130, 246, 0.3);
-        }
-
-        .date-ongoing {
-            background: rgba(245, 158, 11, 0.15);
-            color: #f59e0b;
-            border: 1px solid rgba(245, 158, 11, 0.3);
-        }
-
-        .date-past {
-            background: rgba(107, 114, 128, 0.15);
-            color: #6b7280;
-            border: 1px solid rgba(107, 114, 128, 0.3);
-        }
-
-        /* Tambahkan ke CSS Anda */
         .date-status {
             padding: 0.375rem 0.75rem;
-            border-radius: 9999px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             display: inline-flex;

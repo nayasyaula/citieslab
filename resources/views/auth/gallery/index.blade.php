@@ -188,7 +188,7 @@
             display: inline-flex;
             align-items: center;
             padding: 0.25rem 0.75rem;
-            border-radius: 20px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             gap: 0.375rem;
@@ -231,7 +231,7 @@
             display: inline-flex;
             align-items: center;
             padding: 0.25rem 0.75rem;
-            border-radius: 20px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             gap: 0.375rem;

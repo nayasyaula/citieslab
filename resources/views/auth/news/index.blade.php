@@ -71,8 +71,15 @@
         }
 
         @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Main Card */
@@ -305,7 +312,7 @@
             display: inline-flex;
             align-items: center;
             padding: 0.4rem 0.875rem;
-            border-radius: 20px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             gap: 0.375rem;
@@ -449,7 +456,7 @@
             .table-container {
                 overflow-x: auto;
             }
-            
+
             .news-table {
                 min-width: 900px;
             }
@@ -542,7 +549,8 @@
         <!-- Success Alert -->
         @if (session('success'))
             <div class="alert alert-success">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                    height="20">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {{ session('success') }}
@@ -551,8 +559,10 @@
 
         @if (session('error'))
             <div class="alert alert-error">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 {{ session('error') }}
             </div>
@@ -576,7 +586,8 @@
                     <p>Total {{ $news->count() }} news articles</p>
                 </div>
                 <a href="{{ route('admin.news.create') }}" class="add-new-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
                     Add New News
@@ -587,28 +598,29 @@
             <div class="filter-section">
                 <form method="GET" action="{{ route('admin.news.index') }}" class="w-full">
                     <div class="search-box">
-                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="text" 
-                               name="search" 
-                               class="search-input" 
-                               placeholder="Search news by title or description..." 
-                               value="{{ request('search') }}"
-                               id="searchInput">
+                        <input type="text" name="search" class="search-input"
+                            placeholder="Search news by title or description..." value="{{ request('search') }}"
+                            id="searchInput">
                     </div>
-                    
+
                     <div class="filter-group">
                         <select name="status" class="filter-select" id="statusFilter">
                             <option value="">All Status</option>
-                            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published</option>
+                            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published
+                            </option>
                             <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
                         </select>
-                        
+
                         <button type="button" class="action-btn edit-btn" onclick="resetFilters()">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                             </svg>
                             Reset
                         </button>
@@ -618,7 +630,7 @@
 
             <!-- News Table -->
             <div class="table-container">
-                @if($news->count() > 0)
+                @if ($news->count() > 0)
                     <table class="news-table">
                         <thead>
                             <tr>
@@ -626,33 +638,34 @@
                                 <th>Image</th>
                                 <th>News Details</th>
                                 <th>Publish Date</th>
+                                <th>Category</th>
                                 <th>Status</th>
                                 <th style="text-align: center;">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="newsTableBody">
-                            @foreach($news as $item)
-                                <tr data-title="{{ strtolower($item->title) }}" 
+                            @foreach ($news as $item)
+                                <tr data-title="{{ strtolower($item->title) }}"
                                     data-description="{{ strtolower($item->description) }}"
                                     data-status="{{ $item->status }}">
                                     <td>{{ $loop->iteration }}</td>
                                     <td class="image-cell">
                                         @if ($item->image_url)
-                                            <img src="{{ Storage::url($item->image_url) }}" 
-                                                 alt="{{ $item->title }}" 
-                                                 class="thumbnail"
-                                                 loading="lazy"
-                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                            
+                                            <img src="{{ Storage::url($item->image_url) }}" alt="{{ $item->title }}"
+                                                class="thumbnail" loading="lazy"
+                                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
                                             <div class="thumbnail-placeholder" style="display: none;">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                 </svg>
                                             </div>
                                         @else
                                             <div class="thumbnail-placeholder">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                 </svg>
@@ -667,34 +680,39 @@
                                         {{ \Carbon\Carbon::parse($item->publish_date ?? $item->created_at)->format('M d, Y') }}
                                     </td>
                                     <td>
-                                        <span class="status-badge status-{{ $item->status }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="{{ $item->status == 'published' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12' }}" />
-                                            </svg>
-                                            {{ ucfirst($item->status) }}
-                                        </span>
+                                        {{ $item->category->name ?? 'Uncategorized' }}
+                                    </td>
+                                    <td>
+                                    <span class="status-badge status-{{ $item->status }}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="{{ $item->status == 'published' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12' }}" />
+                                        </svg>
+                                        {{ ucfirst($item->status) }}
+                                    </span>
                                     </td>
                                     <td class="actions-cell">
                                         <div class="action-buttons">
-                                            <a href="{{ route('admin.news.edit', $item) }}" 
-                                               class="action-btn edit-btn">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <a href="{{ route('admin.news.edit', $item) }}" class="action-btn edit-btn">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                 </svg>
                                                 Edit
                                             </a>
-                                            
-                                            <form action="{{ route('admin.news.destroy', $item) }}" 
-                                                  method="POST" 
-                                                  onsubmit="return confirmDelete('{{ addslashes($item->title) }}')"
-                                                  style="display: inline;">
+
+                                            <form action="{{ route('admin.news.destroy', $item) }}" method="POST"
+                                                onsubmit="return confirmDelete('{{ addslashes($item->title) }}')"
+                                                style="display: inline;">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="action-btn delete-btn">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
                                                             d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                     </svg>
                                                     Delete
@@ -711,9 +729,12 @@
                         <div class="empty-icon">📰</div>
                         <h3 class="empty-title">No News Found</h3>
                         <p class="empty-text">Get started by adding your first news article.</p>
-                        <a href="{{ route('admin.news.create') }}" class="add-new-btn" style="display: inline-flex; width: auto;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        <a href="{{ route('admin.news.create') }}" class="add-new-btn"
+                            style="display: inline-flex; width: auto;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4" />
                             </svg>
                             Add First News
                         </a>
@@ -722,8 +743,9 @@
             </div>
 
             <!-- Pagination Info -->
-            @if($news->count() > 0)
-                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
+            @if ($news->count() > 0)
+                <div
+                    style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
                     <p style="color: var(--text-muted); font-size: 0.875rem;">
                         Showing {{ $news->count() }} of {{ $news->total() }} news articles
                     </p>
@@ -754,12 +776,12 @@
                     const title = row.getAttribute('data-title');
                     const description = row.getAttribute('data-description');
                     const status = row.getAttribute('data-status');
-                    
-                    const matchesSearch = searchTerm === '' || 
-                        title.includes(searchTerm) || 
+
+                    const matchesSearch = searchTerm === '' ||
+                        title.includes(searchTerm) ||
                         (description && description.includes(searchTerm));
                     const matchesStatus = statusValue === '' || status === statusValue;
-                    
+
                     if (matchesSearch && matchesStatus) {
                         row.style.display = '';
                         visibleRows++;
@@ -795,7 +817,7 @@
                 searchInput.value = '';
                 statusFilter.value = '';
                 filterNewsRows();
-                
+
                 // Clear URL parameters
                 const url = new URL(window.location);
                 url.search = '';
@@ -821,7 +843,7 @@
             editButtons.forEach(button => {
                 button.addEventListener('click', function(e) {
                     const originalHTML = this.innerHTML;
-                    
+
                     this.innerHTML = `
                         <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -840,7 +862,7 @@
                     const button = this.querySelector('.delete-btn');
                     if (button) {
                         const originalHTML = button.innerHTML;
-                        
+
                         button.innerHTML = `
                             <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>

@@ -162,7 +162,7 @@
 
         .slide-status {
             padding: 0.25rem 0.75rem;
-            border-radius: 20px;
+            border-radius: 7px;
             font-weight: 600;
             font-size: 0.85rem;
         }

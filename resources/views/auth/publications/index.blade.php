@@ -74,8 +74,15 @@
         }
 
         @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Main Card */
@@ -97,7 +104,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             border-radius: 5px 0 0 5px;
         }
 
@@ -185,27 +192,51 @@
             border-color: var(--primary-color);
         }
 
-        /* Table Container */
-        .table-container {
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+        /* Table Container - FIXED SCROLLABLE */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-wrapper::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
         }
 
         .publications-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.95rem;
+            min-width: 1200px;
+            /* Minimum width for table */
         }
 
         .publications-table thead {
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         .publications-table th {
-            padding: 1.25rem 1.5rem;
+            padding: 1.25rem 1rem;
             text-align: left;
             color: white;
             font-weight: 600;
@@ -213,14 +244,17 @@
             text-transform: uppercase;
             letter-spacing: 0.05em;
             border: none;
+            white-space: nowrap;
         }
 
         .publications-table th:first-child {
-            border-top-left-radius: 16px;
+            border-top-left-radius: 12px;
+            padding-left: 1.5rem;
         }
 
         .publications-table th:last-child {
-            border-top-right-radius: 16px;
+            border-top-right-radius: 12px;
+            padding-right: 1.5rem;
         }
 
         .publications-table tbody tr {
@@ -237,22 +271,86 @@
         }
 
         .publications-table td {
-            padding: 1.5rem 1.5rem;
+            padding: 1rem;
             color: #475569;
             vertical-align: middle;
             border: none;
+            white-space: nowrap;
         }
 
-        /* Image Cell - LANDSCAPE */
-        .image-cell {
+        .publications-table td:first-child {
+            padding-left: 1.5rem;
+        }
+
+        .publications-table td:last-child {
+            padding-right: 1.5rem;
+        }
+
+        /* Fixed Column Widths for Better Layout */
+        .publications-table th:nth-child(1),
+        .publications-table td:nth-child(1) {
+            width: 50px;
+            /* No. */
+            text-align: center;
+        }
+
+        .publications-table th:nth-child(2),
+        .publications-table td:nth-child(2) {
+            width: 100px;
+            /* Image */
+        }
+
+        .publications-table th:nth-child(3),
+        .publications-table td:nth-child(3) {
+            width: 300px;
+            /* Title */
+            white-space: normal;
+            /* Allow text wrap for title */
+            min-width: 250px;
+            max-width: 350px;
+        }
+
+        .publications-table th:nth-child(4),
+        .publications-table td:nth-child(4) {
             width: 120px;
+            /* Type */
+        }
+
+        .publications-table th:nth-child(5),
+        .publications-table td:nth-child(5) {
+            width: 150px;
+            /* Category */
+        }
+
+        .publications-table th:nth-child(6),
+        .publications-table td:nth-child(6) {
+            width: 120px;
+            /* Status */
+        }
+
+        .publications-table th:nth-child(7),
+        .publications-table td:nth-child(7) {
+            width: 120px;
+            /* Date */
+        }
+
+        .publications-table th:nth-child(8),
+        .publications-table td:nth-child(8) {
+            width: 150px;
+            /* Actions */
+            text-align: center;
+        }
+
+        /* Image Cell */
+        .image-cell {
+            text-align: center;
         }
 
         .thumbnail {
-            width: 100px;
-            height: 60px;
+            width: 80px;
+            height: 50px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 6px;
             border: 2px solid var(--border-color);
             background: var(--hover-bg);
             transition: transform 0.3s ease;
@@ -263,9 +361,10 @@
         }
 
         .thumbnail-placeholder {
-            width: 100px;
-            height: 60px;
-            border-radius: 8px;
+            width: 80px;
+            height: 50px;
+            margin: 0 auto;
+            border-radius: 6px;
             border: 2px dashed #CBD5E0;
             background: var(--hover-bg);
             display: flex;
@@ -280,26 +379,28 @@
         }
 
         /* Content Cells */
-        .title-cell {
-            min-width: 250px;
-            max-width: 350px;
-        }
-
         .title-text {
             font-weight: 600;
             color: var(--text-dark);
             margin-bottom: 0.25rem;
             line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .description-text {
             font-size: 0.875rem;
             color: var(--text-muted);
             line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .date-cell {
-            width: 120px;
             font-size: 0.875rem;
             color: var(--text-dark);
         }
@@ -308,11 +409,12 @@
         .type-badge {
             display: inline-flex;
             align-items: center;
-            padding: 0.4rem 0.875rem;
-            border-radius: 20px;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
             font-size: 0.75rem;
             font-weight: 600;
             gap: 0.375rem;
+            white-space: nowrap;
         }
 
         .type-internal {
@@ -331,11 +433,12 @@
         .status-badge {
             display: inline-flex;
             align-items: center;
-            padding: 0.4rem 0.875rem;
-            border-radius: 20px;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
             font-size: 0.75rem;
             font-weight: 600;
             gap: 0.375rem;
+            white-space: nowrap;
         }
 
         .status-published {
@@ -357,11 +460,13 @@
         }
 
         /* Actions Cell */
-        .actions-cell {
-            width: 200px;
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
         }
 
-        /* Action Buttons */
+        /* Header Actions */
         .header-actions {
             display: flex;
             justify-content: space-between;
@@ -385,8 +490,58 @@
             color: var(--text-muted);
         }
 
+        /* Action Buttons */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+
+        .action-btn svg {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+
+        .edit-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .edit-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
         .add-new-btn {
-            background: linear-gradient(135deg, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
             padding: 0.75rem 1.5rem;
             border-radius: 10px;
@@ -398,54 +553,12 @@
             transition: all 0.3s ease;
             border: none;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .add-new-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 25px rgba(29, 84, 108, 0.3);
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .action-btn {
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.375rem;
-            text-decoration: none;
-            min-width: 80px;
-            justify-content: center;
-        }
-
-        .edit-btn {
-            background: rgba(59, 130, 246, 0.1);
-            color: #3b82f6;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-        }
-
-        .edit-btn:hover {
-            background: #3b82f6;
-            color: white;
-        }
-
-        .delete-btn {
-            background: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-        }
-
-        .delete-btn:hover {
-            background: #ef4444;
-            color: white;
         }
 
         /* Empty State */
@@ -486,6 +599,7 @@
             margin-top: 2rem;
             padding-top: 2rem;
             border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
         }
 
         .pagination-link {
@@ -498,6 +612,9 @@
             font-size: 0.875rem;
             min-width: 36px;
             text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .pagination-link:hover:not(.disabled) {
@@ -525,14 +642,32 @@
             margin-top: 1rem;
         }
 
+        /* Scroll Hint */
+        .scroll-hint {
+            text-align: center;
+            padding: 0.5rem;
+            background: #F8FAFC;
+            color: #64748B;
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border-color);
+            display: none;
+        }
+
+        .scroll-hint svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
         /* Responsive */
-        @media (max-width: 1024px) {
-            .table-container {
-                overflow-x: auto;
-            }
-            
+        @media (max-width: 1200px) {
             .publications-table {
-                min-width: 1000px;
+                min-width: 1100px;
+            }
+
+            .scroll-hint {
+                display: block;
             }
         }
 
@@ -580,17 +715,18 @@
                 width: 100%;
             }
 
-            .actions-cell {
-                width: 150px;
+            .publications-table {
+                min-width: 1000px;
             }
 
             .action-buttons {
                 flex-direction: column;
+                gap: 0.5rem;
             }
 
             .action-btn {
                 width: 100%;
-                min-width: auto;
+                justify-content: center;
             }
         }
 
@@ -611,9 +747,19 @@
                 font-size: 1.25rem;
             }
 
-            .publications-table td,
-            .publications-table th {
-                padding: 1rem;
+            .publications-table th,
+            .publications-table td {
+                padding: 0.75rem;
+            }
+
+            .publications-table th:first-child,
+            .publications-table td:first-child {
+                padding-left: 1rem;
+            }
+
+            .publications-table th:last-child,
+            .publications-table td:last-child {
+                padding-right: 1rem;
             }
         }
     </style>
@@ -627,7 +773,8 @@
         <!-- Success Alert -->
         @if (session('success'))
             <div class="alert alert-success">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                    height="20">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 {{ session('success') }}
@@ -636,8 +783,10 @@
 
         @if (session('error'))
             <div class="alert alert-error">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 {{ session('error') }}
             </div>
@@ -661,7 +810,8 @@
                     <p>Showing {{ $publications->count() }} of {{ $publications->total() }} publications</p>
                 </div>
                 <a href="{{ route('admin.publications.create') }}" class="add-new-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
                     Add New Publication
@@ -672,44 +822,49 @@
             <div class="filter-section">
                 <form method="GET" action="{{ route('admin.publications.index') }}" class="w-full">
                     <div class="search-box">
-                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="text" 
-                               name="search" 
-                               class="search-input" 
-                               placeholder="Search by title, author, description, keywords..." 
-                               value="{{ request('search') }}"
-                               id="searchInput">
+                        <input type="text" name="search" class="search-input"
+                            placeholder="Search by title, description, keywords..." value="{{ request('search') }}"
+                            id="searchInput">
                     </div>
-                    
+
                     <div class="filter-group">
                         <select name="category_id" class="filter-select" id="categoryFilter">
                             <option value="">All Categories</option>
-                            @foreach($categories as $category)
-                                <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}"
+                                    {{ request('category_id') == $category->id ? 'selected' : '' }}>
                                     {{ $category->name }}
                                 </option>
                             @endforeach
                         </select>
-                        
+
                         <select name="status" class="filter-select" id="statusFilter">
                             <option value="">All Status</option>
                             <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
-                            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published</option>
-                            <option value="archived" {{ request('status') == 'archived' ? 'selected' : '' }}>Archived</option>
+                            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>Published
+                            </option>
+                            <option value="archived" {{ request('status') == 'archived' ? 'selected' : '' }}>Archived
+                            </option>
                         </select>
 
                         <select name="type" class="filter-select" id="typeFilter">
                             <option value="">All Types</option>
-                            <option value="internal" {{ request('type') == 'internal' ? 'selected' : '' }}>Internal (PDF)</option>
-                            <option value="external" {{ request('type') == 'external' ? 'selected' : '' }}>External (Link)</option>
+                            <option value="internal" {{ request('type') == 'internal' ? 'selected' : '' }}>Internal (PDF)
+                            </option>
+                            <option value="external" {{ request('type') == 'external' ? 'selected' : '' }}>External (Link)
+                            </option>
                         </select>
-                        
+
                         <button type="button" class="action-btn edit-btn" onclick="resetFilters()">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                             </svg>
                             Reset
                         </button>
@@ -717,9 +872,18 @@
                 </form>
             </div>
 
+            <!-- Scroll Hint -->
+            <div class="scroll-hint">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                </svg>
+                Scroll horizontally to view more columns
+            </div>
+
             <!-- Publications Table -->
-            <div class="table-container">
-                @if($publications->count() > 0)
+            <div class="table-wrapper">
+                @if ($publications->count() > 0)
                     <table class="publications-table">
                         <thead>
                             <tr>
@@ -730,30 +894,29 @@
                                 <th>Category</th>
                                 <th>Status</th>
                                 <th>Date</th>
-                                <th style="text-align: center;">Actions</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody id="publicationsTableBody">
-                            @foreach($publications as $publication)
-                                <tr data-title="{{ strtolower($publication->title) }}" 
+                            @foreach ($publications as $publication)
+                                <tr data-title="{{ strtolower($publication->title) }}"
                                     data-description="{{ strtolower($publication->description) }}"
                                     data-keywords="{{ strtolower($publication->news_keywords ?? '') }}"
                                     data-type="{{ $publication->is_external ? 'external' : 'internal' }}"
                                     data-category="{{ strtolower($publication->category?->name ?? '') }}"
                                     data-status="{{ strtolower($publication->status ?? '') }}">
-                                    <td>{{ ($publications->currentPage() - 1) * $publications->perPage() + $loop->iteration }}</td>
+                                    <td>{{ ($publications->currentPage() - 1) * $publications->perPage() + $loop->iteration }}
+                                    </td>
                                     <td class="image-cell">
                                         @if ($publication->image_url)
                                             @php
                                                 // Get image URL properly
                                                 $imagePath = $publication->image_url;
                                                 $imageUrl = null;
-                                                
-                                                // If it's already a full URL (from database), use it
+
                                                 if (filter_var($imagePath, FILTER_VALIDATE_URL)) {
                                                     $imageUrl = $imagePath;
                                                 } else {
-                                                    // Remove 'storage/' prefix if present
                                                     $imagePath = str_replace('storage/', '', $imagePath);
                                                     $fileExists = Storage::disk('public')->exists($imagePath);
                                                     $imageUrl = $fileExists ? Storage::url($imagePath) : null;
@@ -761,44 +924,50 @@
                                             @endphp
 
                                             @if ($imageUrl)
-                                                <img src="{{ $imageUrl }}" 
-                                                     alt="{{ $publication->title }}" 
-                                                     class="thumbnail"
-                                                     loading="lazy"
-                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                                
+                                                <img src="{{ $imageUrl }}" alt="{{ $publication->title }}"
+                                                    class="thumbnail" loading="lazy"
+                                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
                                                 <div class="thumbnail-placeholder" style="display: none;">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                        viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1"
                                                             d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                     </svg>
                                                 </div>
                                             @else
                                                 <div class="thumbnail-placeholder">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                        viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1"
                                                             d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                     </svg>
                                                 </div>
                                             @endif
                                         @else
                                             <div class="thumbnail-placeholder">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                 </svg>
                                             </div>
                                         @endif
                                     </td>
-                                    <td class="title-cell">
+                                    <td>
                                         <div class="title-text">{{ $publication->title }}</div>
                                         @if ($publication->description)
-                                            <div class="description-text">{{ Str::limit($publication->description, 80) }}</div>
+                                            <div class="description-text">{{ Str::limit($publication->description, 80) }}
+                                            </div>
                                         @endif
                                     </td>
                                     <td>
-                                        <span class="type-badge {{ $publication->is_external ? 'type-external' : 'type-internal' }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <span
+                                            class="type-badge {{ $publication->is_external ? 'type-external' : 'type-internal' }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="{{ $publication->is_external ? 'M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14' : 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' }}" />
                                             </svg>
@@ -811,24 +980,33 @@
                                                 {{ $publication->category->name }}
                                             </span>
                                         @else
-                                            <span style="font-size: 0.875rem; color: var(--text-muted);">Uncategorized</span>
+                                            <span
+                                                style="font-size: 0.875rem; color: var(--text-muted);">Uncategorized</span>
                                         @endif
                                     </td>
                                     <td>
                                         <span class="status-badge status-{{ $publication->status }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
                                                 @switch($publication->status)
                                                     @case('published')
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                                        @break
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M5 13l4 4L19 7" />
+                                                    @break
+
                                                     @case('draft')
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                        @break
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M6 18L18 6M6 6l12 12" />
+                                                    @break
+
                                                     @case('archived')
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                                                        @break
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                                                    @break
+
                                                     @default
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                                                 @endswitch
                                             </svg>
                                             {{ ucfirst($publication->status) }}
@@ -841,29 +1019,33 @@
                                             {{ $publication->created_at->format('M d, Y') }}
                                         @endif
                                     </td>
-                                    <td class="actions-cell">
+                                    <td>
                                         <div class="action-buttons">
-                                            <a href="{{ route('admin.publications.edit', $publication) }}" 
-                                               class="action-btn edit-btn"
-                                               title="Edit Publication">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <a href="{{ route('admin.publications.edit', $publication) }}"
+                                                class="action-btn edit-btn" title="Edit Publication">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                 </svg>
                                                 Edit
                                             </a>
-                                            
-                                            <form action="{{ route('admin.publications.destroy', $publication) }}" 
-                                                  method="POST" 
-                                                  onsubmit="return confirmDelete('{{ addslashes($publication->title) }}')"
-                                                  style="display: inline;">
+
+                                            <form action="{{ route('admin.publications.destroy', $publication) }}"
+                                                method="POST"
+                                                onsubmit="return confirmDelete('{{ addslashes($publication->title) }}')"
+                                                style="display: inline;">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="action-btn delete-btn" title="Delete Publication">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                <button type="submit" class="action-btn delete-btn"
+                                                    title="Delete Publication">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
                                                             d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                     </svg>
+                                                    Delete
                                                 </button>
                                             </form>
                                         </div>
@@ -877,9 +1059,12 @@
                         <div class="empty-icon">📚</div>
                         <h3 class="empty-title">No Publications Found</h3>
                         <p class="empty-text">Get started by adding your first publication.</p>
-                        <a href="{{ route('admin.publications.create') }}" class="add-new-btn" style="display: inline-flex; width: auto;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        <a href="{{ route('admin.publications.create') }}" class="add-new-btn"
+                            style="display: inline-flex; width: auto;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4" />
                             </svg>
                             Add First Publication
                         </a>
@@ -888,19 +1073,23 @@
             </div>
 
             <!-- Pagination -->
-            @if($publications->hasPages())
+            @if ($publications->hasPages())
                 <div class="pagination">
                     {{-- Previous Page Link --}}
                     @if ($publications->onFirstPage())
                         <span class="pagination-link disabled">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
                             </svg>
                         </span>
                     @else
                         <a href="{{ $publications->previousPageUrl() }}" class="pagination-link">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
                             </svg>
                         </a>
                     @endif
@@ -909,7 +1098,10 @@
                     @foreach ($publications->getUrlRange(1, $publications->lastPage()) as $page => $url)
                         @if ($page == $publications->currentPage())
                             <span class="pagination-link active">{{ $page }}</span>
-                        @elseif ($page == 1 || $page == $publications->lastPage() || ($page >= $publications->currentPage() - 2 && $page <= $publications->currentPage() + 2))
+                        @elseif (
+                            $page == 1 ||
+                                $page == $publications->lastPage() ||
+                                ($page >= $publications->currentPage() - 2 && $page <= $publications->currentPage() + 2))
                             <a href="{{ $url }}" class="pagination-link">{{ $page }}</a>
                         @elseif ($page == $publications->currentPage() - 3 || $page == $publications->currentPage() + 3)
                             <span class="pagination-link disabled">...</span>
@@ -919,21 +1111,24 @@
                     {{-- Next Page Link --}}
                     @if ($publications->hasMorePages())
                         <a href="{{ $publications->nextPageUrl() }}" class="pagination-link">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </a>
                     @else
                         <span class="pagination-link disabled">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </span>
                     @endif
                 </div>
-                
+
                 <div class="pagination-info">
-                    Showing {{ $publications->firstItem() }} to {{ $publications->lastItem() }} of {{ $publications->total() }} publications
+                    Showing {{ $publications->firstItem() }} to {{ $publications->lastItem() }} of
+                    {{ $publications->total() }} publications
                 </div>
             @endif
         </div>
@@ -963,25 +1158,22 @@
                 publicationRows.forEach(row => {
                     const title = row.getAttribute('data-title');
                     const description = row.getAttribute('data-description');
-                    const author = row.getAttribute('data-author');
                     const keywords = row.getAttribute('data-keywords');
                     const category = row.getAttribute('data-category');
                     const type = row.getAttribute('data-type');
                     const status = row.getAttribute('data-status');
-                    
-                    // Search term matching
-                    const matchesSearch = searchTerm === '' || 
-                        title.includes(searchTerm) || 
+
+                    const matchesSearch = searchTerm === '' ||
+                        title.includes(searchTerm) ||
                         (description && description.includes(searchTerm)) ||
-                        (author && author.includes(searchTerm)) ||
                         (keywords && keywords.includes(searchTerm));
-                    
-                    const matchesCategory = categoryValue === '' || 
-                        (categoryValue && row.querySelector('td:nth-child(5)')?.textContent?.toLowerCase().includes(categoryValue));
-                    
+
+                    const matchesCategory = categoryValue === '' ||
+                        category.includes(categoryValue.toLowerCase());
+
                     const matchesType = typeValue === '' || type === typeValue;
                     const matchesStatus = statusValue === '' || status === statusValue;
-                    
+
                     if (matchesSearch && matchesCategory && matchesType && matchesStatus) {
                         row.style.display = '';
                         visibleRows++;
@@ -1005,9 +1197,9 @@
                 const countInfo = document.querySelector('.count-info p');
                 if (countInfo && publicationRows.length > 0) {
                     if (searchTerm || categoryValue || statusValue || typeValue) {
-                        countInfo.textContent = `Showing ${visibleRows} of ${publicationRows.length} publications`;
+                        countInfo.textContent = `Showing ${visibleRows} filtered publications`;
                     } else {
-                        countInfo.textContent = `Total ${publicationRows.length} publications`;
+                        countInfo.textContent = `Showing ${visibleRows} of ${publicationRows.length} publications`;
                     }
                 }
             }
@@ -1019,7 +1211,7 @@
                 statusFilter.value = '';
                 typeFilter.value = '';
                 filterPublicationRows();
-                
+
                 // Clear URL parameters
                 const url = new URL(window.location);
                 url.search = '';
@@ -1033,42 +1225,21 @@
 
             categoryFilter.addEventListener('change', function() {
                 filterPublicationRows();
-                // Submit form for server-side filtering
                 this.closest('form').submit();
             });
 
             statusFilter.addEventListener('change', function() {
                 filterPublicationRows();
-                // Submit form for server-side filtering
                 this.closest('form').submit();
             });
 
             typeFilter.addEventListener('change', function() {
                 filterPublicationRows();
-                // Submit form for server-side filtering
                 this.closest('form').submit();
             });
 
             // Initialize filter
             filterPublicationRows();
-
-            // Loading state for action buttons
-            const editButtons = document.querySelectorAll('.edit-btn');
-            editButtons.forEach(button => {
-                button.addEventListener('click', function(e) {
-                    if (!this.classList.contains('disabled')) {
-                        this.classList.add('disabled');
-                        const originalHTML = this.innerHTML;
-                        
-                        this.innerHTML = `
-                            <svg class="animate-spin" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                        `;
-                    }
-                });
-            });
 
             // Debounce function for search input
             function debounce(func, wait) {
@@ -1082,29 +1253,23 @@
                     timeout = setTimeout(later, wait);
                 };
             }
-        });
 
-        // Add spinning animation style
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes spin {
-                from { transform: rotate(0deg); }
-                to { transform: rotate(360deg); }
+            // Auto-scroll hint visibility
+            const tableWrapper = document.querySelector('.table-wrapper');
+            const scrollHint = document.querySelector('.scroll-hint');
+
+            if (tableWrapper && scrollHint) {
+                function checkScrollable() {
+                    if (tableWrapper.scrollWidth > tableWrapper.clientWidth) {
+                        scrollHint.style.display = 'block';
+                    } else {
+                        scrollHint.style.display = 'none';
+                    }
+                }
+
+                checkScrollable();
+                window.addEventListener('resize', checkScrollable);
             }
-            .animate-spin {
-                animation: spin 1s linear infinite;
-            }
-            
-            .action-btn.disabled {
-                opacity: 0.6;
-                cursor: not-allowed;
-            }
-            
-            .action-btn.disabled:hover {
-                background: inherit !important;
-                color: inherit !important;
-            }
-        `;
-        document.head.appendChild(style);
+        });
     </script>
 @endsection

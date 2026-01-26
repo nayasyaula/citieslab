@@ -302,7 +302,7 @@
         /* Status Badge */
         .status-badge {
             padding: 0.25rem 0.75rem;
-            border-radius: 999px;
+            border-radius: 7px;
             font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
@@ -729,20 +729,6 @@
             flex-shrink: 0;
         }
 
-        /* Action Buttons in Table */
-        .activities-table .btn-sm {
-            padding: 0.375rem;
-            min-width: auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .activities-table .btn-sm svg {
-            width: 1rem;
-            height: 1rem;
-        }
-
         /* Description Modal Specific */
         .description-content {
             max-height: 300px;
@@ -860,8 +846,146 @@
                 width: 100%;
             }
         }
-    </style>
 
+        /* Action Buttons Base Style */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .action-btn svg {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Edit Button */
+        .edit-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .edit-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Delete Button */
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        /* View Button (optional) */
+        .view-btn {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border-color: rgba(34, 197, 94, 0.2);
+        }
+
+        .view-btn:hover {
+            background: #22c55e;
+            color: white;
+            border-color: #22c55e;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+        }
+
+        /* Button Groups */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        /* Untuk button tanpa text (icon only) */
+        .action-btn.icon-only {
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+
+        .action-btn.icon-only svg {
+            margin: 0;
+        }
+
+        /* Button sizes */
+        .action-btn.sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        .action-btn.lg {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* Disabled state */
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .action-btn:disabled:hover {
+            background: inherit;
+            color: inherit;
+            border-color: inherit;
+        }
+
+        /* Table cell specific */
+        .table-cell .action-buttons {
+            justify-content: flex-start;
+        }
+
+        .actions-cell .action-buttons {
+            justify-content: center;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 640px) {
+            .action-btn {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.75rem;
+            }
+
+            .action-btn svg {
+                width: 0.875rem;
+                height: 0.875rem;
+            }
+
+            .action-btn.icon-only {
+                padding: 0.375rem;
+            }
+
+            .action-buttons {
+                gap: 0.25rem;
+            }
+        }
+    </style>
     <div class="about-container">
         <!-- Header -->
         <div class="page-header">
@@ -1047,7 +1171,7 @@
                                         </td>
                                         <td class="table-cell">
                                             <div class="flex justify-center space-x-2">
-                                                <button type="button" class="btn btn-primary btn-sm edit-activity-btn"
+                                                <button type="button" class="action-btn edit-btn edit-activity-btn"
                                                     data-id="{{ $activity->id }}" title="Edit">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
                                                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1055,8 +1179,9 @@
                                                             stroke-width="2"
                                                             d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                     </svg>
+                                                    Edit
                                                 </button>
-                                                <button type="button" class="btn btn-danger btn-sm delete-activity-btn"
+                                                <button type="button" class="action-btn delete-btn delete-activity-btn"
                                                     data-id="{{ $activity->id }}" title="Delete">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
                                                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1064,6 +1189,7 @@
                                                             stroke-width="2"
                                                             d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                     </svg>
+                                                    Delete
                                                 </button>
                                             </div>
                                         </td>
